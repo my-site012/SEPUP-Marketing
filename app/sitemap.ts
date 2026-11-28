@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { SERVICES_DATA } from "@/lib/servicesData";
+import { CASE_STUDIES } from "@/lib/caseStudiesData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.stepupmarketing.ca";
@@ -12,6 +13,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
+  const caseStudyUrls: MetadataRoute.Sitemap = CASE_STUDIES.map((cs) => ({
+    url: `${baseUrl}/case-studies/${cs.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
+  }));
+
   const staticUrls: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
@@ -21,6 +29,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/services`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/case-studies`,
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.95,
@@ -51,5 +65,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return [...staticUrls, ...serviceUrls];
+  return [...staticUrls, ...serviceUrls, ...caseStudyUrls];
 }
