@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import CaseStudyGallery from "@/components/CaseStudyGallery";
 import { CASE_STUDIES, getCaseStudyBySlug } from "@/lib/caseStudiesData";
 import { BRAND } from "@/lib/constants";
 
@@ -56,6 +57,9 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
   }
 
   const currentIndex = CASE_STUDIES.findIndex((item) => item.slug === cs.slug);
+  const prevStudy =
+    CASE_STUDIES[(currentIndex - 1 + CASE_STUDIES.length) % CASE_STUDIES.length];
+  const nextStudy = CASE_STUDIES[(currentIndex + 1) % CASE_STUDIES.length];
   const relatedStudies = [
     CASE_STUDIES[(currentIndex + 1) % CASE_STUDIES.length],
     CASE_STUDIES[(currentIndex + 2) % CASE_STUDIES.length],
@@ -136,8 +140,18 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
                   ))}
                 </div>
 
-                {cs.websiteUrl && (
-                  <div className="pt-2">
+                {/* Quick Actions */}
+                <div className="pt-2 flex flex-wrap items-center gap-3">
+                  <a
+                    href="#gallery"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#f87b7b] via-[#fb7185] to-[#f43f5e] text-white font-bold text-xs shadow-md hover:opacity-95 transition-opacity"
+                  >
+                    <span className="material-symbols-outlined text-[16px]">
+                      photo_library
+                    </span>
+                    <span>View {cs.gallery.length} Visuals &amp; Proof</span>
+                  </a>
+                  {cs.websiteUrl && (
                     <a
                       href={cs.websiteUrl}
                       target="_blank"
@@ -152,21 +166,27 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
                         open_in_new
                       </span>
                     </a>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
 
               {/* Right: Hero Visual */}
               <div className="lg:col-span-5">
-                <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-slate-900">
+                <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-slate-900 group">
                   <Image
                     src={cs.heroImage}
                     alt={cs.heroImageAlt}
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 45vw"
-                    className="object-cover"
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
+                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-white/90">
+                    <span className="px-3 py-1 rounded-full bg-slate-950/75 backdrop-blur-md font-bold border border-white/15">
+                      {cs.featuredMetric.value}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -184,7 +204,7 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
               {cs.kpis.map((kpi) => (
                 <div
                   key={kpi.label}
-                  className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm"
+                  className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-rose-400/30 transition-colors"
                 >
                   <p className="text-[11px] font-bold uppercase tracking-widest text-rose-300">
                     {kpi.label}
@@ -201,19 +221,57 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
           </div>
         </section>
 
+        {/* QUICK SECTION JUMP BAR */}
+        <div className="w-full bg-white border-b border-slate-200/80">
+          <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin py-3 flex flex-wrap items-center gap-2 sm:gap-4 text-xs font-bold">
+            <span className="text-slate-400 uppercase tracking-wider mr-1">
+              Jump to:
+            </span>
+            <a
+              href="#problem"
+              className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-[#e11d48] transition-colors"
+            >
+              01 The Problem
+            </a>
+            <a
+              href="#solution"
+              className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-[#0d9488] transition-colors"
+            >
+              02 The Solution
+            </a>
+            <a
+              href="#results"
+              className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 transition-colors"
+            >
+              03 The Results
+            </a>
+            <a
+              href="#gallery"
+              className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+            >
+              04 Visual Gallery ({cs.gallery.length})
+            </a>
+          </div>
+        </div>
+
         {/* 3. PROBLEM / SOLUTION / RESULTS + STICKY SIDEBAR */}
         <section className="w-full py-16 lg:py-20 bg-surface">
           <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-              {/* Main Editorial Column */}
-              <div className="lg:col-span-8 space-y-10">
-                {/* The Problem */}
-                <div className="p-7 sm:p-9 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-[#e11d48] text-xs font-bold uppercase tracking-wider mb-4">
-                    <span className="material-symbols-outlined text-[16px]">
-                      flag
-                    </span>
-                    <span>The Problem</span>
+              {/* Main Editorial Timeline Column */}
+              <div className="lg:col-span-8 space-y-8">
+                {/* 01 The Problem */}
+                <div
+                  id="problem"
+                  className="scroll-mt-28 p-7 sm:p-9 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden"
+                >
+                  <div className="flex items-center justify-between gap-4 mb-4">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-[#e11d48] text-xs font-bold uppercase tracking-wider">
+                      <span className="material-symbols-outlined text-[16px]">
+                        flag
+                      </span>
+                      <span>01 &bull; The Problem</span>
+                    </div>
                   </div>
                   <h2 className="text-2xl font-extrabold text-slate-900 mb-3">
                     Understanding the Business Challenge
@@ -223,40 +281,74 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
                   </p>
                 </div>
 
-                {/* The Solution */}
-                <div className="p-7 sm:p-9 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
+                {/* 02 The Solution */}
+                <div
+                  id="solution"
+                  className="scroll-mt-28 p-7 sm:p-9 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow"
+                >
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-[#0d9488] text-xs font-bold uppercase tracking-wider mb-4">
                     <span className="material-symbols-outlined text-[16px]">
                       lightbulb
                     </span>
-                    <span>The Solution</span>
+                    <span>02 &bull; The Solution</span>
                   </div>
                   <h2 className="text-2xl font-extrabold text-slate-900 mb-3">
                     Strategy &amp; Hands-On Execution
                   </h2>
-                  <p className="text-base text-slate-600 leading-relaxed">
+                  <p className="text-base text-slate-600 leading-relaxed mb-5">
                     {cs.solution}
                   </p>
+                  <div className="pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+                    {cs.services.map((srv) => (
+                      <span
+                        key={srv}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-teal-50/70 text-[#0d9488] text-xs font-bold border border-teal-200/60"
+                      >
+                        <span className="material-symbols-outlined text-[14px]">
+                          check_circle
+                        </span>
+                        {srv}
+                      </span>
+                    ))}
+                  </div>
                 </div>
 
-                {/* The Results */}
-                <div className="p-7 sm:p-9 rounded-3xl bg-gradient-to-br from-slate-900 to-slate-950 text-white border border-slate-800 shadow-lg">
+                {/* 03 The Results */}
+                <div
+                  id="results"
+                  className="scroll-mt-28 p-7 sm:p-9 rounded-3xl bg-gradient-to-br from-slate-900 to-slate-950 text-white border border-slate-800 shadow-lg"
+                >
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-4 border border-emerald-400/25">
                     <span className="material-symbols-outlined text-[16px]">
                       trending_up
                     </span>
-                    <span>The Results</span>
+                    <span>03 &bull; The Results</span>
                   </div>
                   <h2 className="text-2xl font-extrabold text-white mb-3">
                     Measurable Outcomes &amp; Impact
                   </h2>
-                  <p className="text-base text-slate-300 leading-relaxed">
+                  <p className="text-base text-slate-300 leading-relaxed mb-6">
                     {cs.results}
                   </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4 border-t border-white/10">
+                    {cs.kpis.slice(0, 3).map((kpi) => (
+                      <div
+                        key={kpi.label}
+                        className="p-3.5 rounded-2xl bg-white/5 border border-white/10"
+                      >
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                          {kpi.label}
+                        </p>
+                        <p className="text-xl font-extrabold text-white mt-0.5">
+                          {kpi.value}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              {/* Sticky Sidebar (inspired by tbkcreative.com/our-work/heemans/) */}
+              {/* Sticky Sidebar */}
               <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
                 <div className="p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-6">
                   <div>
@@ -340,6 +432,14 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
                         arrow_forward
                       </span>
                     </Link>
+                    <a
+                      href={BRAND.whatsappLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs transition-colors"
+                    >
+                      <span>Chat on WhatsApp</span>
+                    </a>
                   </div>
                 </div>
               </aside>
@@ -347,52 +447,81 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
           </div>
         </section>
 
-        {/* 4. CAMPAIGN & WORK GALLERY */}
-        <section className="w-full py-14 lg:py-20 bg-slate-50 border-y border-slate-200/80">
+        {/* 4. INTERACTIVE CAMPAIGN & WORK GALLERY */}
+        <section
+          id="gallery"
+          className="scroll-mt-20 w-full py-14 lg:py-20 bg-slate-50 border-y border-slate-200/80"
+        >
           <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
-            <div className="max-w-2xl mb-10">
-              <span className="font-label-eyebrow text-label-eyebrow text-[#e11d48] uppercase tracking-widest font-bold">
-                Visual Proof &amp; Creative Gallery
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div className="max-w-2xl">
+                <span className="font-label-eyebrow text-label-eyebrow text-[#e11d48] uppercase tracking-widest font-bold">
+                  Visual Proof &amp; Creative Gallery
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+                  Campaign Screenshots &amp; Creative Work
+                </h2>
+                <p className="text-sm text-slate-600 mt-2">
+                  Click any screenshot or creative asset below to zoom in and inspect full details.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-xs shrink-0">
+                <span className="material-symbols-outlined text-[16px] text-[#e11d48]">
+                  zoom_in
+                </span>
+                <span>Interactive Lightbox Enabled</span>
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
-                Campaign Screenshots &amp; Creative Work
-              </h2>
-              <p className="text-sm text-slate-600 mt-2">
-                Real campaign dashboards, ad creatives, and social assets from our work with {cs.clientName}.
-              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-              {cs.gallery.map((item, idx) => (
-                <figure
-                  key={`${item.src}-${idx}`}
-                  className={`rounded-3xl bg-white border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-lg transition-shadow ${
-                    item.span === "full" ? "md:col-span-2" : ""
-                  }`}
-                >
-                  <div className="relative w-full bg-slate-100 flex items-center justify-center overflow-hidden">
-                    <Image
-                      src={item.src}
-                      alt={item.alt}
-                      width={1400}
-                      height={900}
-                      className="w-full h-auto max-h-[620px] object-contain"
-                    />
-                  </div>
-                  <figcaption className="px-6 py-4 border-t border-slate-100 text-xs sm:text-sm font-semibold text-slate-700 flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#e11d48] shrink-0" />
-                    <span>{item.caption}</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+            <CaseStudyGallery items={cs.gallery} clientName={cs.clientName} />
           </div>
         </section>
 
-        {/* 5. RELATED CASE STUDIES */}
+        {/* 5. PREV / NEXT & RELATED CASE STUDIES */}
         <section className="w-full py-16 bg-surface">
-          <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin space-y-10">
+            {/* Prev / Next Bar */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Link
+                href={`/case-studies/${prevStudy.slug}`}
+                className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all flex items-center gap-4"
+              >
+                <span className="p-2.5 rounded-full bg-slate-100 group-hover:bg-rose-50 text-slate-700 group-hover:text-[#e11d48] transition-colors">
+                  <span className="material-symbols-outlined text-[20px]">
+                    arrow_back
+                  </span>
+                </span>
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    Previous Case Study
+                  </p>
+                  <p className="text-sm font-extrabold text-slate-900 group-hover:text-[#e11d48] transition-colors">
+                    {prevStudy.clientName}
+                  </p>
+                </div>
+              </Link>
+
+              <Link
+                href={`/case-studies/${nextStudy.slug}`}
+                className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all flex items-center justify-between gap-4 text-right sm:flex-row-reverse"
+              >
+                <span className="p-2.5 rounded-full bg-slate-100 group-hover:bg-rose-50 text-slate-700 group-hover:text-[#e11d48] transition-colors">
+                  <span className="material-symbols-outlined text-[20px]">
+                    arrow_forward
+                  </span>
+                </span>
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    Next Case Study
+                  </p>
+                  <p className="text-sm font-extrabold text-slate-900 group-hover:text-[#e11d48] transition-colors">
+                    {nextStudy.clientName}
+                  </p>
+                </div>
+              </Link>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <span className="font-label-eyebrow text-label-eyebrow text-[#0d9488] uppercase tracking-widest font-bold">
                   Explore More Work
