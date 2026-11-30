@@ -87,6 +87,17 @@ export default function CaseStudiesClientGrid() {
 
           <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between space-y-6">
             <div className="space-y-3.5">
+              {spotlightItem.logo && (
+                <div className="inline-flex items-center px-3.5 py-2 rounded-xl bg-white shadow-sm">
+                  <Image
+                    src={spotlightItem.logo}
+                    alt={`${spotlightItem.clientName} logo`}
+                    width={120}
+                    height={40}
+                    className="h-7 w-auto object-contain"
+                  />
+                </div>
+              )}
               <div className="flex flex-wrap items-center gap-2.5 text-xs">
                 <span className="font-extrabold uppercase tracking-wider text-rose-400">
                   {spotlightItem.clientName}
@@ -192,9 +203,22 @@ export default function CaseStudiesClientGrid() {
 
               {/* Card Body */}
               <div className="p-6 space-y-3">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-[#e11d48]">
-                  {item.clientName}
-                </p>
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#e11d48]">
+                    {item.clientName}
+                  </p>
+                  {item.logo && (
+                    <div className="px-2 py-1 rounded-lg bg-slate-50 border border-slate-200/80 shrink-0">
+                      <Image
+                        src={item.logo}
+                        alt={`${item.clientName} logo`}
+                        width={80}
+                        height={28}
+                        className="h-5 w-auto object-contain"
+                      />
+                    </div>
+                  )}
+                </div>
 
                 <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug group-hover:text-[#e11d48] transition-colors">
                   {item.headline}

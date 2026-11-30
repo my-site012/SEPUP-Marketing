@@ -116,9 +116,22 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
                   </span>
                 </div>
 
-                <p className="text-sm sm:text-base font-bold text-rose-400 uppercase tracking-wider">
-                  {cs.clientName}
-                </p>
+                <div className="flex items-center gap-3.5">
+                  {cs.logo && (
+                    <div className="px-3.5 py-2 rounded-xl bg-white shadow-md shrink-0">
+                      <Image
+                        src={cs.logo}
+                        alt={`${cs.clientName} logo`}
+                        width={130}
+                        height={44}
+                        className="h-8 w-auto object-contain"
+                      />
+                    </div>
+                  )}
+                  <p className="text-sm sm:text-base font-bold text-rose-400 uppercase tracking-wider">
+                    {cs.clientName}
+                  </p>
+                </div>
 
                 <h1 className="font-headline-xl text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.12] text-white">
                   {cs.headline}
@@ -351,13 +364,26 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
               {/* Sticky Sidebar */}
               <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
                 <div className="p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-6">
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                      Client Overview
-                    </p>
-                    <h3 className="text-xl font-extrabold text-slate-900 mt-1">
-                      {cs.clientName}
-                    </h3>
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                        Client Overview
+                      </p>
+                      <h3 className="text-xl font-extrabold text-slate-900 mt-1">
+                        {cs.clientName}
+                      </h3>
+                    </div>
+                    {cs.logo && (
+                      <div className="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 shrink-0">
+                        <Image
+                          src={cs.logo}
+                          alt={`${cs.clientName} logo`}
+                          width={90}
+                          height={32}
+                          className="h-7 w-auto object-contain"
+                        />
+                      </div>
+                    )}
                   </div>
 
                   <div className="space-y-4 border-t border-slate-100 pt-5 text-sm">

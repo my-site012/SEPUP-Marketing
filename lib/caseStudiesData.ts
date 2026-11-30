@@ -32,6 +32,7 @@ export interface CaseStudyItem {
   slug: string;
   number: string;
   clientName: string;
+  logo?: string;
   industry: string;
   category: Exclude<CaseStudyCategory, "All">;
   services: string[];
@@ -61,6 +62,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     slug: "valet-car-wash",
     number: "01",
     clientName: "Valet Car Wash",
+    logo: "/case-studies/valet-car-wash/drive/vcw-logo.png",
     industry: "Automotive",
     category: "Automotive",
     services: [
@@ -132,6 +134,24 @@ export const CASE_STUDIES: CaseStudyItem[] = [
         caption: "On-Site & Digital Visual Alignment",
         span: "half",
       },
+      {
+        src: "/case-studies/valet-car-wash/drive/valet-1.jpg",
+        alt: "Valet Car Wash salt-free diet winter campaign creative",
+        caption: "Seasonal Winter Campaign — Salt-Free Diet Creative",
+        span: "half",
+      },
+      {
+        src: "/case-studies/valet-car-wash/drive/vcw-2.jpg",
+        alt: "Valet Car Wash proud Canadian company brand post",
+        caption: "Proud Canadian Company Brand Positioning",
+        span: "half",
+      },
+      {
+        src: "/case-studies/valet-car-wash/drive/vcw-3.jpg",
+        alt: "Valet Car Wash promotional graphic",
+        caption: "Multi-Location Promotional Creative",
+        span: "half",
+      },
     ],
     externalLinks: [
       { label: "Visit Website (washmycar.ca)", url: "https://www.washmycar.ca" },
@@ -145,6 +165,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     slug: "valet-quick-lube",
     number: "02",
     clientName: "Valet Quick Lube / Valvoline Quick Lube",
+    logo: "/case-studies/valet-quick-lube/drive/vql-logo.png",
     industry: "Automotive Services",
     category: "Automotive",
     services: [
@@ -156,8 +177,8 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     summary:
       "Location-focused social media advertising and local search visibility across Cambridge, South Mississauga, and Chatham.",
     location: "Cambridge, South Mississauga & Chatham, ON",
-    heroImage: "/case-studies/valet-quick-lube/image33.jpg",
-    heroImageAlt: "Valet Quick Lube seasonal service promotion campaign",
+    heroImage: "/case-studies/valet-quick-lube/drive/valet-chatham-03.jpg",
+    heroImageAlt: "Valet Quick Lube service centre storefront in Chatham",
     featuredMetric: {
       label: "Markets Covered",
       value: "3 Ontario Cities",
@@ -201,6 +222,24 @@ export const CASE_STUDIES: CaseStudyItem[] = [
         span: "half",
       },
       {
+        src: "/case-studies/valet-quick-lube/drive/valet-chatham-03.jpg",
+        alt: "Valet Quick Lube Chatham service bay storefront",
+        caption: "Chatham Service Centre Storefront & Bay Signage",
+        span: "full",
+      },
+      {
+        src: "/case-studies/valet-quick-lube/drive/vql-1.webp",
+        alt: "Valet Quick Lube service visual 1",
+        caption: "Service Bay & Technician Operations",
+        span: "half",
+      },
+      {
+        src: "/case-studies/valet-quick-lube/drive/vql-2.webp",
+        alt: "Valet Quick Lube service visual 2",
+        caption: "Express Oil Change Customer Experience",
+        span: "half",
+      },
+      {
         src: "/case-studies/valet-quick-lube/image11.jpg",
         alt: "Valet Quick Lube seasonal campaign asset",
         caption: "Driver Reminder & Maintenance Promotion",
@@ -213,6 +252,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     slug: "two-boys-and-a-toolkit",
     number: "03",
     clientName: "Two Boys and a Toolkit",
+    logo: "/case-studies/two-boys-and-a-toolkit/drive/tbt-logo.webp",
     industry: "Home Services",
     category: "Home Services",
     services: [
@@ -225,8 +265,8 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     summary:
       "Seasonal Meta & Google Ads paired with website SEO and Google Business Profile optimization to drive year-round home service leads.",
     location: "Greater Toronto Area (GTA)",
-    heroImage: "/case-studies/two-boys-and-a-toolkit/image10.png",
-    heroImageAlt: "Two Boys and a Toolkit Google Search Ads across seasonal services",
+    heroImage: "/case-studies/two-boys-and-a-toolkit/drive/2b1t-team-hero.webp",
+    heroImageAlt: "Two Boys and a Toolkit team and service truck",
     featuredMetric: {
       label: "Meta + Google",
       value: "205 Leads & Conversions",
@@ -251,6 +291,18 @@ export const CASE_STUDIES: CaseStudyItem[] = [
         span: "full",
       },
       {
+        src: "/case-studies/two-boys-and-a-toolkit/drive/2b1t-team-hero.webp",
+        alt: "Two Boys and a Toolkit crew with branded service vehicle",
+        caption: "Branded Team & Service Vehicle Photography",
+        span: "half",
+      },
+      {
+        src: "/case-studies/two-boys-and-a-toolkit/drive/2b1t-pressure-washing.webp",
+        alt: "Two Boys and a Toolkit pressure washing deck service",
+        caption: "Pressure Washing Service Action Shot",
+        span: "half",
+      },
+      {
         src: "/case-studies/two-boys-and-a-toolkit/image10.png",
         alt: "Two Boys and a Toolkit Google Search Ad previews",
         caption: "Google Search Ads — Seasonal messaging for Gutter Cleaning, Window Washing & Pressure Washing",
@@ -263,6 +315,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     slug: "dixie-matheson-service-centre",
     number: "04",
     clientName: "Dixie Matheson Service Centre",
+    logo: "/case-studies/dixie-matheson-service-centre/drive/dmss-logo.png",
     industry: "Automotive",
     category: "Automotive",
     services: ["Meta Ads", "Promotional Creative", "Local Awareness"],
@@ -324,6 +377,24 @@ export const CASE_STUDIES: CaseStudyItem[] = [
         src: "/case-studies/dixie-matheson-service-centre/image7.png",
         alt: "Dixie Matheson promotional offer creative 3",
         caption: "Actionable Booking Offer Creative",
+        span: "half",
+      },
+      {
+        src: "/case-studies/valet-car-wash/drive/valet-1.jpg",
+        alt: "Valet Car Wash salt-free diet winter campaign creative",
+        caption: "Seasonal Winter Campaign — Salt-Free Diet Creative",
+        span: "half",
+      },
+      {
+        src: "/case-studies/valet-car-wash/drive/vcw-2.jpg",
+        alt: "Valet Car Wash proud Canadian company brand post",
+        caption: "Proud Canadian Company Brand Positioning",
+        span: "half",
+      },
+      {
+        src: "/case-studies/valet-car-wash/drive/vcw-3.jpg",
+        alt: "Valet Car Wash promotional graphic",
+        caption: "Multi-Location Promotional Creative",
         span: "half",
       },
     ],
@@ -432,6 +503,18 @@ export const CASE_STUDIES: CaseStudyItem[] = [
         span: "half",
       },
       {
+        src: "/case-studies/polyclinic-rehab-institute/drive/pri-logo.png",
+        alt: "Polyclinic Rehab Institute full before and after Instagram grid comparison",
+        caption: "Full Before & After Instagram Grid Transformation",
+        span: "full",
+      },
+      {
+        src: "/case-studies/polyclinic-rehab-institute/drive/pri-visual.webp",
+        alt: "Polyclinic Rehab Institute educational clinic visual",
+        caption: "Patient-Friendly Healthcare Social Creative",
+        span: "half",
+      },
+      {
         src: "/case-studies/polyclinic-rehab-institute/image1.jpg",
         alt: "Polyclinic Rehab Institute branded clinical post",
         caption: "Consistent Branded Clinic Messaging",
@@ -513,6 +596,30 @@ export const CASE_STUDIES: CaseStudyItem[] = [
         caption: "Branded Service Highlight",
         span: "half",
       },
+      {
+        src: "/case-studies/hazel-nails-and-spa/drive/brenda.jpg",
+        alt: "Hazel Nails & Spa branded post 1",
+        caption: "Branded Salon Appointment Post",
+        span: "half",
+      },
+      {
+        src: "/case-studies/hazel-nails-and-spa/drive/brenda-2.jpg",
+        alt: "Hazel Nails & Spa branded post 2",
+        caption: "Seasonal Nail Care Highlight",
+        span: "half",
+      },
+      {
+        src: "/case-studies/hazel-nails-and-spa/drive/brenda-3.jpg",
+        alt: "Hazel Nails & Spa branded post 3",
+        caption: "Salon Promotional Creative",
+        span: "half",
+      },
+      {
+        src: "/case-studies/hazel-nails-and-spa/drive/brenda-4.jpg",
+        alt: "Hazel Nails & Spa branded post 4",
+        caption: "Consistent Brand Feed Design",
+        span: "half",
+      },
     ],
     ctaText: "Want a marketing strategy built around your business goals? Talk to Step Up Marketing.",
   },
@@ -527,8 +634,8 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     summary:
       "Launched a repeatable, branded Instagram presence combining listings and local market insights to reach 25,000+ people in 30 days.",
     location: "Greater Toronto Area (GTA)",
-    heroImage: "/case-studies/real-estate-agent/image14.png",
-    heroImageAlt: "Real Estate Agent first-month Instagram launch and growth",
+    heroImage: "/case-studies/real-estate-agent/drive/take-on-estate.jpg",
+    heroImageAlt: "Take on Estate Real Estate Agent Instagram grid launch",
     featuredMetric: {
       label: "First 30 Days",
       value: "25,000+ People Reached",
@@ -546,6 +653,12 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     results:
       "The newly launched Instagram account reached more than 25,000 people within its first 30 days, establishing immediate local visibility and a consistent personal brand foundation.",
     gallery: [
+      {
+        src: "/case-studies/real-estate-agent/drive/take-on-estate.jpg",
+        alt: "Take on Estate Instagram profile and reels grid",
+        caption: "Take on Estate (@takeonestate) — Branded Instagram Launch Grid",
+        span: "full",
+      },
       {
         src: "/case-studies/real-estate-agent/image14.png",
         alt: "Real Estate Agent Instagram feed and 25,000+ reach metrics",

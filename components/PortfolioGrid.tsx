@@ -67,9 +67,22 @@ export default function PortfolioGrid() {
                 </div>
 
                 <div className="p-6 space-y-2.5">
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#e11d48]">
-                    {item.clientName}
-                  </p>
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#e11d48]">
+                      {item.clientName}
+                    </p>
+                    {item.logo && (
+                      <div className="px-2 py-1 rounded-lg bg-slate-50 border border-slate-200/80 shrink-0">
+                        <Image
+                          src={item.logo}
+                          alt={`${item.clientName} logo`}
+                          width={72}
+                          height={24}
+                          className="h-5 w-auto object-contain"
+                        />
+                      </div>
+                    )}
+                  </div>
                   <h3 className="text-lg font-extrabold text-slate-900 leading-snug group-hover:text-[#e11d48] transition-colors">
                     {item.headline}
                   </h3>
