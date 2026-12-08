@@ -1,14 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, DM_Sans } from "next/font/google";
 import "@/styles/globals.css";
 import { siteMetadata, generateStructuredData } from "@/lib/metadata";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import MobileAppNav from "@/components/MobileAppNav";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-plus-jakarta",
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
@@ -92,7 +97,7 @@ export default function RootLayout({
   const structuredData = generateStructuredData();
 
   return (
-    <html lang="en" className={`${plusJakartaSans.variable} scroll-smooth`}>
+    <html lang="en" className={`${inter.variable} ${dmSans.variable} scroll-smooth`}>
       <head>
         <link
           rel="stylesheet"
@@ -103,7 +108,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className="font-sans antialiased text-on-surface bg-surface selection:bg-rose-100 selection:text-rose-900 min-h-screen flex flex-col justify-between">
+      <body className="font-sans antialiased text-on-surface bg-surface selection:bg-teal-100 selection:text-teal-900 min-h-screen flex flex-col justify-between">
         {children}
         <WhatsAppButton />
         <MobileAppNav />
