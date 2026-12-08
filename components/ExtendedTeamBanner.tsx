@@ -6,22 +6,22 @@ export default function ExtendedTeamBanner() {
   return (
     <section className="w-full py-space-xl bg-surface" id="extended-team">
       <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
-        <div className="relative rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white p-8 sm:p-12 lg:p-16 overflow-hidden shadow-2xl border border-slate-800">
+        <div className="relative rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-[#0f3d3e] text-white p-8 sm:p-12 lg:p-16 overflow-hidden shadow-2xl border border-slate-800">
           {/* Subtle Ambient Lighting */}
           <div
-            className="absolute top-0 right-0 w-[500px] h-[300px] bg-gradient-to-b from-[#f87b7b]/20 via-[#ea580c]/15 to-transparent blur-3xl pointer-events-none rounded-full"
+            className="absolute top-0 right-0 w-[500px] h-[300px] bg-gradient-to-b from-[#4ecdc4]/20 via-[#38bdf8]/15 to-transparent blur-3xl pointer-events-none rounded-full"
             aria-hidden="true"
           />
           <div
-            className="absolute bottom-0 left-0 w-[400px] h-[300px] bg-gradient-to-t from-[#4ecdc4]/20 via-transparent to-transparent blur-3xl pointer-events-none rounded-full"
+            className="absolute bottom-0 left-0 w-[400px] h-[300px] bg-gradient-to-t from-[#fbbf24]/15 via-transparent to-transparent blur-3xl pointer-events-none rounded-full"
             aria-hidden="true"
           />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7 flex flex-col items-start gap-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-[#fda4af] font-label-eyebrow text-xs uppercase tracking-widest font-bold border border-white/15">
-                <span className="w-2 h-2 rounded-full bg-[#f43f5e] animate-pulse" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-teal-200 font-label-eyebrow text-xs uppercase tracking-widest font-bold border border-white/15">
+                <span className="w-2 h-2 rounded-full bg-[#4ecdc4] animate-pulse" />
                 {EXTENDED_TEAM_BANNER.eyebrow}
               </div>
 
@@ -37,9 +37,9 @@ export default function ExtendedTeamBanner() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="#contact"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#f87b7b] via-[#fb7185] to-[#f43f5e] text-white font-bold text-sm shadow-lg hover:shadow-xl hover:opacity-95 transition-all"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-slate-900 hover:bg-teal-50 font-bold text-sm shadow-lg hover:shadow-xl transition-all"
                 >
-                  <span>Book Free Strategy Consultation</span>
+                  <span>Book a Free Call</span>
                   <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
                 </Link>
                 <a

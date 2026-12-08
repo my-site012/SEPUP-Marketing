@@ -13,7 +13,7 @@ export default function PortfolioGrid() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-sm mb-space-xl">
           <div>
-            <span className="font-label-eyebrow text-label-eyebrow text-[#e11d48] uppercase tracking-widest font-bold">
+            <span className="font-label-eyebrow text-label-eyebrow text-[#0d9488] uppercase tracking-widest font-bold">
               Client Transformations
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-on-surface tracking-tight leading-snug mt-1">
@@ -68,7 +68,7 @@ export default function PortfolioGrid() {
 
                 <div className="p-6 space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#e11d48]">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#0d9488]">
                       {item.clientName}
                     </p>
                     {item.logo && (
@@ -83,7 +83,7 @@ export default function PortfolioGrid() {
                       </div>
                     )}
                   </div>
-                  <h3 className="text-lg font-extrabold text-slate-900 leading-snug group-hover:text-[#e11d48] transition-colors">
+                  <h3 className="text-lg font-extrabold text-slate-900 leading-snug group-hover:text-[#0d9488] transition-colors">
                     {item.headline}
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed line-clamp-2">
@@ -104,7 +104,7 @@ export default function PortfolioGrid() {
                       {item.featuredMetric.value}
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-900 group-hover:text-[#e11d48] transition-colors shrink-0">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-900 group-hover:text-[#0d9488] transition-colors shrink-0">
                     <span>Read Story</span>
                     <span
                       className="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform"

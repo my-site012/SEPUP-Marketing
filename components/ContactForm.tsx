@@ -65,7 +65,7 @@ export default function ContactForm({
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-3xl bg-surface-container-lowest border border-[#f87b7b]/20 shadow-xl">
+    <div className="p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-3xl bg-surface-container-lowest border border-teal-500/20 shadow-xl">
       <div className="mb-4 sm:mb-6">
         <h3 className="text-xl sm:text-2xl font-bold text-on-surface">
           {formTitle}
@@ -90,7 +90,7 @@ export default function ContactForm({
               name="name"
               value={formData.name}
               onChange={handleChange}
-              className="w-full h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-sm sm:text-base placeholder:text-outline focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#f87b7b] focus:border-[#f87b7b] shadow-sm transition-all"
+              className="w-full h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-sm sm:text-base placeholder:text-outline focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#f87b7b] focus:border-teal-500 shadow-sm transition-all"
               placeholder="e.g. Julian Henderson"
               required
               type="text"
@@ -108,7 +108,7 @@ export default function ContactForm({
               name="email"
               value={formData.email}
               onChange={handleChange}
-              className="w-full h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-sm sm:text-base placeholder:text-outline focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#f87b7b] focus:border-[#f87b7b] shadow-sm transition-all"
+              className="w-full h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-sm sm:text-base placeholder:text-outline focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#f87b7b] focus:border-teal-500 shadow-sm transition-all"
               placeholder="julian@enterprise.com"
               required
               type="email"
@@ -130,7 +130,7 @@ export default function ContactForm({
               name="phone"
               value={formData.phone}
               onChange={handleChange}
-              className="w-full h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-sm sm:text-base placeholder:text-outline focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#f87b7b] focus:border-[#f87b7b] shadow-sm transition-all"
+              className="w-full h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-sm sm:text-base placeholder:text-outline focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#f87b7b] focus:border-teal-500 shadow-sm transition-all"
               placeholder="+1 416-873-5556"
               required
               type="tel"
@@ -148,7 +148,7 @@ export default function ContactForm({
               name="company"
               value={formData.company}
               onChange={handleChange}
-              className="w-full h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-sm sm:text-base placeholder:text-outline focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#f87b7b] focus:border-[#f87b7b] shadow-sm transition-all"
+              className="w-full h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-sm sm:text-base placeholder:text-outline focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#f87b7b] focus:border-teal-500 shadow-sm transition-all"
               placeholder="Vanguard Holdings Ltd."
               required
               type="text"
@@ -170,7 +170,7 @@ export default function ContactForm({
               name="industry"
               value={formData.industry}
               onChange={handleChange}
-              className="w-full h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-sm sm:text-base focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#f87b7b] focus:border-[#f87b7b] shadow-sm transition-all"
+              className="w-full h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-sm sm:text-base focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#f87b7b] focus:border-teal-500 shadow-sm transition-all"
             >
               {INDUSTRY_DROPDOWN_OPTIONS.map((ind) => (
                 <option key={ind} value={ind}>
@@ -191,7 +191,7 @@ export default function ContactForm({
               name="url"
               value={formData.url}
               onChange={handleChange}
-              className="w-full h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-sm sm:text-base placeholder:text-outline focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#f87b7b] focus:border-[#f87b7b] shadow-sm transition-all"
+              className="w-full h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-sm sm:text-base placeholder:text-outline focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#f87b7b] focus:border-teal-500 shadow-sm transition-all"
               placeholder="https://example.com"
               type="url"
             />
@@ -212,7 +212,7 @@ export default function ContactForm({
               name="service"
               value={formData.service}
               onChange={handleChange}
-              className="w-full h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-sm sm:text-base focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#f87b7b] focus:border-[#f87b7b] shadow-sm transition-all appearance-none cursor-pointer pr-10"
+              className="w-full h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-sm sm:text-base focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#f87b7b] focus:border-teal-500 shadow-sm transition-all appearance-none cursor-pointer pr-10"
               required
             >
               {SERVICE_CHECKBOX_OPTIONS.map((serviceName) => (
@@ -243,7 +243,7 @@ export default function ContactForm({
             name="message"
             value={formData.message}
             onChange={handleChange}
-            className="w-full p-3 sm:p-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-sm sm:text-base placeholder:text-outline focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#f87b7b] focus:border-[#f87b7b] shadow-sm transition-all"
+            className="w-full p-3 sm:p-4 rounded-xl bg-slate-50 border border-slate-200 text-on-surface text-sm sm:text-base placeholder:text-outline focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#f87b7b] focus:border-teal-500 shadow-sm transition-all"
             placeholder="Tell us about your target pipeline, budget range, and timeline..."
             rows={3}
           />
@@ -251,7 +251,7 @@ export default function ContactForm({
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 pb-6 sm:pb-0">
           <button
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#f87b7b] via-[#fb7185] to-[#f43f5e] hover:opacity-95 text-on-primary font-bold shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer text-sm sm:text-base"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-slate-900 via-slate-800 to-[#0f766e] hover:opacity-95 text-on-primary font-bold shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer text-sm sm:text-base"
             type="submit"
           >
             <span>Send Strategy Request</span>
@@ -260,7 +260,7 @@ export default function ContactForm({
             </span>
           </button>
           <div className="flex items-center justify-center sm:justify-start gap-2 text-on-surface-variant text-[11px] sm:text-xs">
-            <span className="material-symbols-outlined text-[15px] text-[#e11d48]" aria-hidden="true">
+            <span className="material-symbols-outlined text-[15px] text-[#0d9488]" aria-hidden="true">
               lock
             </span>
             <span>Mutual NDA executed automatically</span>
@@ -270,11 +270,11 @@ export default function ContactForm({
         {/* Form Confirmation Feedback */}
         {isSubmitted && (
           <div
-            className="p-4 rounded-xl bg-[#ffe4e6] border border-[#f87b7b]/30 text-[#e11d48] font-label-md text-label-md flex items-center gap-3 animate-in fade-in duration-200"
+            className="p-4 rounded-xl bg-teal-50 border border-teal-500/30 text-[#0d9488] font-label-md text-label-md flex items-center gap-3 animate-in fade-in duration-200"
             role="status"
             aria-live="polite"
           >
-            <span className="material-symbols-outlined text-[#e11d48] text-[22px]" aria-hidden="true">
+            <span className="material-symbols-outlined text-[#0d9488] text-[22px]" aria-hidden="true">
               check_circle
             </span>
             <span>

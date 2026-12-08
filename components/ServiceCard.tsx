@@ -43,7 +43,7 @@ export default function ServiceCard({ service }: ServiceCardProps) {
 
         <Link
           href={`/services/${service.id}`}
-          className="inline-flex items-center justify-between w-full text-xs font-bold text-[#e11d48] group-hover:underline pt-1"
+          className="inline-flex items-center justify-between w-full text-xs font-bold text-[#0d9488] group-hover:underline pt-1"
         >
           <span>Explore Details &amp; Process</span>
           <span className="material-symbols-outlined text-[17px] group-hover:translate-x-1.5 transition-transform" aria-hidden="true">

@@ -47,7 +47,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
       <div className="fixed inset-y-0 right-0 w-full max-w-xs bg-surface shadow-2xl p-6 flex flex-col justify-between z-10 animate-in slide-in-from-right duration-200">
         <div>
           {/* Header */}
-          <div className="flex items-center justify-between pb-5 border-b border-[#f87b7b]/15">
+          <div className="flex items-center justify-between pb-5 border-b border-teal-500/15">
             <Link href="/" onClick={onClose} className="relative h-8 w-24 shrink-0">
               <Image
                 src={BRAND.headerLogo}
@@ -75,7 +75,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                 onClick={onClose}
                 className={`py-2 px-3 rounded-xl font-label-lg text-label-lg transition-colors ${
                   item.isActive
-                    ? "bg-[#fff1f2] text-primary font-bold"
+                    ? "bg-teal-50 text-primary font-bold"
                     : "text-on-surface-variant hover:bg-surface-container-low hover:text-primary"
                 }`}
               >
@@ -86,7 +86,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         </div>
 
         {/* Bottom Actions */}
-        <div className="flex flex-col gap-4 pt-6 border-t border-[#f87b7b]/15">
+        <div className="flex flex-col gap-4 pt-6 border-t border-teal-500/15">
           <a
             href={`tel:${BRAND.phoneTel}`}
             className="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-2 px-3"
@@ -97,7 +97,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           <a
             href="#contact"
             onClick={onClose}
-            className="w-full text-center rounded-full bg-gradient-to-r from-[#f87b7b] via-[#fb7185] to-[#f43f5e] hover:opacity-95 text-on-primary font-label-lg text-label-lg px-6 py-3 shadow-md hover:shadow-lg transition-all"
+            className="w-full text-center rounded-full bg-gradient-to-r from-slate-900 via-slate-800 to-[#0f766e] hover:opacity-95 text-on-primary font-label-lg text-label-lg px-6 py-3 shadow-md hover:shadow-lg transition-all"
           >
             Get Free Consultation
           </a>

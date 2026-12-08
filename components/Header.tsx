@@ -50,7 +50,7 @@ export default function Header() {
             {/* Quick Call Action for Mobile App feel */}
             <a
               href={`tel:${BRAND.phoneTel}`}
-              className="sm:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-50 text-primary border border-rose-200/70 text-xs font-bold active:scale-95 transition-transform shadow-xs"
+              className="sm:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-teal-50 text-[#0d9488] border border-teal-200/70 text-xs font-bold active:scale-95 transition-transform shadow-xs"
               aria-label="Call Step Up Marketing"
             >
               <span className="material-symbols-outlined text-[16px]">call</span>
@@ -60,9 +60,9 @@ export default function Header() {
             {/* Desktop CTA Button */}
             <Link
               href="/contact"
-              className="hidden sm:inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#f87b7b] via-[#fb7185] to-[#f43f5e] hover:opacity-95 text-on-primary font-label-lg text-label-lg px-6 py-2.5 shadow-md hover:shadow-lg transition-all font-bold"
+              className="hidden sm:inline-flex items-center justify-center rounded-full bg-slate-900 hover:bg-slate-800 text-white font-label-lg text-label-lg px-6 py-2.5 shadow-md hover:shadow-lg transition-all font-bold"
             >
-              Get Free Consultation
+              Let&apos;s Talk
             </Link>
 
             {/* Hamburger Button for Mobile/Tablet */}

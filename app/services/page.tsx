@@ -40,12 +40,12 @@ export default function ServicesIndexPage() {
               className="object-cover object-center opacity-30 brightness-90 contrast-110"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#090d1a] via-[#090d1a]/80 to-[#090d1a]/90" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(244,63,94,0.2),transparent_60%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(78,205,196,0.18),transparent_60%)]" />
           </div>
 
           <div className="relative z-10 max-w-[1440px] mx-auto px-margin-mobile lg:px-margin text-center">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f87b7b]/20 text-[#fca5a5] font-label-eyebrow text-[11px] uppercase tracking-wider border border-[#f87b7b]/30 mb-4 font-bold">
-              <span className="w-2 h-2 rounded-full bg-[#f87b7b] animate-pulse" />
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#4ecdc4]/20 text-teal-200 font-label-eyebrow text-[11px] uppercase tracking-wider border border-teal-500/30 mb-4 font-bold">
+              <span className="w-2 h-2 rounded-full bg-[#4ecdc4] animate-pulse" />
               11 Integrated Marketing Capabilities
             </span>
             <h1 className="font-headline-xl text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mt-2 max-w-3xl mx-auto">
@@ -78,7 +78,7 @@ export default function ServicesIndexPage() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                       <div className="absolute top-4 left-4">
-                        <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[#e11d48] font-label-eyebrow text-[10px] uppercase font-bold shadow-sm">
+                        <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[#0d9488] font-label-eyebrow text-[10px] uppercase font-bold shadow-sm">
                           {service.badge}
                         </span>
                       </div>
@@ -136,7 +136,7 @@ export default function ServicesIndexPage() {
             </div>
 
             {/* Bottom Consultation Strip */}
-            <div className="mt-16 p-8 rounded-3xl bg-[#fff5f5] border border-[#f87b7b]/20 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+            <div className="mt-16 p-8 rounded-3xl bg-slate-50 border border-teal-500/20 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
               <div className="space-y-1 text-center md:text-left">
                 <h3 className="text-xl font-bold text-slate-900">
                   Your Extended Marketing Team in Mississauga &amp; GTA

@@ -57,7 +57,7 @@ export default function CaseStudyGallery({
             <button
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className="relative w-full bg-slate-100 flex items-center justify-center overflow-hidden cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-[#e11d48]"
+              className="relative w-full bg-slate-100 flex items-center justify-center overflow-hidden cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-[#0d9488]"
               aria-label={`Expand image: ${item.caption}`}
             >
               <Image

@@ -72,7 +72,7 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
         {/* 1. HERO SECTION */}
         <section className="relative w-full py-12 lg:py-20 bg-[#090d1a] text-white overflow-hidden border-b border-white/10">
           <div
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(244,63,94,0.22),transparent_55%)] pointer-events-none"
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(78,205,196,0.18),transparent_55%)] pointer-events-none"
             aria-hidden="true"
           />
           <div
@@ -97,14 +97,14 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
                 Case Studies
               </Link>
               <span>/</span>
-              <span className="text-rose-300 font-semibold">{cs.clientName}</span>
+              <span className="text-teal-300 font-semibold">{cs.clientName}</span>
             </nav>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               {/* Left: Title & Metadata */}
               <div className="lg:col-span-7 space-y-5">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30 text-xs font-bold uppercase tracking-wider">
+                  <span className="px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30 text-xs font-bold uppercase tracking-wider">
                     Case Study {cs.number}
                   </span>
                   <span className="px-3 py-1 rounded-full bg-white/10 text-slate-200 border border-white/15 text-xs font-semibold">
@@ -128,7 +128,7 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
                       />
                     </div>
                   )}
-                  <p className="text-sm sm:text-base font-bold text-rose-400 uppercase tracking-wider">
+                  <p className="text-sm sm:text-base font-bold text-teal-400 uppercase tracking-wider">
                     {cs.clientName}
                   </p>
                 </div>
@@ -157,7 +157,7 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
                 <div className="pt-2 flex flex-wrap items-center gap-3">
                   <a
                     href="#gallery"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#f87b7b] via-[#fb7185] to-[#f43f5e] text-white font-bold text-xs shadow-md hover:opacity-95 transition-opacity"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-slate-900 via-slate-800 to-[#0f766e] text-white font-bold text-xs shadow-md hover:opacity-95 transition-opacity"
                   >
                     <span className="material-symbols-outlined text-[16px]">
                       photo_library
@@ -217,9 +217,9 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
               {cs.kpis.map((kpi) => (
                 <div
                   key={kpi.label}
-                  className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-rose-400/30 transition-colors"
+                  className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-teal-400/30 transition-colors"
                 >
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-rose-300">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-teal-300">
                     {kpi.label}
                   </p>
                   <p className="text-2xl sm:text-3xl font-extrabold text-white mt-1.5 tracking-tight">
@@ -242,27 +242,27 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
             </span>
             <a
               href="#problem"
-              className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-[#e11d48] transition-colors"
+              className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-sky-50 text-slate-700 hover:text-[#0284c7] transition-colors"
             >
-              01 The Problem
+              01 Problem
             </a>
             <a
               href="#solution"
               className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-[#0d9488] transition-colors"
             >
-              02 The Solution
+              02 Solution
             </a>
             <a
-              href="#results"
+              href="#impact"
               className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 transition-colors"
             >
-              03 The Results
+              03 Impact
             </a>
             <a
               href="#gallery"
-              className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+              className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-amber-50 text-slate-700 hover:text-amber-700 transition-colors"
             >
-              04 Visual Gallery ({cs.gallery.length})
+              04 Full Visual Gallery ({cs.gallery.length})
             </a>
           </div>
         </div>
@@ -271,46 +271,67 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
         <section className="w-full py-16 lg:py-20 bg-surface">
           <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-              {/* Main Editorial Timeline Column */}
+              {/* Main Editorial Timeline Column: Problem > Solution > Impact with supporting graphics */}
               <div className="lg:col-span-8 space-y-8">
-                {/* 01 The Problem */}
+                {/* 01 Problem */}
                 <div
                   id="problem"
-                  className="scroll-mt-28 p-7 sm:p-9 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden"
+                  className="scroll-mt-28 p-7 sm:p-9 rounded-3xl bg-gradient-to-br from-white via-white to-sky-50/50 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow"
                 >
-                  <div className="flex items-center justify-between gap-4 mb-4">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-[#e11d48] text-xs font-bold uppercase tracking-wider">
-                      <span className="material-symbols-outlined text-[16px]">
-                        flag
-                      </span>
-                      <span>01 &bull; The Problem</span>
-                    </div>
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 text-[#0284c7] text-xs font-bold uppercase tracking-wider mb-4 border border-sky-200/60">
+                    <span className="material-symbols-outlined text-[16px]">
+                      flag
+                    </span>
+                    <span>01 &bull; Problem</span>
                   </div>
                   <h2 className="text-2xl font-extrabold text-slate-900 mb-3">
-                    Understanding the Business Challenge
+                    The Challenge
                   </h2>
-                  <p className="text-base text-slate-600 leading-relaxed">
+                  <p className="text-base text-slate-600 leading-relaxed mb-5">
                     {cs.problem}
                   </p>
+                  <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80">
+                    <Image
+                      src={cs.heroImage}
+                      alt={cs.heroImageAlt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 55vw"
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
 
-                {/* 02 The Solution */}
+                {/* 02 Solution */}
                 <div
                   id="solution"
-                  className="scroll-mt-28 p-7 sm:p-9 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow"
+                  className="scroll-mt-28 p-7 sm:p-9 rounded-3xl bg-gradient-to-br from-white via-white to-teal-50/50 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow"
                 >
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-[#0d9488] text-xs font-bold uppercase tracking-wider mb-4">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-[#0d9488] text-xs font-bold uppercase tracking-wider mb-4 border border-teal-200/60">
                     <span className="material-symbols-outlined text-[16px]">
                       lightbulb
                     </span>
-                    <span>02 &bull; The Solution</span>
+                    <span>02 &bull; Solution</span>
                   </div>
                   <h2 className="text-2xl font-extrabold text-slate-900 mb-3">
-                    Strategy &amp; Hands-On Execution
+                    What We Built &amp; Executed
                   </h2>
                   <p className="text-base text-slate-600 leading-relaxed mb-5">
                     {cs.solution}
                   </p>
+                  {cs.gallery[1] && (
+                    <figure className="mb-5 rounded-2xl overflow-hidden bg-slate-50 border border-slate-200/80">
+                      <Image
+                        src={cs.gallery[1].src}
+                        alt={cs.gallery[1].alt}
+                        width={1200}
+                        height={750}
+                        className="w-full h-auto max-h-[380px] object-contain"
+                      />
+                      <figcaption className="px-4 py-2.5 text-xs font-semibold text-slate-600 border-t border-slate-200/60">
+                        {cs.gallery[1].caption}
+                      </figcaption>
+                    </figure>
+                  )}
                   <div className="pt-4 border-t border-slate-100 flex flex-wrap gap-2">
                     {cs.services.map((srv) => (
                       <span
@@ -326,23 +347,37 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
                   </div>
                 </div>
 
-                {/* 03 The Results */}
+                {/* 03 Impact */}
                 <div
-                  id="results"
-                  className="scroll-mt-28 p-7 sm:p-9 rounded-3xl bg-gradient-to-br from-slate-900 to-slate-950 text-white border border-slate-800 shadow-lg"
+                  id="impact"
+                  className="scroll-mt-28 p-7 sm:p-9 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-[#0f3d3e] text-white border border-slate-800 shadow-lg"
                 >
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-4 border border-emerald-400/25">
                     <span className="material-symbols-outlined text-[16px]">
                       trending_up
                     </span>
-                    <span>03 &bull; The Results</span>
+                    <span>03 &bull; Impact</span>
                   </div>
                   <h2 className="text-2xl font-extrabold text-white mb-3">
-                    Measurable Outcomes &amp; Impact
+                    Measurable Impact &amp; Proof
                   </h2>
                   <p className="text-base text-slate-300 leading-relaxed mb-6">
                     {cs.results}
                   </p>
+                  {cs.gallery[0] && (
+                    <figure className="mb-6 rounded-2xl overflow-hidden bg-white/5 border border-white/15">
+                      <Image
+                        src={cs.gallery[0].src}
+                        alt={cs.gallery[0].alt}
+                        width={1200}
+                        height={750}
+                        className="w-full h-auto max-h-[380px] object-contain bg-white"
+                      />
+                      <figcaption className="px-4 py-2.5 text-xs font-semibold text-slate-300 border-t border-white/10">
+                        {cs.gallery[0].caption}
+                      </figcaption>
+                    </figure>
+                  )}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4 border-t border-white/10">
                     {cs.kpis.slice(0, 3).map((kpi) => (
                       <div
@@ -413,7 +448,7 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
                             key={srv}
                             className="flex items-center gap-2 text-slate-700 font-medium"
                           >
-                            <span className="material-symbols-outlined text-[16px] text-[#e11d48]">
+                            <span className="material-symbols-outlined text-[16px] text-[#0d9488]">
                               check_circle
                             </span>
                             <span>{srv}</span>
@@ -434,7 +469,7 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
                           href={ext.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-rose-50 text-xs font-bold text-slate-800 hover:text-[#e11d48] border border-slate-200/80 transition-colors"
+                          className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-teal-50 text-xs font-bold text-slate-800 hover:text-[#0d9488] border border-slate-200/80 transition-colors"
                         >
                           <span>{ext.label}</span>
                           <span className="material-symbols-outlined text-[16px]">
@@ -451,7 +486,7 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
                     </p>
                     <Link
                       href="/contact"
-                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-[#f87b7b] via-[#fb7185] to-[#f43f5e] text-white font-bold text-xs shadow-md hover:opacity-95 transition-opacity"
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-slate-900 via-slate-800 to-[#0f766e] text-white font-bold text-xs shadow-md hover:opacity-95 transition-opacity"
                     >
                       <span>Book a Free Consultation</span>
                       <span className="material-symbols-outlined text-[16px]">
@@ -481,7 +516,7 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
           <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div className="max-w-2xl">
-                <span className="font-label-eyebrow text-label-eyebrow text-[#e11d48] uppercase tracking-widest font-bold">
+                <span className="font-label-eyebrow text-label-eyebrow text-[#0d9488] uppercase tracking-widest font-bold">
                   Visual Proof &amp; Creative Gallery
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
@@ -492,7 +527,7 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
                 </p>
               </div>
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-xs shrink-0">
-                <span className="material-symbols-outlined text-[16px] text-[#e11d48]">
+                <span className="material-symbols-outlined text-[16px] text-[#0d9488]">
                   zoom_in
                 </span>
                 <span>Interactive Lightbox Enabled</span>
@@ -512,7 +547,7 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
                 href={`/case-studies/${prevStudy.slug}`}
                 className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all flex items-center gap-4"
               >
-                <span className="p-2.5 rounded-full bg-slate-100 group-hover:bg-rose-50 text-slate-700 group-hover:text-[#e11d48] transition-colors">
+                <span className="p-2.5 rounded-full bg-slate-100 group-hover:bg-teal-50 text-slate-700 group-hover:text-[#0d9488] transition-colors">
                   <span className="material-symbols-outlined text-[20px]">
                     arrow_back
                   </span>
@@ -521,7 +556,7 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
                   <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                     Previous Case Study
                   </p>
-                  <p className="text-sm font-extrabold text-slate-900 group-hover:text-[#e11d48] transition-colors">
+                  <p className="text-sm font-extrabold text-slate-900 group-hover:text-[#0d9488] transition-colors">
                     {prevStudy.clientName}
                   </p>
                 </div>
@@ -531,7 +566,7 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
                 href={`/case-studies/${nextStudy.slug}`}
                 className="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all flex items-center justify-between gap-4 text-right sm:flex-row-reverse"
               >
-                <span className="p-2.5 rounded-full bg-slate-100 group-hover:bg-rose-50 text-slate-700 group-hover:text-[#e11d48] transition-colors">
+                <span className="p-2.5 rounded-full bg-slate-100 group-hover:bg-teal-50 text-slate-700 group-hover:text-[#0d9488] transition-colors">
                   <span className="material-symbols-outlined text-[20px]">
                     arrow_forward
                   </span>
@@ -540,7 +575,7 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
                   <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                     Next Case Study
                   </p>
-                  <p className="text-sm font-extrabold text-slate-900 group-hover:text-[#e11d48] transition-colors">
+                  <p className="text-sm font-extrabold text-slate-900 group-hover:text-[#0d9488] transition-colors">
                     {nextStudy.clientName}
                   </p>
                 </div>
@@ -558,7 +593,7 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
               </div>
               <Link
                 href="/case-studies"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#e11d48] hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0d9488] hover:underline"
               >
                 <span>View All Case Studies</span>
                 <span className="material-symbols-outlined text-[18px]">
@@ -584,10 +619,10 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
                     />
                   </div>
                   <div className="space-y-1.5 flex-1">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#e11d48]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#0d9488]">
                       {rel.clientName} &bull; {rel.industry}
                     </span>
-                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#e11d48] transition-colors leading-snug">
+                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#0d9488] transition-colors leading-snug">
                       {rel.headline}
                     </h3>
                     <p className="text-xs font-bold text-slate-500 pt-1 inline-flex items-center gap-1">

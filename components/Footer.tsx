@@ -5,7 +5,7 @@ import { BRAND, FOOTER_SECTIONS } from "@/lib/constants";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#fff5f5] border-t border-[#f87b7b]/20 shadow-sm">
+    <footer className="w-full bg-slate-50 border-t border-teal-500/20 shadow-sm">
       <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin pt-space-2xl pb-space-lg">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg pb-space-xl">
           {/* Brand Info & Socials */}
@@ -38,7 +38,7 @@ export default function Footer() {
               {/* Instagram */}
               <a
                 aria-label="Instagram"
-                className="w-9 h-9 rounded-full bg-white border border-[#f87b7b]/20 flex items-center justify-center text-slate-700 hover:bg-[#e1306c] hover:text-white transition-colors shadow-2xs"
+                className="w-9 h-9 rounded-full bg-white border border-teal-500/20 flex items-center justify-center text-slate-700 hover:bg-[#e1306c] hover:text-white transition-colors shadow-2xs"
                 href={BRAND.socialLinks.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -51,7 +51,7 @@ export default function Footer() {
               {/* Facebook */}
               <a
                 aria-label="Facebook"
-                className="w-9 h-9 rounded-full bg-white border border-[#f87b7b]/20 flex items-center justify-center text-slate-700 hover:bg-[#1877f2] hover:text-white transition-colors shadow-2xs"
+                className="w-9 h-9 rounded-full bg-white border border-teal-500/20 flex items-center justify-center text-slate-700 hover:bg-[#1877f2] hover:text-white transition-colors shadow-2xs"
                 href={BRAND.socialLinks.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -64,7 +64,7 @@ export default function Footer() {
               {/* LinkedIn */}
               <a
                 aria-label="LinkedIn"
-                className="w-9 h-9 rounded-full bg-white border border-[#f87b7b]/20 flex items-center justify-center text-slate-700 hover:bg-[#0077b5] hover:text-white transition-colors shadow-2xs"
+                className="w-9 h-9 rounded-full bg-white border border-teal-500/20 flex items-center justify-center text-slate-700 hover:bg-[#0077b5] hover:text-white transition-colors shadow-2xs"
                 href={BRAND.socialLinks.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -77,7 +77,7 @@ export default function Footer() {
               {/* Google Business Profile */}
               <a
                 aria-label="Google Business Profile"
-                className="w-9 h-9 rounded-full bg-white border border-[#f87b7b]/20 flex items-center justify-center text-slate-700 hover:bg-[#4285f4] hover:text-white transition-colors shadow-2xs"
+                className="w-9 h-9 rounded-full bg-white border border-teal-500/20 flex items-center justify-center text-slate-700 hover:bg-[#4285f4] hover:text-white transition-colors shadow-2xs"
                 href={BRAND.socialLinks.googleBusiness}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -88,7 +88,7 @@ export default function Footer() {
               {/* WhatsApp */}
               <a
                 aria-label="WhatsApp"
-                className="w-9 h-9 rounded-full bg-white border border-[#f87b7b]/20 flex items-center justify-center text-[#16a34a] hover:bg-[#16a34a] hover:text-white transition-colors shadow-2xs"
+                className="w-9 h-9 rounded-full bg-white border border-teal-500/20 flex items-center justify-center text-[#16a34a] hover:bg-[#16a34a] hover:text-white transition-colors shadow-2xs"
                 href={BRAND.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"

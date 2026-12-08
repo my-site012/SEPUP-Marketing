@@ -100,18 +100,18 @@ export const CORE_VALUES = [
 ];
 
 export const HERO_TRUST_ITEMS = [
-  { label: "Boutique Canadian Agency", color: "#f87b7b" },
+  { label: "Boutique Canadian Agency", color: "#4ecdc4" },
   { label: "Mississauga & GTA Local Focus", color: "#4ecdc4" },
   { label: "10+ Years Marketing Expertise", color: "#fbbf24" },
   { label: "Dedicated Strategist for Every Client", color: "#4ecdc4" },
 ];
 
 export const TRUST_BAR_STATS = [
-  { value: "10+ Yrs", label: "Marketing Expertise", isHighlight: false },
-  { value: "Mississauga & GTA", label: "Ontario, Canada Focus", isHighlight: true, color: "text-[#e11d48]" },
-  { value: "End-to-End", label: "Strategy + Execution", isHighlight: false },
-  { value: "Business First", label: "Honest Guidance, No Fluff", isHighlight: true, color: "text-[#0d9488]" },
-  { value: "1 Dedicated", label: "Point of Contact", isHighlight: false },
+  { value: "10+ Yrs", label: "Marketing Experience", isHighlight: false },
+  { value: "Mississauga & GTA", label: "Local Focus, Real Support", isHighlight: true, color: "text-[#0d9488]" },
+  { value: "Strategy + Work", label: "Plan & Execution Together", isHighlight: false },
+  { value: "No Fluff", label: "Honest Advice First", isHighlight: true, color: "text-[#0284c7]" },
+  { value: "1 Contact", label: "Dedicated Lead", isHighlight: false },
 ];
 
 export interface FunnelPillar {
@@ -127,7 +127,7 @@ export const MARKETING_FUNNEL: FunnelPillar[] = [
   {
     stage: "ATTRACT",
     subtitle: "Capture Attention & Drive Discovery",
-    color: "#f43f5e",
+    color: "#0284c7",
     gradient: "from-rose-500 to-pink-500",
     description: "Build an unmistakable first impression and get found when customers look for your services.",
     services: [
@@ -181,15 +181,15 @@ export const MARKETING_FUNNEL: FunnelPillar[] = [
 ];
 
 export const EXTENDED_TEAM_BANNER = {
-  eyebrow: "Your Extended Marketing Team",
-  heading: "One Point of Contact. A Team of Specialists. Marketing Taken Care Of.",
+  eyebrow: "Your Marketing Team",
+  heading: "One Point of Contact. Marketing Taken Care Of.",
   subheading:
-    "Think of us as an extension of your business. You focus on running your operations, while we take care of the planning, coordination, and execution of your marketing efforts.",
+    "You focus on running your business—we handle the planning, creative, and day-to-day execution.",
   points: [
-    "Dedicated marketing strategist who truly understands your business goals",
-    "End-to-end management from designers, developers to ad campaigns & content",
-    "Outsourced marketing department without the overhead of full-time internal hires",
-    "Regular, transparent updates with honest recommendations on what to invest in",
+    "One dedicated lead who actually knows your business",
+    "Design, websites, content, and ads handled under one roof",
+    "Senior-level support without full-time hiring overhead",
+    "Clear updates and honest advice on where to spend",
   ],
 };
 
@@ -219,12 +219,12 @@ export const SERVICES: ServiceItem[] = [
     badge: "Identity",
     pricingNote: "Custom Quote",
     icon: "palette",
-    iconBg: "bg-[#ffe4e6]",
-    iconColor: "text-[#e11d48]",
-    hoverBorder: "hover:border-[#f87b7b]/30",
-    badgeBg: "bg-[#ffe4e6]",
-    badgeColor: "text-[#e11d48]",
-    hoverGradient: "group-hover:bg-gradient-to-r group-hover:from-[#f87b7b] group-hover:to-[#f43f5e] group-hover:text-white",
+    iconBg: "bg-[#ccfbf1]",
+    iconColor: "text-[#0d9488]",
+    hoverBorder: "hover:border-[#4ecdc4]/30",
+    badgeBg: "bg-[#ccfbf1]",
+    badgeColor: "text-[#0d9488]",
+    hoverGradient: "group-hover:bg-gradient-to-r group-hover:from-[#4ecdc4] group-hover:to-[#0284c7] group-hover:text-white",
   },
   {
     id: "website-design-management",
@@ -267,12 +267,12 @@ export const SERVICES: ServiceItem[] = [
     badge: "Brand Voice",
     pricingNote: "Customized Monthly Packages",
     icon: "hub",
-    iconBg: "bg-[#ffe4e6]",
-    iconColor: "text-[#e11d48]",
-    hoverBorder: "hover:border-[#f87b7b]/30",
-    badgeBg: "bg-[#ffe4e6]",
-    badgeColor: "text-[#e11d48]",
-    hoverGradient: "group-hover:bg-gradient-to-r group-hover:from-[#f87b7b] group-hover:to-[#f43f5e] group-hover:text-white",
+    iconBg: "bg-[#ccfbf1]",
+    iconColor: "text-[#0d9488]",
+    hoverBorder: "hover:border-[#4ecdc4]/30",
+    badgeBg: "bg-[#ccfbf1]",
+    badgeColor: "text-[#0d9488]",
+    hoverGradient: "group-hover:bg-gradient-to-r group-hover:from-[#4ecdc4] group-hover:to-[#0284c7] group-hover:text-white",
   },
   {
     id: "content-marketing",
@@ -363,12 +363,12 @@ export const SERVICES: ServiceItem[] = [
     badge: "Future-Ready",
     pricingNote: "Contact for Pricing",
     icon: "psychology",
-    iconBg: "bg-[#ffe4e6]",
-    iconColor: "text-[#e11d48]",
-    hoverBorder: "hover:border-[#f87b7b]/30",
-    badgeBg: "bg-[#ffe4e6]",
-    badgeColor: "text-[#e11d48]",
-    hoverGradient: "group-hover:bg-gradient-to-r group-hover:from-[#f87b7b] group-hover:to-[#f43f5e] group-hover:text-white",
+    iconBg: "bg-[#ccfbf1]",
+    iconColor: "text-[#0d9488]",
+    hoverBorder: "hover:border-[#4ecdc4]/30",
+    badgeBg: "bg-[#ccfbf1]",
+    badgeColor: "text-[#0d9488]",
+    hoverGradient: "group-hover:bg-gradient-to-r group-hover:from-[#4ecdc4] group-hover:to-[#0284c7] group-hover:text-white",
   },
   {
     id: "marketing-strategy-consulting",
@@ -404,7 +404,7 @@ export const INDUSTRIES: IndustryItem[] = [
     id: "real-estate",
     category: "Real Estate & Housing",
     statBadge: "Local Lead Funnels",
-    statColor: "text-[#fda4af]",
+    statColor: "text-[#5eead4]",
     title: "Real Estate Brokers & Agents",
     description:
       "Targeted local buyer/seller lead generation, community landing pages, and Google Business visibility for Canadian realtors.",
@@ -452,7 +452,7 @@ export const INDUSTRIES: IndustryItem[] = [
     id: "home-appliance-durables",
     category: "Consumer Durables",
     statBadge: "Direct Inbound Calls",
-    statColor: "text-[#fda4af]",
+    statColor: "text-[#5eead4]",
     title: "Home Appliances & Consumer Durables",
     description:
       "Help homeowners find appliance repair, installation, and retail showrooms when they need help urgently.",
@@ -488,7 +488,7 @@ export const INDUSTRIES: IndustryItem[] = [
     id: "fashion-beauty-lifestyle",
     category: "Fashion & Beauty",
     statBadge: "Engaged Community",
-    statColor: "text-[#fda4af]",
+    statColor: "text-[#5eead4]",
     title: "Fashion, Beauty & Lifestyle",
     description:
       "Elevate lifestyle brands, salons, and beauty studios with creative visual campaigns, reels, and Meta ad funnels.",
@@ -519,14 +519,14 @@ export interface ProcessStep {
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     step: "01",
-    numberColor: "text-[#fda4af]/40 group-hover:text-[#f87b7b]",
+    numberColor: "text-[#5eead4]/40 group-hover:text-[#4ecdc4]",
     title: "Understand The Business First",
     description:
       "We take the time to understand your operations, customers, current challenges, and genuine business goals before recommending any marketing service.",
     deliverable: "Discovery & Honest Audit",
-    deliverableDot: "bg-[#f87b7b]",
-    deliverableColor: "text-[#e11d48]",
-    borderHover: "border-[#f87b7b]/15 hover:border-[#f87b7b]/50",
+    deliverableDot: "bg-[#4ecdc4]",
+    deliverableColor: "text-[#0d9488]",
+    borderHover: "border-[#4ecdc4]/15 hover:border-[#4ecdc4]/50",
   },
   {
     step: "02",
@@ -552,14 +552,14 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
   {
     step: "04",
-    numberColor: "text-[#fda4af]/40 group-hover:text-[#f87b7b]",
+    numberColor: "text-[#5eead4]/40 group-hover:text-[#4ecdc4]",
     title: "Transparent Review & Growth",
     description:
       "We explain what we did, why we did it, and how it performed in plain language. Continuous adjustments ensure your marketing compounds over time.",
     deliverable: "Ongoing Optimization & Sprints",
-    deliverableDot: "bg-[#f87b7b]",
-    deliverableColor: "text-[#e11d48]",
-    borderHover: "border-[#f87b7b]/15 hover:border-[#f87b7b]/50",
+    deliverableDot: "bg-[#4ecdc4]",
+    deliverableColor: "text-[#0d9488]",
+    borderHover: "border-[#4ecdc4]/15 hover:border-[#4ecdc4]/50",
   },
 ];
 
@@ -570,11 +570,11 @@ export const ADVANTAGES = [
     description:
       "We take the time to understand how your business operates before recommending services. Every action supports a real commercial objective.",
     tag: "Commercial Focus",
-    iconBg: "bg-[#ffe4e6]",
-    iconColor: "text-[#e11d48]",
-    bg: "bg-[#fff5f5]",
-    border: "border-[#f87b7b]/15",
-    tagColor: "text-[#e11d48]",
+    iconBg: "bg-[#ccfbf1]",
+    iconColor: "text-[#0d9488]",
+    bg: "bg-[#f0fdfa]",
+    border: "border-[#4ecdc4]/15",
+    tagColor: "text-[#0d9488]",
   },
   {
     icon: "verified",
@@ -642,11 +642,11 @@ export const ADVANTAGES = [
     description:
       "Access a full team of senior marketing talent without the heavy overhead and commitment of hiring an in-house department.",
     tag: "Your Extended Team",
-    iconBg: "bg-[#ffe4e6]",
-    iconColor: "text-[#e11d48]",
-    bg: "bg-[#fff5f5]",
-    border: "border-[#f87b7b]/15",
-    tagColor: "text-[#e11d48]",
+    iconBg: "bg-[#ccfbf1]",
+    iconColor: "text-[#0d9488]",
+    bg: "bg-[#f0fdfa]",
+    border: "border-[#4ecdc4]/15",
+    tagColor: "text-[#0d9488]",
   },
 ];
 
@@ -672,10 +672,10 @@ export const TESTIMONIALS: TestimonialItem[] = [
     role: "Business Owner • Home & Renovation Services",
     location: "Mississauga, Ontario",
     initials: "MS",
-    starColor: "text-[#f87b7b]",
-    avatarBg: "bg-gradient-to-r from-[#f87b7b] to-[#f43f5e]",
-    locationColor: "text-[#e11d48]",
-    borderColor: "border-[#f87b7b]/15",
+    starColor: "text-[#4ecdc4]",
+    avatarBg: "bg-gradient-to-r from-[#4ecdc4] to-[#0284c7]",
+    locationColor: "text-[#0d9488]",
+    borderColor: "border-[#4ecdc4]/15",
   },
   {
     id: "client-review-2",
@@ -782,7 +782,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     id: "gta-home-services",
     category: "Home Services & Renovation",
     tags: "Website • Local SEO • GBP",
-    tagColor: "text-[#e11d48]",
+    tagColor: "text-[#0d9488]",
     region: "Mississauga & GTA",
     title: "GTA Home Contracting & Renovation",
     description: "Complete digital repositioning, mobile web redesign, and local Google 3-Pack optimization delivering high-intent quote requests.",
@@ -790,10 +790,10 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     imageAlt: "Contemporary home renovation project showcase",
     metric1Label: "Inbound Inquiries",
     metric1Value: "+240% Local Calls",
-    metric1Color: "text-[#e11d48]",
+    metric1Color: "text-[#0d9488]",
     metric2Label: "Google Maps Rank",
     metric2Value: "#1 in Service Area",
-    borderBox: "border-[#f87b7b]/15",
+    borderBox: "border-[#4ecdc4]/15",
   },
   {
     id: "mississauga-health-clinic",

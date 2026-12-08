@@ -5,27 +5,27 @@ import ServiceCard from "@/components/ServiceCard";
 
 export default function ServicesGrid() {
   return (
-    <section className="w-full py-space-2xl bg-[#fff5f5]/80" id="services">
+    <section className="w-full py-space-2xl bg-slate-50/80" id="services">
       <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-sm mb-space-xl">
           <div className="max-w-2xl">
-            <span className="font-label-eyebrow text-label-eyebrow text-[#e11d48] uppercase tracking-widest font-bold">
-              Our 11 Core Capabilities
+            <span className="font-label-eyebrow text-label-eyebrow text-[#0d9488] uppercase tracking-widest font-bold">
+              What We Do
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-on-surface tracking-tight leading-snug mt-1">
-              Everything Your Business Needs To Grow Online.
+              Practical Services Built Around Your Goals.
             </h2>
             <p className="font-body-lead text-body-lead text-on-surface-variant mt-2">
-              From building a recognizable brand and modern website to managing advertising, content, and customer retention — we provide end-to-end digital marketing services for small and medium-sized businesses.
+              Pick one service you need right now, or combine a few into a plan that fits your stage and budget.
             </p>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
             <span className="px-3.5 py-1.5 rounded-full bg-white text-slate-800 font-label-md text-xs font-bold border border-slate-200 shadow-2xs">
               Individual Services
             </span>
-            <span className="px-3.5 py-1.5 rounded-full bg-rose-50 text-rose-700 font-label-md text-xs font-bold border border-rose-200 shadow-2xs">
-              Customized Marketing Plans
+            <span className="px-3.5 py-1.5 rounded-full bg-teal-50 text-[#0f766e] font-label-md text-xs font-bold border border-teal-200 shadow-2xs">
+              Custom Retainers
             </span>
           </div>
         </div>

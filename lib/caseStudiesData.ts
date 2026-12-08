@@ -83,7 +83,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     featuredMetric: {
       label: "Organic Views",
       value: "1.8M+ Views",
-      accentColor: "text-[#e11d48]",
+      accentColor: "text-[#0d9488]",
     },
     kpis: [
       { label: "Organic Views", value: "1.8M", note: "Educational & informative content" },
@@ -328,7 +328,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     featuredMetric: {
       label: "Campaign Reach",
       value: "238K+ Local Reach",
-      accentColor: "text-[#e11d48]",
+      accentColor: "text-[#0d9488]",
     },
     kpis: [
       { label: "Ad Reach", value: "238,663", note: "Reported in August Norm & Jody campaign" },
@@ -470,7 +470,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     featuredMetric: {
       label: "Organic Reach",
       value: "170,000+ Reached",
-      accentColor: "text-[#e11d48]",
+      accentColor: "text-[#0d9488]",
     },
     kpis: [
       { label: "Organic Reach", value: "170,000+", note: "People reached through organic content" },
@@ -539,7 +539,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     featuredMetric: {
       label: "Format",
       value: "Creative Showcase",
-      accentColor: "text-[#e11d48]",
+      accentColor: "text-[#0d9488]",
     },
     kpis: [
       { label: "Deliverable", value: "Visual System", note: "Cohesive salon feed & story assets" },

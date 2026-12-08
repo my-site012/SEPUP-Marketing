@@ -7,7 +7,7 @@ export default function MetricsSection() {
       <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
           <div className="lg:col-span-4 flex flex-col gap-3">
-            <span className="font-label-eyebrow text-xs uppercase tracking-widest font-bold text-rose-300">
+            <span className="font-label-eyebrow text-xs uppercase tracking-widest font-bold text-teal-300">
               Trusted Growth
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug">

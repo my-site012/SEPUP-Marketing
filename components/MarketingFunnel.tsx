@@ -26,7 +26,7 @@ export default function MarketingFunnel() {
       <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
         {/* Section Header */}
         <div className="flex flex-col items-center text-center gap-space-xs mb-space-xl max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ffe4e6] text-[#e11d48] font-label-eyebrow text-label-eyebrow uppercase font-bold tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal-50 text-[#0d9488] font-label-eyebrow text-label-eyebrow uppercase font-bold tracking-widest">
             The 4-Pillar Customer Lifecycle
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-on-surface tracking-tight leading-snug">

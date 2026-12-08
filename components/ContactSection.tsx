@@ -4,13 +4,13 @@ import ContactForm from "@/components/ContactForm";
 
 export default function ContactSection() {
   return (
-    <section className="w-full py-space-2xl bg-[#fff5f5]" id="contact">
+    <section className="w-full py-space-2xl bg-slate-50" id="contact">
       <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
           {/* Left Column: Contact Information & Canadian Hub */}
           <div className="lg:col-span-5 flex flex-col gap-space-sm">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ffe4e6] text-[#e11d48] font-label-eyebrow text-xs uppercase font-bold tracking-widest mb-2">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal-50 text-[#0d9488] font-label-eyebrow text-xs uppercase font-bold tracking-widest mb-2">
                 Get In Touch
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-on-surface tracking-tight leading-snug">
@@ -25,10 +25,10 @@ export default function ContactSection() {
             <div className="flex flex-col gap-3 pt-1">
               {/* Phone Line */}
               <a
-                className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-[#f87b7b]/15 shadow-sm hover:shadow-md transition-all group"
+                className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-teal-500/15 shadow-sm hover:shadow-md transition-all group"
                 href={`tel:${BRAND.phoneTel}`}
               >
-                <div className="w-12 h-12 rounded-xl bg-[#ffe4e6] text-[#e11d48] flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-teal-50 text-[#0d9488] flex items-center justify-center shrink-0">
                   <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
                     call
                   </span>
@@ -37,7 +37,7 @@ export default function ContactSection() {
                   <p className="font-label-eyebrow text-[11px] text-on-surface-variant uppercase font-semibold">
                     Direct Phone Line (Canada)
                   </p>
-                  <p className="font-headline-sm text-[16px] text-on-surface font-semibold group-hover:text-[#e11d48] transition-colors">
+                  <p className="font-headline-sm text-[16px] text-on-surface font-semibold group-hover:text-[#0d9488] transition-colors">
                     {BRAND.phoneDisplay}
                   </p>
                 </div>
@@ -112,17 +112,17 @@ export default function ContactSection() {
               </div>
 
               {/* Google Map Card */}
-              <div className="rounded-2xl overflow-hidden border border-[#f87b7b]/20 shadow-md bg-white">
+              <div className="rounded-2xl overflow-hidden border border-teal-500/20 shadow-md bg-white">
                 <div className="p-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[20px] text-[#e11d48]">location_on</span>
+                    <span className="material-symbols-outlined text-[20px] text-[#0d9488]">location_on</span>
                     <span className="font-label-md text-xs font-bold text-on-surface">Mississauga Headquarters</span>
                   </div>
                   <a
                     href={BRAND.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-bold text-[#e11d48] hover:bg-[#ffe4e6] transition-colors shadow-2xs"
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-bold text-[#0d9488] hover:bg-teal-50 transition-colors shadow-2xs"
                   >
                     <span>View on Google Maps</span>
                     <span className="material-symbols-outlined text-[14px]">open_in_new</span>

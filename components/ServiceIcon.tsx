@@ -153,7 +153,7 @@ export default function ServiceIcon({ id }: ServiceIconProps) {
 
     default:
       return (
-        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-tr from-[#f87b7b] to-[#f43f5e] flex items-center justify-center text-white shadow-md">
+        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-tr from-[#0d9488] to-[#0284c7] flex items-center justify-center text-white shadow-md">
           <span className="material-symbols-outlined text-[24px]">token</span>
         </div>
       );

@@ -53,11 +53,11 @@ export default function Testimonials() {
   };
 
   return (
-    <section className="w-full py-space-2xl bg-[#fff5f5]/70" id="testimonials">
+    <section className="w-full py-space-2xl bg-slate-50/70" id="testimonials">
       <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
         {/* Section Heading */}
         <div className="flex flex-col items-center text-center gap-space-xs mb-space-xl max-w-2xl mx-auto">
-          <span className="font-label-eyebrow text-label-eyebrow text-[#e11d48] uppercase tracking-widest font-bold">
+          <span className="font-label-eyebrow text-label-eyebrow text-[#0d9488] uppercase tracking-widest font-bold">
             Client Testimonials &amp; Reviews
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-on-surface tracking-tight leading-snug">

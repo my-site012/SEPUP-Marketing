@@ -96,19 +96,19 @@ export default function AboutPage() {
 
           <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
             <div className="max-w-3xl mx-auto text-center space-y-5">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-low border border-[#f87b7b]/20 shadow-xs">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-low border border-teal-500/20 shadow-xs">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#f87b7b] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#f43f5e]"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4ecdc4] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0d9488]"></span>
                 </span>
-                <span className="font-label-eyebrow text-label-eyebrow tracking-widest text-[#e11d48] uppercase font-bold text-xs">
+                <span className="font-label-eyebrow text-label-eyebrow tracking-widest text-[#0d9488] uppercase font-bold text-xs">
                   About Step Up Marketing • Mississauga & GTA
                 </span>
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight leading-[1.18]">
                 Supporting Growing Businesses Ready to{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#f87b7b] via-[#fb7185] to-[#f43f5e]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-slate-900 via-slate-800 to-[#0f766e]">
                   Scale With Marketing
                 </span>
                 .
@@ -123,7 +123,7 @@ export default function AboutPage() {
                 {HERO_TRUST_ITEMS.map((item, idx) => (
                   <div
                     key={idx}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#f87b7b]/20 shadow-xs text-xs font-semibold text-slate-800"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-teal-500/20 shadow-xs text-xs font-semibold text-slate-800"
                   >
                     <span
                       className="material-symbols-outlined text-[16px]"
@@ -139,7 +139,7 @@ export default function AboutPage() {
               <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#f87b7b] via-[#fb7185] to-[#f43f5e] hover:opacity-95 text-white font-bold shadow-md hover:shadow-lg transition-all"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-slate-900 via-slate-800 to-[#0f766e] hover:opacity-95 text-white font-bold shadow-md hover:shadow-lg transition-all"
                 >
                   <span>Book Free Discovery Call</span>
                   <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
@@ -180,7 +180,7 @@ export default function AboutPage() {
 
                   {/* Floating Experience Badge */}
                   <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md shadow-md border border-white/60">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#f43f5e] animate-pulse"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#0d9488] animate-pulse"></span>
                     <span className="text-xs font-bold text-slate-900">10+ Years Marketing Experience</span>
                   </div>
 
@@ -190,7 +190,7 @@ export default function AboutPage() {
                       <h3 className="text-base font-bold text-slate-900 leading-tight">
                         {FOUNDER_INFO.name}
                       </h3>
-                      <p className="text-xs font-semibold text-[#e11d48]">
+                      <p className="text-xs font-semibold text-[#0d9488]">
                         {FOUNDER_INFO.title}
                       </p>
                       <p className="text-[11px] text-slate-500 font-medium mt-0.5">
@@ -214,7 +214,7 @@ export default function AboutPage() {
 
               {/* Founder Story & Message */}
               <div className="lg:col-span-7 flex flex-col gap-5">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ffe4e6] text-[#e11d48] font-bold text-xs uppercase tracking-wider w-max">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal-50 text-[#0d9488] font-bold text-xs uppercase tracking-wider w-max">
                   Founder Spotlight
                 </div>
 
@@ -257,7 +257,7 @@ export default function AboutPage() {
                   </Link>
                   <a
                     href={`tel:${BRAND.phoneTel}`}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-rose-50 hover:bg-rose-100 text-primary font-semibold text-sm border border-rose-200/70 transition-all"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-teal-50 hover:bg-rose-100 text-primary font-semibold text-sm border border-teal-200/70 transition-all"
                   >
                     <span className="material-symbols-outlined text-[16px]">call</span>
                     <span>{BRAND.phoneDisplay}</span>
@@ -269,10 +269,10 @@ export default function AboutPage() {
         </section>
 
         {/* Mission & Vision Section */}
-        <section className="w-full py-16 bg-[#fff5f5]/60 border-y border-[#f87b7b]/15">
+        <section className="w-full py-16 bg-slate-50/60 border-y border-teal-500/15">
           <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#e11d48]">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#0d9488]">
                 Purpose & Direction
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
@@ -282,11 +282,11 @@ export default function AboutPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
               {/* Mission Card */}
-              <div className="p-8 rounded-3xl bg-white border border-[#f87b7b]/20 shadow-md relative overflow-hidden group hover:shadow-xl transition-all duration-300">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#f87b7b] to-[#f43f5e] text-white flex items-center justify-center shadow-md mb-6">
+              <div className="p-8 rounded-3xl bg-white border border-teal-500/20 shadow-md relative overflow-hidden group hover:shadow-xl transition-all duration-300">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#0d9488] to-[#0284c7] text-white flex items-center justify-center shadow-md mb-6">
                   <span className="material-symbols-outlined text-[28px]">rocket_launch</span>
                 </div>
-                <span className="text-xs font-bold text-[#e11d48] uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#0d9488] uppercase tracking-wider">
                   Our Mission
                 </span>
                 <p className="text-lg text-slate-800 leading-relaxed font-semibold mt-2">
@@ -314,7 +314,7 @@ export default function AboutPage() {
         <section className="w-full py-16 lg:py-24 bg-surface" id="values">
           <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
             <div className="text-center max-w-2xl mx-auto mb-14">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#e11d48]">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#0d9488]">
                 Guiding Principles
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mt-1">
@@ -332,7 +332,7 @@ export default function AboutPage() {
                   className="p-7 rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-12 h-12 rounded-2xl bg-[#fff5f5] text-[#e11d48] border border-[#f87b7b]/20 flex items-center justify-center mb-5 shadow-xs">
+                    <div className="w-12 h-12 rounded-2xl bg-slate-50 text-[#0d9488] border border-teal-500/20 flex items-center justify-center mb-5 shadow-xs">
                       <span className="material-symbols-outlined text-[24px]">
                         {val.icon}
                       </span>
@@ -344,7 +344,7 @@ export default function AboutPage() {
                       {val.description}
                     </p>
                   </div>
-                  <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-1.5 text-[11px] font-bold text-[#e11d48] uppercase tracking-wider">
+                  <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-1.5 text-[11px] font-bold text-[#0d9488] uppercase tracking-wider">
                     <span>Value #{idx + 1}</span>
                   </div>
                 </div>
@@ -357,7 +357,7 @@ export default function AboutPage() {
         <section className="w-full py-16 lg:py-24 bg-white border-t border-slate-100" id="different">
           <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
             <div className="text-center max-w-3xl mx-auto mb-14">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#e11d48]">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#0d9488]">
                 What Makes Us Different
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mt-1">
@@ -372,7 +372,7 @@ export default function AboutPage() {
               {ADVANTAGES.map((adv, idx) => (
                 <div
                   key={idx}
-                  className="p-6 rounded-3xl bg-slate-50/70 border border-slate-200/70 hover:bg-white hover:shadow-md hover:border-[#f87b7b]/30 transition-all duration-300 flex flex-col justify-between"
+                  className="p-6 rounded-3xl bg-slate-50/70 border border-slate-200/70 hover:bg-white hover:shadow-md hover:border-teal-500/30 transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
@@ -399,11 +399,11 @@ export default function AboutPage() {
         </section>
 
         {/* Industries Served (Exact 8 Sectors from Client Document) */}
-        <section className="w-full py-16 bg-[#fff5f5]/50 border-t border-[#f87b7b]/15">
+        <section className="w-full py-16 bg-slate-50/50 border-t border-teal-500/15">
           <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
               <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-[#e11d48]">
+                <span className="text-xs font-bold uppercase tracking-widest text-[#0d9488]">
                   Industries Served
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
@@ -415,7 +415,7 @@ export default function AboutPage() {
               </div>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#e11d48] hover:underline shrink-0"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0d9488] hover:underline shrink-0"
               >
                 <span>View Our Services</span>
                 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
@@ -426,10 +426,10 @@ export default function AboutPage() {
               {INDUSTRIES.map((ind) => (
                 <div
                   key={ind.id}
-                  className="p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-[#f87b7b]/40 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                  className="p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-teal-500/40 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-[10px] font-bold text-[#e11d48] uppercase tracking-wider block mb-1">
+                    <span className="text-[10px] font-bold text-[#0d9488] uppercase tracking-wider block mb-1">
                       {ind.category}
                     </span>
                     <h3 className="text-sm font-bold text-slate-900 leading-snug">

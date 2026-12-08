@@ -6,14 +6,14 @@ export default function WhyUsSection() {
     <section className="w-full py-space-2xl bg-surface" id="why-us">
       <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
         <div className="text-center max-w-2xl mx-auto mb-space-xl">
-          <span className="font-label-eyebrow text-label-eyebrow text-[#e11d48] uppercase tracking-widest font-bold">
-            The Step Up Difference
+          <span className="font-label-eyebrow text-label-eyebrow text-[#0d9488] uppercase tracking-widest font-bold">
+            Why Work With Us
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-on-surface tracking-tight leading-snug mt-1">
-            Why Growing Businesses Choose Step Up Marketing.
+            Straightforward Advice. Real Accountability.
           </h2>
           <p className="font-body-lead text-body-lead text-on-surface-variant mt-2">
-            We are your outsourced marketing department without the full-time overhead. We combine strategic marketing guidance with hands-on execution.
+            No bloated retainers or confusing jargon—just a dedicated team that treats your budget like its own.
           </p>
         </div>
 

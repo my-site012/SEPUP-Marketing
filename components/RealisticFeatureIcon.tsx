@@ -178,7 +178,7 @@ export default function RealisticFeatureIcon({
           
           {/* Popping asset cards (video, photo, doc) */}
           <div className="absolute -top-1.5 w-5 h-4 rounded-xs bg-white border border-slate-200 shadow-md flex items-center justify-center -rotate-6">
-            <span className="text-[6px] font-bold text-rose-500">RAW</span>
+            <span className="text-[6px] font-bold text-[#0d9488]">RAW</span>
           </div>
           <div className="absolute -top-1 w-5 h-4 rounded-xs bg-gradient-to-tr from-cyan-400 to-blue-500 shadow-md flex items-center justify-center rotate-6">
             <span className="text-[6px] font-bold text-white">4K</span>
@@ -241,7 +241,7 @@ export default function RealisticFeatureIcon({
         {/* Artist Palette with colorful paint blobs */}
         <div className="relative w-8 h-8 flex items-center justify-center">
           <div className="w-7 h-7 rounded-full bg-white shadow-md p-1 flex flex-wrap gap-0.5 items-center justify-center relative">
-            <div className="w-1.5 h-1.5 rounded-full bg-rose-500 shadow-2xs" />
+            <div className="w-1.5 h-1.5 rounded-full bg-[#0d9488] shadow-2xs" />
             <div className="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-2xs" />
             <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-2xs" />
             <div className="w-1.5 h-1.5 rounded-full bg-purple-500 shadow-2xs" />
@@ -265,7 +265,7 @@ export default function RealisticFeatureIcon({
             <div className="w-full h-1 bg-gradient-to-r from-pink-500 to-rose-500 rounded-2xs" />
           </div>
           {/* Notification badge */}
-          <div className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-rose-500 border border-white flex items-center justify-center shadow-xs">
+          <div className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-[#0d9488] border border-white flex items-center justify-center shadow-xs">
             <span className="text-[6px] font-bold text-white">✓</span>
           </div>
         </div>
@@ -281,7 +281,7 @@ export default function RealisticFeatureIcon({
         {/* Connected social nodes & heart bubble */}
         <div className="relative w-8 h-8 flex items-center justify-center">
           <div className="w-5 h-5 rounded-full bg-white shadow-md flex items-center justify-center">
-            <span className="text-[10px] text-rose-500">❤️</span>
+            <span className="text-[10px] text-[#0d9488]">❤️</span>
           </div>
           <div className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-cyan-400 border border-white shadow-xs" />
           <div className="absolute -bottom-0.5 -left-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white shadow-xs" />

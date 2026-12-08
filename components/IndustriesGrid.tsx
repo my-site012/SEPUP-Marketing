@@ -7,7 +7,7 @@ export default function IndustriesGrid() {
     <section className="w-full py-space-2xl bg-surface" id="industries">
       <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
         <div className="flex flex-col items-start gap-space-xs mb-space-xl max-w-3xl">
-          <span className="font-label-eyebrow text-label-eyebrow text-[#e11d48] uppercase tracking-widest font-bold">
+          <span className="font-label-eyebrow text-label-eyebrow text-[#0d9488] uppercase tracking-widest font-bold">
             Target Industries
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-on-surface tracking-tight leading-snug">
@@ -26,7 +26,7 @@ export default function IndustriesGrid() {
         </div>
 
         {/* Additional Industry Micro-Strip */}
-        <div className="mt-8 p-6 rounded-3xl bg-[#fff5f5] border border-[#f87b7b]/20 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div className="mt-8 p-6 rounded-3xl bg-slate-50 border border-teal-500/20 shadow-sm flex flex-wrap items-center justify-between gap-4">
           <span className="font-label-lg text-label-lg text-on-surface font-bold">
             Also Supporting Growing Canadian Businesses in:
           </span>
@@ -34,7 +34,7 @@ export default function IndustriesGrid() {
             {OTHER_SECTORS.map((sector) => (
               <span
                 key={sector}
-                className="px-4 py-2 rounded-full bg-white shadow-2xs font-label-md text-xs text-slate-800 border border-[#f87b7b]/15 font-semibold"
+                className="px-4 py-2 rounded-full bg-white shadow-2xs font-label-md text-xs text-slate-800 border border-teal-500/15 font-semibold"
               >
                 {sector}
               </span>

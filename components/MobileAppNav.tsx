@@ -79,7 +79,7 @@ export default function MobileAppNav() {
                 className="relative flex flex-col items-center justify-center -mt-5 group"
                 aria-label="Book Free Consultation"
               >
-                <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#f87b7b] via-[#fb7185] to-[#f43f5e] text-white flex items-center justify-center shadow-lg shadow-rose-500/30 group-active:scale-90 transition-transform duration-150 border-2 border-white ring-2 ring-rose-200/50">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-slate-900 via-slate-800 to-[#0f766e] text-white flex items-center justify-center shadow-lg shadow-rose-500/30 group-active:scale-90 transition-transform duration-150 border-2 border-white ring-2 ring-rose-200/50">
                   <span className="material-symbols-outlined text-[22px]">
                     {item.icon}
                   </span>

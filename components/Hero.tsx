@@ -6,9 +6,9 @@ import { HERO_TRUST_ITEMS, BRAND } from "@/lib/constants";
 export default function Hero() {
   return (
     <section className="relative w-full pt-8 pb-16 lg:pt-14 lg:pb-28 overflow-hidden bg-surface">
-      {/* Ambient Radial Glow with Brand Colors */}
+      {/* Ambient Radial Glow with Light Logo Colors */}
       <div 
-        className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-b from-[#f87b7b]/25 via-[#4ecdc4]/15 to-transparent blur-3xl pointer-events-none -z-10 rounded-full"
+        className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-r from-[#4ecdc4]/20 via-[#fbbf24]/15 to-[#38bdf8]/20 blur-3xl pointer-events-none -z-10 rounded-full"
         aria-hidden="true"
       />
 
@@ -17,46 +17,46 @@ export default function Hero() {
           {/* Left Column: Copy & Actions */}
           <div className="lg:col-span-7 flex flex-col items-start gap-space-sm z-10">
             {/* Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface-container-low border border-[#f87b7b]/20 shadow-sm">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-teal-50/80 border border-teal-200/70 shadow-sm">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#f87b7b] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#f43f5e]" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4ecdc4] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#0d9488]" />
               </span>
-              <span className="font-label-eyebrow text-label-eyebrow tracking-widest text-[#e11d48] uppercase font-bold">
-                Boutique Digital Marketing Agency • Mississauga &amp; GTA
+              <span className="font-label-eyebrow text-label-eyebrow tracking-widest text-[#0f766e] uppercase font-bold">
+                Mississauga &amp; GTA Digital Marketing
               </span>
             </div>
 
             {/* Main Display Headline */}
-            <h1 className="text-[28px] sm:text-4xl lg:text-[44px] font-extrabold text-on-surface tracking-tight leading-[1.16] max-w-2xl">
-              Supporting Businesses Ready To Scale With{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#f87b7b] via-[#fb923c] to-[#4ecdc4]">
-                Marketing Strategy &amp; Execution
+            <h1 className="text-[28px] sm:text-4xl lg:text-[46px] font-extrabold text-slate-900 tracking-tight leading-[1.15] max-w-2xl">
+              Honest Marketing That Helps{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0d9488] via-[#0284c7] to-[#d97706]">
+                Local Businesses Grow
               </span>
               .
             </h1>
 
             {/* Body Description */}
-            <p className="text-sm sm:text-base lg:text-[17px] leading-relaxed text-on-surface-variant max-w-xl">
-              Step Up Marketing is your outsourced marketing department without the full-time overhead. We support small and medium-sized businesses across Mississauga, Toronto, and the GTA with practical strategies, creative solutions, and hands-on execution.
+            <p className="text-sm sm:text-base lg:text-[17px] leading-relaxed text-slate-600 max-w-xl">
+              We work alongside business owners across Mississauga and the GTA to build websites, run ads that actually convert, and show up where your customers are looking.
             </p>
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-space-sm pt-space-xs w-full sm:w-auto">
               <Link
                 href="/contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#f87b7b] via-[#fb7185] to-[#f43f5e] hover:opacity-95 text-on-primary font-label-lg text-label-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 group font-bold text-center"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-label-lg text-label-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 group font-bold text-center"
               >
-                <span>Book a Free Strategy Call</span>
+                <span>Book a Free Call</span>
                 <span className="material-symbols-outlined text-[20px] transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
                   arrow_forward
                 </span>
               </Link>
               <Link
-                href="/services"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-surface-container-lowest hover:bg-[#fff1f2] border border-[#f87b7b]/20 text-on-surface font-label-lg text-label-lg shadow-sm hover:shadow-md transition-all duration-200 font-semibold text-center"
+                href="/case-studies"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white hover:bg-teal-50/70 border border-slate-200 hover:border-teal-300 text-slate-800 font-label-lg text-label-lg shadow-sm hover:shadow-md transition-all duration-200 font-semibold text-center"
               >
-                <span>Explore Our 11 Services</span>
+                <span>See Our Work</span>
               </Link>
             </div>
 
@@ -80,7 +80,7 @@ export default function Hero() {
           {/* Right Column: Canadian Boutique Growth Hub Preview */}
           <div className="lg:col-span-5 relative mt-6 lg:mt-0">
             {/* Ambient Background Glow */}
-            <div className="absolute -inset-2 bg-gradient-to-tr from-rose-200/40 via-amber-100/30 to-teal-100/40 rounded-[2.5rem] blur-2xl -z-10" />
+            <div className="absolute -inset-2 bg-gradient-to-tr from-[#4ecdc4]/25 via-amber-100/30 to-teal-100/40 rounded-[2.5rem] blur-2xl -z-10" />
 
             {/* Main Stage Frame */}
             <div className="rounded-3xl border border-slate-200/80 bg-white/95 backdrop-blur-xl shadow-2xl overflow-hidden">
@@ -105,12 +105,12 @@ export default function Hero() {
               {/* Stage Body */}
               <div className="p-5 sm:p-6 space-y-4">
                 {/* Agency Snapshot Card */}
-                <div className="p-4 rounded-2xl bg-gradient-to-br from-rose-50/70 to-teal-50/50 border border-slate-200/60">
+                <div className="p-4 rounded-2xl bg-gradient-to-br from-teal-50/70 to-teal-50/50 border border-slate-200/60">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                       Your Outsourced Marketing Team
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-white text-[11px] font-bold text-rose-600 border border-rose-100 shadow-2xs">
+                    <span className="px-2 py-0.5 rounded-full bg-white text-[11px] font-bold text-[#0d9488] border border-teal-100 shadow-2xs">
                       1 Point of Contact
                     </span>
                   </div>
@@ -122,7 +122,7 @@ export default function Hero() {
                 {/* 4 Pillars Quick Grid */}
                 <div className="grid grid-cols-2 gap-2.5">
                   <div className="p-3 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#f43f5e] mb-1">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#0d9488] mb-1">
                       <span className="material-symbols-outlined text-[15px]">campaign</span>
                       <span>ATTRACT</span>
                     </div>

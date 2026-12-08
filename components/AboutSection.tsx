@@ -10,7 +10,7 @@ export default function AboutSection() {
     <section className="w-full py-16 lg:py-24 bg-surface relative overflow-hidden" id="about">
       {/* Background ambient lighting */}
       <div 
-        className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-rose-200/30 rounded-full blur-3xl pointer-events-none -z-10" 
+        className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-[#4ecdc4]/20 rounded-full blur-3xl pointer-events-none -z-10" 
         aria-hidden="true" 
       />
       
@@ -19,8 +19,8 @@ export default function AboutSection() {
           
           {/* Owner Image - High-end modern card design */}
           <div className="lg:col-span-5 relative group">
-            {/* Ambient luxury glow backdrop */}
-            <div className="absolute -inset-2 bg-gradient-to-tr from-rose-400/25 via-pink-400/20 to-teal-300/25 rounded-[2.5rem] blur-xl opacity-75 group-hover:opacity-100 transition duration-500 -z-10" />
+            {/* Ambient glow backdrop using logo colors */}
+            <div className="absolute -inset-2 bg-gradient-to-tr from-[#4ecdc4]/25 via-[#fbbf24]/20 to-[#38bdf8]/25 rounded-[2.5rem] blur-xl opacity-75 group-hover:opacity-100 transition duration-500 -z-10" />
 
             <div className="relative rounded-[2rem] overflow-hidden shadow-2xl bg-white border-2 border-white/80 ring-1 ring-slate-900/5">
               {/* Photo Container */}
@@ -48,11 +48,11 @@ export default function AboutSection() {
                     <h3 className="text-lg font-extrabold text-white leading-tight">
                       {FOUNDER_INFO.name}
                     </h3>
-                    <p className="text-xs font-semibold text-rose-300">
+                    <p className="text-xs font-semibold text-teal-300">
                       {FOUNDER_INFO.title}
                     </p>
                     <p className="text-[11px] text-slate-300 font-medium mt-0.5 flex items-center gap-1">
-                      <span className="material-symbols-outlined text-[13px] text-rose-400">location_on</span>
+                      <span className="material-symbols-outlined text-[13px] text-teal-400">location_on</span>
                       <span>Mississauga & GTA, Ontario</span>
                     </p>
                   </div>
@@ -98,7 +98,7 @@ export default function AboutSection() {
 
           {/* Crisp, Focused Content Column (Not overloaded) */}
           <div className="lg:col-span-7 flex flex-col gap-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ffe4e6] text-[#e11d48] font-bold text-xs uppercase tracking-wider w-max">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal-50 text-[#0d9488] font-bold text-xs uppercase tracking-wider w-max">
               About Step Up Marketing
             </div>
 
@@ -111,11 +111,11 @@ export default function AboutSection() {
             </p>
 
             {/* Concise Story Quote Box */}
-            <div className="p-5 rounded-2xl bg-[#fff5f5] border border-[#f87b7b]/20 relative">
+            <div className="p-5 rounded-2xl bg-slate-50 border border-teal-500/20 relative">
               <p className="text-sm sm:text-base font-semibold text-slate-800 italic leading-relaxed">
                 &ldquo;We support business owners who have worked hard to build something real and want a trusted partner to help more people find it.&rdquo;
               </p>
-              <p className="text-xs font-bold text-[#e11d48] mt-2">
+              <p className="text-xs font-bold text-[#0d9488] mt-2">
                 — Garvita Uppal, Founder & Principal Consultant
               </p>
             </div>
@@ -124,7 +124,7 @@ export default function AboutSection() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900 mb-1">
-                  <span className="material-symbols-outlined text-[18px] text-[#e11d48]">storefront</span>
+                  <span className="material-symbols-outlined text-[18px] text-[#0d9488]">storefront</span>
                   <span>Business First</span>
                 </div>
                 <p className="text-xs text-slate-600 leading-snug">
@@ -165,7 +165,7 @@ export default function AboutSection() {
 
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-rose-50 hover:bg-rose-100 text-primary font-bold text-sm border border-rose-200/70 transition-all"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-teal-50 hover:bg-rose-100 text-primary font-bold text-sm border border-teal-200/70 transition-all"
               >
                 <span>Book Free Discovery Call</span>
                 <span className="material-symbols-outlined text-[18px]">calendar_today</span>

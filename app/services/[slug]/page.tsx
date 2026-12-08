@@ -209,8 +209,8 @@ export default function ServicePage({ params }: ServicePageProps) {
                     <span className="material-symbols-outlined text-[14px]">arrow_back</span>
                     <span>All Services</span>
                   </Link>
-                  <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#f87b7b]/20 text-[#fca5a5] font-label-eyebrow text-[11px] uppercase tracking-wider border border-[#f87b7b]/30">
-                    <span className="w-2 h-2 rounded-full bg-[#f87b7b] animate-pulse" />
+                  <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#4ecdc4]/20 text-teal-200 font-label-eyebrow text-[11px] uppercase tracking-wider border border-teal-500/30">
+                    <span className="w-2 h-2 rounded-full bg-[#4ecdc4] animate-pulse" />
                     <span>{service.badge}</span>
                   </div>
                 </div>
@@ -260,7 +260,7 @@ export default function ServicePage({ params }: ServicePageProps) {
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto mb-6">
                   <a
                     href="#service-inquiry"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#f87b7b] via-[#fb7185] to-[#f43f5e] hover:opacity-95 text-on-primary font-label-lg text-label-lg shadow-lg hover:shadow-xl transition-all duration-200 font-bold text-center"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-slate-900 via-slate-800 to-[#0f766e] hover:opacity-95 text-on-primary font-label-lg text-label-lg shadow-lg hover:shadow-xl transition-all duration-200 font-bold text-center"
                   >
                     <span>Request Custom Proposal</span>
                     <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
@@ -354,7 +354,7 @@ export default function ServicePage({ params }: ServicePageProps) {
               </a>
               <a
                 href="#service-inquiry"
-                className="shrink-0 px-3.5 sm:px-4 py-1.5 rounded-xl bg-[#f87b7b] hover:bg-[#f43f5e] text-white font-label-md text-xs sm:text-[13px] font-medium transition-colors"
+                className="shrink-0 px-3.5 sm:px-4 py-1.5 rounded-xl bg-[#4ecdc4] hover:bg-[#0d9488] text-white font-label-md text-xs sm:text-[13px] font-medium transition-colors"
               >
                 Book Call
               </a>
@@ -366,7 +366,7 @@ export default function ServicePage({ params }: ServicePageProps) {
         <section className="w-full py-16 bg-surface" id="overview">
           <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
             <div className="max-w-4xl mx-auto space-y-6">
-              <span className="font-label-eyebrow text-label-eyebrow text-[#e11d48] uppercase tracking-widest font-bold">
+              <span className="font-label-eyebrow text-label-eyebrow text-[#0d9488] uppercase tracking-widest font-bold">
                 Strategic Foundation
               </span>
               <h2 className="font-headline-xl text-3xl sm:text-4xl text-on-surface font-bold tracking-tight">
@@ -382,10 +382,10 @@ export default function ServicePage({ params }: ServicePageProps) {
         </section>
 
         {/* SECTION: BENEFITS & FEATURES (H2 Keyword-Focused) */}
-        <section className="w-full py-16 bg-[#fff5f5] border-t border-[#f87b7b]/15" id="benefits">
+        <section className="w-full py-16 bg-slate-50 border-t border-teal-500/15" id="benefits">
           <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
             <div className="max-w-4xl mx-auto">
-              <span className="font-label-eyebrow text-label-eyebrow text-[#e11d48] uppercase tracking-widest font-bold">
+              <span className="font-label-eyebrow text-label-eyebrow text-[#0d9488] uppercase tracking-widest font-bold">
                 Proven Benefits &amp; Features
               </span>
               <h2 className="font-headline-xl text-2xl sm:text-4xl text-on-surface font-extrabold tracking-tight mt-1 mb-6">
@@ -408,10 +408,10 @@ export default function ServicePage({ params }: ServicePageProps) {
         </section>
 
         {/* SECTION: HIGHLIGHTS & FEATURE ICONS GRID (Styled after Reference Image 5) */}
-        <section className="w-full py-16 bg-[#fff5f5] border-y border-[#f87b7b]/15" id="highlights">
+        <section className="w-full py-16 bg-slate-50 border-y border-teal-500/15" id="highlights">
           <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="font-label-eyebrow text-label-eyebrow text-[#e11d48] uppercase tracking-widest font-bold">
+              <span className="font-label-eyebrow text-label-eyebrow text-[#0d9488] uppercase tracking-widest font-bold">
                 Core Capabilities
               </span>
               <h2 className="font-headline-xl text-3xl sm:text-4xl text-on-surface font-bold tracking-tight mt-1">
@@ -454,7 +454,7 @@ export default function ServicePage({ params }: ServicePageProps) {
         <section className="w-full py-20 bg-surface" id="deliverables">
           <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
             <div className="text-center max-w-2xl mx-auto mb-14">
-              <span className="font-label-eyebrow text-label-eyebrow text-[#e11d48] uppercase tracking-widest font-bold">
+              <span className="font-label-eyebrow text-label-eyebrow text-[#0d9488] uppercase tracking-widest font-bold">
                 Transparent Scope
               </span>
               <h2 className="font-headline-xl text-3xl sm:text-4xl text-on-surface font-bold tracking-tight mt-1">
@@ -469,7 +469,7 @@ export default function ServicePage({ params }: ServicePageProps) {
               {service.deliverables.map((deliv, idx) => (
                 <div
                   key={deliv.title}
-                  className="p-8 rounded-3xl bg-[#fff5f5] border border-[#f87b7b]/20 shadow-sm flex flex-col justify-between"
+                  className="p-8 rounded-3xl bg-slate-50 border border-teal-500/20 shadow-sm flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
@@ -486,7 +486,7 @@ export default function ServicePage({ params }: ServicePageProps) {
                     <ul className="space-y-3.5">
                       {deliv.points.map((pt, pIdx) => (
                         <li key={pIdx} className="flex items-start gap-3">
-                          <span className="material-symbols-outlined text-[#e11d48] text-[20px] shrink-0 mt-0.5 material-symbols-filled">
+                          <span className="material-symbols-outlined text-[#0d9488] text-[20px] shrink-0 mt-0.5 material-symbols-filled">
                             check_circle
                           </span>
                           <span className="font-body-md text-on-surface text-[14px] leading-snug">
@@ -503,10 +503,10 @@ export default function ServicePage({ params }: ServicePageProps) {
         </section>
 
         {/* SECTION: FREQUENTLY ASKED QUESTIONS */}
-        <section className="w-full py-20 bg-[#fff5f5] border-t border-[#f87b7b]/15" id="faqs">
+        <section className="w-full py-20 bg-slate-50 border-t border-teal-500/15" id="faqs">
           <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="font-label-eyebrow text-label-eyebrow text-[#e11d48] uppercase tracking-widest font-bold">
+              <span className="font-label-eyebrow text-label-eyebrow text-[#0d9488] uppercase tracking-widest font-bold">
                 Clarity &amp; Questions
               </span>
               <h2 className="font-headline-xl text-3xl sm:text-4xl text-on-surface font-bold tracking-tight mt-1">
@@ -521,7 +521,7 @@ export default function ServicePage({ params }: ServicePageProps) {
               {service.faqs.map((faq, i) => (
                 <details
                   key={i}
-                  className="group p-6 rounded-2xl bg-surface-container-lowest border border-slate-200 shadow-sm open:border-[#f87b7b]/40 open:shadow-md transition-all cursor-pointer"
+                  className="group p-6 rounded-2xl bg-surface-container-lowest border border-slate-200 shadow-sm open:border-teal-500/40 open:shadow-md transition-all cursor-pointer"
                 >
                   <summary className="flex items-center justify-between font-headline-md text-lg font-bold text-on-surface list-none">
                     <span>{faq.question}</span>
@@ -544,7 +544,7 @@ export default function ServicePage({ params }: ServicePageProps) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
               <div className="lg:col-span-5 flex flex-col gap-6">
                 <div>
-                  <span className="font-label-eyebrow text-label-eyebrow text-[#e11d48] uppercase tracking-widest font-bold">
+                  <span className="font-label-eyebrow text-label-eyebrow text-[#0d9488] uppercase tracking-widest font-bold">
                     Start Your Project
                   </span>
                   <h2 className="font-headline-xl text-3xl sm:text-4xl text-on-surface font-bold tracking-tight mt-1">
@@ -555,7 +555,7 @@ export default function ServicePage({ params }: ServicePageProps) {
                   </p>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-[#fff5f5] border border-[#f87b7b]/20 space-y-3">
+                <div className="p-6 rounded-2xl bg-slate-50 border border-teal-500/20 space-y-3">
                   <p className="font-label-md text-on-surface font-bold uppercase tracking-wider">
                     Need immediate answers?
                   </p>

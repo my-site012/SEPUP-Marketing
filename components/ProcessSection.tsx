@@ -3,10 +3,10 @@ import { PROCESS_STEPS } from "@/lib/constants";
 
 export default function ProcessSection() {
   return (
-    <section className="w-full py-space-2xl bg-[#fff5f5]/80" id="solutions">
+    <section className="w-full py-space-2xl bg-slate-50/80" id="solutions">
       <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
         <div className="text-center max-w-2xl mx-auto mb-space-xl">
-          <span className="font-label-eyebrow text-label-eyebrow text-[#e11d48] uppercase tracking-widest font-bold">
+          <span className="font-label-eyebrow text-label-eyebrow text-[#0d9488] uppercase tracking-widest font-bold">
             Our Approach
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-on-surface tracking-tight leading-snug mt-1">

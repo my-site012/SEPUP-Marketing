@@ -122,19 +122,19 @@ export default function ContactPage() {
 
         <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
           <div className="max-w-3xl mx-auto text-center space-y-4">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-low border border-[#f87b7b]/20 shadow-xs">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-low border border-teal-500/20 shadow-xs">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#f87b7b] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#f43f5e]"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4ecdc4] opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0d9488]"></span>
               </span>
-              <span className="font-label-eyebrow text-label-eyebrow tracking-widest text-[#e11d48] uppercase font-bold text-xs">
+              <span className="font-label-eyebrow text-label-eyebrow tracking-widest text-[#0d9488] uppercase font-bold text-xs">
                 Get In Touch • Canadian Boutique Agency
               </span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight leading-[1.18]">
               Let’s Discuss How To{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#f87b7b] via-[#fb7185] to-[#f43f5e]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-slate-900 via-slate-800 to-[#0f766e]">
                 Grow Your Business
               </span>
               .
@@ -158,7 +158,7 @@ export default function ContactPage() {
               {/* Direct Channels Card */}
               <div className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200/80 shadow-md space-y-6">
                 <div>
-                  <span className="text-xs font-bold text-[#e11d48] uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#0d9488] uppercase tracking-wider">
                     Direct Communication
                   </span>
                   <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
@@ -173,9 +173,9 @@ export default function ContactPage() {
                   {/* Phone Call */}
                   <a
                     href={`tel:${BRAND.phoneTel}`}
-                    className="flex items-start gap-4 p-4 rounded-2xl bg-[#fff5f5] border border-[#f87b7b]/20 hover:border-[#f87b7b]/50 hover:bg-[#ffe4e6]/50 transition-all group"
+                    className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-teal-500/20 hover:border-teal-500/50 hover:bg-teal-50/50 transition-all group"
                   >
-                    <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-[#f87b7b] to-[#f43f5e] text-white flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
+                    <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-[#0d9488] to-[#0284c7] text-white flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
                       <span className="material-symbols-outlined text-[20px]">call</span>
                     </div>
                     <div>
@@ -183,7 +183,7 @@ export default function ContactPage() {
                       <span className="text-base font-bold text-slate-900 group-hover:text-primary transition-colors">
                         {BRAND.phoneDisplay}
                       </span>
-                      <span className="text-[11px] text-[#e11d48] font-medium block mt-0.5">
+                      <span className="text-[11px] text-[#0d9488] font-medium block mt-0.5">
                         Mon–Sat • 9:00 AM – 6:00 PM EST
                       </span>
                     </div>
@@ -213,7 +213,7 @@ export default function ContactPage() {
                   {/* Email */}
                   <a
                     href={`mailto:${BRAND.email}`}
-                    className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-[#f87b7b]/40 hover:bg-white transition-all group"
+                    className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-500/40 hover:bg-white transition-all group"
                   >
                     <div className="w-11 h-11 rounded-xl bg-slate-800 text-white flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
                       <span className="material-symbols-outlined text-[20px]">mail</span>
@@ -319,7 +319,7 @@ export default function ContactPage() {
 
               {/* What Happens Next? Timeline */}
               <div className="p-6 rounded-3xl bg-slate-50 border border-slate-200/80 space-y-4">
-                <span className="text-xs font-bold text-[#e11d48] uppercase tracking-wider block">
+                <span className="text-xs font-bold text-[#0d9488] uppercase tracking-wider block">
                   Transparent Process
                 </span>
                 <h3 className="text-lg font-bold text-slate-900">
@@ -328,7 +328,7 @@ export default function ContactPage() {
                 
                 <ol className="space-y-4 pt-1">
                   <li className="flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-[#f87b7b] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                    <span className="w-6 h-6 rounded-full bg-[#4ecdc4] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                       1
                     </span>
                     <div>
@@ -380,10 +380,10 @@ export default function ContactPage() {
       </section>
 
       {/* Service Coverage Areas */}
-      <section className="w-full py-16 bg-[#fff5f5]/70 border-t border-[#f87b7b]/15" id="service-areas">
+      <section className="w-full py-16 bg-slate-50/70 border-t border-teal-500/15" id="service-areas">
         <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#e11d48]">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#0d9488]">
               Geographic Coverage
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
@@ -401,7 +401,7 @@ export default function ContactPage() {
                 className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-xs"
               >
                 <div className="flex items-center gap-2.5 mb-3">
-                  <span className="material-symbols-outlined text-[#e11d48] text-[22px]">
+                  <span className="material-symbols-outlined text-[#0d9488] text-[22px]">
                     {idx === 0 ? "near_me" : "public"}
                   </span>
                   <h3 className="text-base font-bold text-slate-900">
@@ -428,7 +428,7 @@ export default function ContactPage() {
       <section className="w-full py-16 lg:py-20 bg-white border-t border-slate-100" id="faqs">
         <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#e11d48]">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#0d9488]">
               Got Questions?
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
@@ -443,7 +443,7 @@ export default function ContactPage() {
             {contactFaqs.map((faq, idx) => (
               <details
                 key={idx}
-                className="group p-5 rounded-2xl bg-slate-50/70 border border-slate-200/70 [&_summary::-webkit-details-marker]:hidden transition-all duration-200 hover:bg-white hover:border-[#f87b7b]/30 shadow-2xs open:bg-white open:border-[#f87b7b]/40 open:shadow-sm"
+                className="group p-5 rounded-2xl bg-slate-50/70 border border-slate-200/70 [&_summary::-webkit-details-marker]:hidden transition-all duration-200 hover:bg-white hover:border-teal-500/30 shadow-2xs open:bg-white open:border-teal-500/40 open:shadow-sm"
               >
                 <summary className="flex items-center justify-between cursor-pointer list-none gap-4">
                   <h3 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-primary transition-colors">
