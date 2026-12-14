@@ -103,6 +103,10 @@ export interface CmsSiteSettings {
   announcementLink: string;
   seoTitle: string;
   seoDescription: string;
+  googleSiteVerification: string;
+  ga4MeasurementId: string;
+  gtmContainerId: string;
+  facebookPixelId: string;
   testimonials: TestimonialItem[];
 }
 

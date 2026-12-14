@@ -35,6 +35,7 @@ type TabId =
   | "services"
   | "testimonials"
   | "seo"
+  | "tracking"
   | "media";
 
 interface CmsDashboardProps {
@@ -227,6 +228,7 @@ export default function CmsDashboard({
     { id: "services", label: `Services (${data.services.length})`, icon: <Layers className="w-4 h-4" /> },
     { id: "testimonials", label: `Reviews (${data.settings.testimonials.length})`, icon: <CheckCircle2 className="w-4 h-4" /> },
     { id: "seo", label: "On-Page SEO & Alt Tags", icon: <Globe className="w-4 h-4" /> },
+    { id: "tracking", label: "GSC, GA4, GTM & Pixel", icon: <LayoutDashboard className="w-4 h-4" /> },
     { id: "media", label: `Photo Library (${data.media.length})`, icon: <ImageIcon className="w-4 h-4" /> },
   ];
 
@@ -2116,6 +2118,162 @@ export default function CmsDashboard({
                       className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
                     />
                   </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* TRACKING, ANALYTICS & PIXELS */}
+          {activeTab === "tracking" && (
+            <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-6">
+              <div>
+                <h2 className="text-base font-extrabold text-slate-900">
+                  Google Search Console, GA4, GTM &amp; Facebook Pixel
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Paste your IDs or verification code below and click Save &amp; Publish All. Scripts load automatically across the entire site.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-extrabold text-slate-800">
+                      Google Search Console (Verification Code)
+                    </label>
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                        data.settings.googleSiteVerification
+                          ? "bg-emerald-100 text-emerald-800"
+                          : "bg-slate-200 text-slate-600"
+                      }`}
+                    >
+                      {data.settings.googleSiteVerification ? "Active" : "Not Set"}
+                    </span>
+                  </div>
+                  <input
+                    type="text"
+                    value={data.settings.googleSiteVerification}
+                    onChange={(e) =>
+                      setData((prev) => ({
+                        ...prev,
+                        settings: {
+                          ...prev.settings,
+                          googleSiteVerification: e.target.value,
+                        },
+                      }))
+                    }
+                    placeholder="e.g. abcdef1234567890_verification_token"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-mono"
+                  />
+                  <p className="text-[11px] text-slate-500">
+                    Outputs <code>&lt;meta name=&quot;google-site-verification&quot; /&gt;</code> in <code>&lt;head&gt;</code>.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-extrabold text-slate-800">
+                      Google Analytics 4 (GA4 Measurement ID)
+                    </label>
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                        data.settings.ga4MeasurementId
+                          ? "bg-emerald-100 text-emerald-800"
+                          : "bg-slate-200 text-slate-600"
+                      }`}
+                    >
+                      {data.settings.ga4MeasurementId ? "Active" : "Not Set"}
+                    </span>
+                  </div>
+                  <input
+                    type="text"
+                    value={data.settings.ga4MeasurementId}
+                    onChange={(e) =>
+                      setData((prev) => ({
+                        ...prev,
+                        settings: {
+                          ...prev.settings,
+                          ga4MeasurementId: e.target.value,
+                        },
+                      }))
+                    }
+                    placeholder="e.g. G-XXXXXXXXXX"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-mono"
+                  />
+                  <p className="text-[11px] text-slate-500">
+                    Loads official <code>gtag.js</code> script automatically.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-extrabold text-slate-800">
+                      Google Tag Manager (GTM Container ID)
+                    </label>
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                        data.settings.gtmContainerId
+                          ? "bg-emerald-100 text-emerald-800"
+                          : "bg-slate-200 text-slate-600"
+                      }`}
+                    >
+                      {data.settings.gtmContainerId ? "Active" : "Not Set"}
+                    </span>
+                  </div>
+                  <input
+                    type="text"
+                    value={data.settings.gtmContainerId}
+                    onChange={(e) =>
+                      setData((prev) => ({
+                        ...prev,
+                        settings: {
+                          ...prev.settings,
+                          gtmContainerId: e.target.value,
+                        },
+                      }))
+                    }
+                    placeholder="e.g. GTM-XXXXXXX"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-mono"
+                  />
+                  <p className="text-[11px] text-slate-500">
+                    Loads GTM script + noscript fallback across all pages.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-extrabold text-slate-800">
+                      Facebook / Meta Pixel ID
+                    </label>
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                        data.settings.facebookPixelId
+                          ? "bg-emerald-100 text-emerald-800"
+                          : "bg-slate-200 text-slate-600"
+                      }`}
+                    >
+                      {data.settings.facebookPixelId ? "Active" : "Not Set"}
+                    </span>
+                  </div>
+                  <input
+                    type="text"
+                    value={data.settings.facebookPixelId}
+                    onChange={(e) =>
+                      setData((prev) => ({
+                        ...prev,
+                        settings: {
+                          ...prev.settings,
+                          facebookPixelId: e.target.value,
+                        },
+                      }))
+                    }
+                    placeholder="e.g. 123456789012345"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-mono"
+                  />
+                  <p className="text-[11px] text-slate-500">
+                    Initializes <code>fbq(&apos;init&apos;)</code> and tracks <code>PageView</code>.
+                  </p>
                 </div>
               </div>
             </div>

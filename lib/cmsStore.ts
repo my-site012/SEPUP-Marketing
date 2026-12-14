@@ -60,6 +60,10 @@ export function getDefaultCmsData(): CmsData {
       seoTitle: "Step Up Marketing | Supporting Businesses Ready to Scale with Marketing",
       seoDescription:
         "Boutique digital marketing agency in Mississauga & GTA supporting growing businesses with practical marketing strategies, creative solutions, and hands-on execution.",
+      googleSiteVerification: "",
+      ga4MeasurementId: "",
+      gtmContainerId: "",
+      facebookPixelId: "",
       testimonials: TESTIMONIALS,
     },
     pageSeo: {
