@@ -5,29 +5,26 @@ import { BRAND, SERVICE_AREAS } from "@/lib/constants";
 import ContactForm from "@/components/ContactForm";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { getCmsData } from "@/lib/cmsStore";
 
-export const metadata: Metadata = {
-  title: "Contact Us | Step Up Marketing - Mississauga & GTA Marketing Agency",
-  description:
-    "Get in touch with Step Up Marketing in Mississauga, ON. Book a free 30-minute discovery call or call +1 (416) 873-5556 for honest digital marketing advice.",
-  keywords: [
-    "Contact Step Up Marketing",
-    "Digital Marketing Agency Mississauga Contact",
-    "Toronto Marketing Consultant Phone",
-    "Book Marketing Consultation Canada",
-    "Mississauga SEO Agency Address",
-  ],
-  alternates: {
-    canonical: "https://www.stepupmarketing.ca/contact",
-  },
-  openGraph: {
-    title: "Contact Us | Step Up Marketing - Book a Free Strategy Call",
-    description:
-      "Ready to step up your marketing? Call +1 (416) 873-5556 or send an inquiry to our Mississauga, Ontario team.",
-    url: "https://www.stepupmarketing.ca/contact",
-    siteName: BRAND.name,
-  },
-};
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await getCmsData();
+  const seo = cms.pageSeo.contact;
+  return {
+    title: { absolute: seo.title },
+    description: seo.description,
+    alternates: { canonical: "https://www.stepupmarketing.ca/contact" },
+    openGraph: {
+      title: seo.title,
+      description: seo.description,
+      url: "https://www.stepupmarketing.ca/contact",
+      siteName: BRAND.name,
+      images: seo.ogImage ? [{ url: seo.ogImage }] : undefined,
+    },
+  };
+}
 
 export default function ContactPage() {
   const jsonLd = {

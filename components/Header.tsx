@@ -11,6 +11,7 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const cms = useCmsSettings();
   const logoSrc = cms?.headerLogo || BRAND.headerLogo;
+  const logoAlt = cms?.headerLogoAlt || "Step Up Marketing Logo";
   const brandName = cms?.brandName || BRAND.name;
   const navItems = cms?.navItems?.length ? cms.navItems : NAV_ITEMS;
   const phoneTel = cms?.phoneTel || BRAND.phoneTel;
@@ -35,7 +36,7 @@ export default function Header() {
             <div className="relative h-9 w-24 sm:h-10 sm:w-28 md:h-11 md:w-32 shrink-0 transition-transform duration-200 group-hover:scale-[1.03]">
               <Image
                 src={logoSrc}
-                alt={`${brandName} Logo`}
+                alt={logoAlt}
                 fill
                 sizes="(max-width: 640px) 100px, 130px"
                 className="object-contain object-left"

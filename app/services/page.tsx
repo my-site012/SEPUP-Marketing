@@ -6,17 +6,26 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SERVICES_DATA } from "@/lib/servicesData";
 import { BRAND } from "@/lib/constants";
+import { getCmsData } from "@/lib/cmsStore";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Digital Marketing Services in Mississauga & GTA | Step Up Marketing",
-  },
-  description:
-    "Explore our 11 core marketing capabilities: Branding, Websites, Google Business, Social Media, Content, Photo & Video Shoots, Google Ads, Meta Ads, Email, and Strategy.",
-  alternates: {
-    canonical: "https://www.stepupmarketing.ca/services",
-  },
-};
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await getCmsData();
+  const seo = cms.pageSeo.services;
+  return {
+    title: { absolute: seo.title },
+    description: seo.description,
+    alternates: { canonical: "https://www.stepupmarketing.ca/services" },
+    openGraph: {
+      title: seo.title,
+      description: seo.description,
+      url: "https://www.stepupmarketing.ca/services",
+      siteName: BRAND.name,
+      images: seo.ogImage ? [{ url: seo.ogImage }] : undefined,
+    },
+  };
+}
 
 export default function ServicesIndexPage() {
   // Deduplicate to show the 11 primary services (excluding legacy URL aliases)

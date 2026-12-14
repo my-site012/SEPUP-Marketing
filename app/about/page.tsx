@@ -13,38 +13,26 @@ import {
   INDUSTRIES,
   HERO_TRUST_ITEMS,
 } from "@/lib/constants";
+import { getCmsData } from "@/lib/cmsStore";
 
-export const metadata: Metadata = {
-  title: "About Us | Step Up Marketing - Mississauga & GTA Marketing Partner",
-  description:
-    "Learn about Step Up Marketing, our founder Garvita Uppal, our boutique Canadian approach, core values, and hands-on marketing execution for growing SMBs.",
-  keywords: [
-    "About Step Up Marketing",
-    "Garvita Uppal",
-    "Digital Marketing Agency Mississauga",
-    "Boutique Marketing Toronto",
-    "GTA Marketing Consultant",
-    "Small Business Marketing Canada",
-  ],
-  alternates: {
-    canonical: "https://www.stepupmarketing.ca/about",
-  },
-  openGraph: {
-    title: "About Us | Step Up Marketing - Boutique Digital Growth Partner",
-    description:
-      "Founded by Garvita Uppal, Step Up Marketing helps Canadian SMBs in Mississauga & GTA scale with honest guidance, practical strategy, and end-to-end execution.",
-    url: "https://www.stepupmarketing.ca/about",
-    siteName: BRAND.name,
-    images: [
-      {
-        url: "/founder.png",
-        width: 800,
-        height: 1000,
-        alt: "Garvita Uppal - Founder & Principal Consultant at Step Up Marketing",
-      },
-    ],
-  },
-};
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await getCmsData();
+  const seo = cms.pageSeo.about;
+  return {
+    title: { absolute: seo.title },
+    description: seo.description,
+    alternates: { canonical: "https://www.stepupmarketing.ca/about" },
+    openGraph: {
+      title: seo.title,
+      description: seo.description,
+      url: "https://www.stepupmarketing.ca/about",
+      siteName: BRAND.name,
+      images: seo.ogImage ? [{ url: seo.ogImage }] : undefined,
+    },
+  };
+}
 
 export default function AboutPage() {
   const jsonLd = {

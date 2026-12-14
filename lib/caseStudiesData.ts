@@ -33,6 +33,8 @@ export interface CaseStudyItem {
   number: string;
   clientName: string;
   logo?: string;
+  metaTitle?: string;
+  metaDescription?: string;
   industry: string;
   category: Exclude<CaseStudyCategory, "All">;
   services: string[];

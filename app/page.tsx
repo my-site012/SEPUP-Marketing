@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import TrustBar from "@/components/TrustBar";
@@ -17,6 +18,20 @@ import Footer from "@/components/Footer";
 import { getCmsData } from "@/lib/cmsStore";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await getCmsData();
+  const seo = cms.pageSeo.home;
+  return {
+    title: { absolute: seo.title },
+    description: seo.description,
+    openGraph: {
+      title: seo.title,
+      description: seo.description,
+      images: seo.ogImage ? [{ url: seo.ogImage }] : undefined,
+    },
+  };
+}
 
 export default async function HomePage() {
   const cms = await getCmsData();

@@ -23,8 +23,8 @@ export async function generateMetadata({
   );
   if (!page) return {};
   return {
-    title: { absolute: `${page.title} | Step Up Marketing` },
-    description: page.subtitle,
+    title: { absolute: page.metaTitle || `${page.title} | Step Up Marketing` },
+    description: page.metaDescription || page.subtitle,
   };
 }
 
@@ -70,7 +70,7 @@ export default async function CustomCmsPage({ params }: CustomPageProps) {
               <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden bg-slate-100 border border-slate-200 shadow-lg">
                 <Image
                   src={page.coverImage}
-                  alt={page.title}
+                  alt={page.coverImageAlt || page.title}
                   fill
                   sizes="(max-width: 1024px) 100vw, 896px"
                   className="object-cover"

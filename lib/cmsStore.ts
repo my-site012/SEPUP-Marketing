@@ -12,7 +12,9 @@ export function getDefaultCmsData(): CmsData {
       brandName: BRAND.name,
       tagline: BRAND.tagline,
       headerLogo: BRAND.headerLogo,
+      headerLogoAlt: "Step Up Marketing Logo",
       footerLogo: BRAND.footerLogo,
+      footerLogoAlt: "Step Up Marketing Logo",
       headerCtaText: "Let's Talk",
       headerCtaHref: "/contact",
       navItems: NAV_ITEMS.map((n) => ({ label: n.label, href: n.href })),
@@ -45,6 +47,7 @@ export function getDefaultCmsData(): CmsData {
       founderName: FOUNDER_INFO.name,
       founderTitle: FOUNDER_INFO.title,
       founderPhoto: FOUNDER_INFO.photo,
+      founderPhotoAlt: "Garvita Uppal - Founder & Principal Consultant at Step Up Marketing",
       founderBio: FOUNDER_INFO.bio,
       aboutMission: FOUNDER_INFO.mission,
       aboutVision: FOUNDER_INFO.vision,
@@ -58,6 +61,44 @@ export function getDefaultCmsData(): CmsData {
       seoDescription:
         "Boutique digital marketing agency in Mississauga & GTA supporting growing businesses with practical marketing strategies, creative solutions, and hands-on execution.",
       testimonials: TESTIMONIALS,
+    },
+    pageSeo: {
+      home: {
+        title: "Step Up Marketing | Honest Digital Marketing in Mississauga & GTA",
+        description:
+          "Boutique digital marketing agency in Mississauga & GTA helping local businesses grow with websites, Google Ads, Meta Ads, and SEO.",
+        ogImage: "/founder.png",
+      },
+      about: {
+        title: "About Us | Step Up Marketing - Mississauga & GTA Marketing Partner",
+        description:
+          "Learn about Step Up Marketing, founder Garvita Uppal, our boutique Canadian approach, and hands-on marketing execution.",
+        ogImage: "/founder.png",
+      },
+      services: {
+        title: "Digital Marketing Services in Mississauga & GTA | Step Up Marketing",
+        description:
+          "Explore our 11 core marketing services: Branding, Websites, Google Business Profile, Social Media, Content, Google Ads, Meta Ads, Email, and Strategy.",
+        ogImage: "/logo.png",
+      },
+      caseStudies: {
+        title: "Case Studies & Client Work | Step Up Marketing",
+        description:
+          "Real businesses. Real challenges. Explore how Step Up Marketing helps brands across Ontario build visibility and generate leads.",
+        ogImage: "/logo.png",
+      },
+      blog: {
+        title: "Marketing Blog & Practical Guides | Step Up Marketing",
+        description:
+          "Straightforward marketing guides, local SEO tips, and paid advertising insights for small and medium-sized businesses.",
+        ogImage: "/logo.png",
+      },
+      contact: {
+        title: "Contact Us | Step Up Marketing - Mississauga & GTA",
+        description:
+          "Book a free strategy call with Step Up Marketing in Mississauga, Ontario. Call +1 (416) 873-5556 or chat on WhatsApp.",
+        ogImage: "/logo.png",
+      },
     },
     caseStudies: CASE_STUDIES,
     blogs: [
@@ -180,6 +221,10 @@ export async function getCmsData(): Promise<CmsData> {
           testimonials: parsed.settings?.testimonials?.length
             ? parsed.settings.testimonials
             : defaults.settings.testimonials,
+        },
+        pageSeo: {
+          ...defaults.pageSeo,
+          ...(parsed.pageSeo || {}),
         },
         caseStudies: parsed.caseStudies?.length ? parsed.caseStudies : defaults.caseStudies,
         blogs: parsed.blogs ?? defaults.blogs,

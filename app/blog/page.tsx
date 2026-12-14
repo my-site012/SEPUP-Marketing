@@ -10,23 +10,22 @@ import { BRAND } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Marketing Blog & Practical Guides | Step Up Marketing",
-  },
-  description:
-    "Straightforward marketing guides, local SEO tips, and paid advertising insights for small and medium-sized businesses.",
-  alternates: {
-    canonical: "https://www.stepupmarketing.ca/blog",
-  },
-  openGraph: {
-    title: "Blog | Step Up Marketing",
-    description:
-      "Practical digital marketing guides for Mississauga & GTA businesses.",
-    url: "https://www.stepupmarketing.ca/blog",
-    siteName: BRAND.name,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await getCmsData();
+  const seo = cms.pageSeo.blog;
+  return {
+    title: { absolute: seo.title },
+    description: seo.description,
+    alternates: { canonical: "https://www.stepupmarketing.ca/blog" },
+    openGraph: {
+      title: seo.title,
+      description: seo.description,
+      url: "https://www.stepupmarketing.ca/blog",
+      siteName: BRAND.name,
+      images: seo.ogImage ? [{ url: seo.ogImage }] : undefined,
+    },
+  };
+}
 
 export default async function BlogIndexPage() {
   const cms = await getCmsData();

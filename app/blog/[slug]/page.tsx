@@ -21,8 +21,8 @@ export async function generateMetadata({
   const post = cms.blogs.find((p) => p.slug === params.slug && p.published);
   if (!post) return {};
   return {
-    title: { absolute: `${post.title} | Step Up Marketing Blog` },
-    description: post.excerpt,
+    title: { absolute: post.metaTitle || `${post.title} | Step Up Marketing Blog` },
+    description: post.metaDescription || post.excerpt,
   };
 }
 
@@ -82,7 +82,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden bg-slate-100 border border-slate-200 shadow-lg">
                   <Image
                     src={post.coverImage}
-                    alt={post.title}
+                    alt={post.coverImageAlt || post.title}
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 896px"

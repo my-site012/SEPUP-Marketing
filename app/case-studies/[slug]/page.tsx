@@ -34,15 +34,15 @@ export async function generateMetadata({
 
   return {
     title: {
-      absolute: `${cs.clientName} Case Study | Step Up Marketing`,
+      absolute: cs.metaTitle || `${cs.clientName} Case Study | Step Up Marketing`,
     },
-    description: cs.summary,
+    description: cs.metaDescription || cs.summary,
     alternates: {
       canonical: `https://www.stepupmarketing.ca/case-studies/${cs.slug}`,
     },
     openGraph: {
-      title: `${cs.clientName}: ${cs.headline}`,
-      description: cs.summary,
+      title: cs.metaTitle || `${cs.clientName}: ${cs.headline}`,
+      description: cs.metaDescription || cs.summary,
       url: `https://www.stepupmarketing.ca/case-studies/${cs.slug}`,
       siteName: BRAND.name,
       images: [

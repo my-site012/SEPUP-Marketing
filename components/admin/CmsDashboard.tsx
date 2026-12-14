@@ -34,6 +34,7 @@ type TabId =
   | "pages"
   | "services"
   | "testimonials"
+  | "seo"
   | "media";
 
 interface CmsDashboardProps {
@@ -225,6 +226,7 @@ export default function CmsDashboard({
     { id: "pages", label: `Custom Pages (${data.customPages.length})`, icon: <Globe className="w-4 h-4" /> },
     { id: "services", label: `Services (${data.services.length})`, icon: <Layers className="w-4 h-4" /> },
     { id: "testimonials", label: `Reviews (${data.settings.testimonials.length})`, icon: <CheckCircle2 className="w-4 h-4" /> },
+    { id: "seo", label: "On-Page SEO & Alt Tags", icon: <Globe className="w-4 h-4" /> },
     { id: "media", label: `Photo Library (${data.media.length})`, icon: <ImageIcon className="w-4 h-4" /> },
   ];
 
@@ -1040,6 +1042,62 @@ export default function CmsDashboard({
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                        Hero Image Alt Tag (SEO)
+                      </label>
+                      <input
+                        type="text"
+                        value={cs.heroImageAlt}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setData((prev) => {
+                            const next = [...prev.caseStudies];
+                            next[idx] = { ...next[idx], heroImageAlt: val };
+                            return { ...prev, caseStudies: next };
+                          });
+                        }}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                        Meta Title (SEO)
+                      </label>
+                      <input
+                        type="text"
+                        value={cs.metaTitle || ""}
+                        placeholder={`${cs.clientName} Case Study | Step Up Marketing`}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setData((prev) => {
+                            const next = [...prev.caseStudies];
+                            next[idx] = { ...next[idx], metaTitle: val || undefined };
+                            return { ...prev, caseStudies: next };
+                          });
+                        }}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                        Meta Description (SEO)
+                      </label>
+                      <input
+                        type="text"
+                        value={cs.metaDescription || ""}
+                        placeholder={cs.summary}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setData((prev) => {
+                            const next = [...prev.caseStudies];
+                            next[idx] = { ...next[idx], metaDescription: val || undefined };
+                            return { ...prev, caseStudies: next };
+                          });
+                        }}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -1146,6 +1204,62 @@ export default function CmsDashboard({
                           setData((prev) => {
                             const next = [...prev.caseStudies];
                             next[idx] = { ...next[idx], headline: val };
+                            return { ...prev, caseStudies: next };
+                          });
+                        }}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                        Hero Image Alt Tag (SEO)
+                      </label>
+                      <input
+                        type="text"
+                        value={cs.heroImageAlt}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setData((prev) => {
+                            const next = [...prev.caseStudies];
+                            next[idx] = { ...next[idx], heroImageAlt: val };
+                            return { ...prev, caseStudies: next };
+                          });
+                        }}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                        Meta Title (SEO)
+                      </label>
+                      <input
+                        type="text"
+                        value={cs.metaTitle || ""}
+                        placeholder={`${cs.clientName} Case Study | Step Up Marketing`}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setData((prev) => {
+                            const next = [...prev.caseStudies];
+                            next[idx] = { ...next[idx], metaTitle: val || undefined };
+                            return { ...prev, caseStudies: next };
+                          });
+                        }}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                        Meta Description (SEO)
+                      </label>
+                      <input
+                        type="text"
+                        value={cs.metaDescription || ""}
+                        placeholder={cs.summary}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setData((prev) => {
+                            const next = [...prev.caseStudies];
+                            next[idx] = { ...next[idx], metaDescription: val || undefined };
                             return { ...prev, caseStudies: next };
                           });
                         }}
@@ -1273,7 +1387,68 @@ export default function CmsDashboard({
                         className="p-1.5 rounded-lg text-red-600 hover:bg-red-50"
                       >
                         <Trash2 className="w-4 h-4" />
+                        <Trash2 className="w-4 h-4" />
                       </button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                        Cover Image Alt Tag (SEO)
+                      </label>
+                      <input
+                        type="text"
+                        value={post.coverImageAlt || ""}
+                        placeholder={post.title}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setData((prev) => {
+                            const next = [...prev.blogs];
+                            next[idx] = { ...next[idx], coverImageAlt: val };
+                            return { ...prev, blogs: next };
+                          });
+                        }}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                        Meta Title (SEO)
+                      </label>
+                      <input
+                        type="text"
+                        value={post.metaTitle || ""}
+                        placeholder={post.title}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setData((prev) => {
+                            const next = [...prev.blogs];
+                            next[idx] = { ...next[idx], metaTitle: val || undefined };
+                            return { ...prev, blogs: next };
+                          });
+                        }}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                        Meta Description (SEO)
+                      </label>
+                      <input
+                        type="text"
+                        value={post.metaDescription || ""}
+                        placeholder={post.excerpt}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setData((prev) => {
+                            const next = [...prev.blogs];
+                            next[idx] = { ...next[idx], metaDescription: val || undefined };
+                            return { ...prev, blogs: next };
+                          });
+                        }}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
                     </div>
                   </div>
 
@@ -1440,6 +1615,66 @@ export default function CmsDashboard({
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                        Cover Image Alt Tag (SEO)
+                      </label>
+                      <input
+                        type="text"
+                        value={pg.coverImageAlt || ""}
+                        placeholder={pg.title}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setData((prev) => {
+                            const next = [...prev.customPages];
+                            next[idx] = { ...next[idx], coverImageAlt: val };
+                            return { ...prev, customPages: next };
+                          });
+                        }}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                        Meta Title (SEO)
+                      </label>
+                      <input
+                        type="text"
+                        value={pg.metaTitle || ""}
+                        placeholder={pg.title}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setData((prev) => {
+                            const next = [...prev.customPages];
+                            next[idx] = { ...next[idx], metaTitle: val || undefined };
+                            return { ...prev, customPages: next };
+                          });
+                        }}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                        Meta Description (SEO)
+                      </label>
+                      <input
+                        type="text"
+                        value={pg.metaDescription || ""}
+                        placeholder={pg.subtitle}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setData((prev) => {
+                            const next = [...prev.customPages];
+                            next[idx] = { ...next[idx], metaDescription: val || undefined };
+                            return { ...prev, customPages: next };
+                          });
+                        }}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
                     </div>
                   </div>
 
@@ -1724,6 +1959,165 @@ export default function CmsDashboard({
                   />
                 </div>
               ))}
+            </div>
+          )}
+
+          {/* ON-PAGE SEO & IMAGE ALT TAGS */}
+          {activeTab === "seo" && (
+            <div className="space-y-6">
+              <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-5">
+                <div>
+                  <h2 className="text-base font-extrabold text-slate-900">
+                    Page-by-Page Meta Titles &amp; Descriptions
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Recommended: Meta Title 50–60 chars, Meta Description 140–160 chars.
+                  </p>
+                </div>
+
+                {(
+                  [
+                    ["home", "Homepage (/)"],
+                    ["about", "About Us (/about)"],
+                    ["services", "Services (/services)"],
+                    ["caseStudies", "Case Studies (/case-studies)"],
+                    ["blog", "Blog (/blog)"],
+                    ["contact", "Contact (/contact)"],
+                  ] as const
+                ).map(([pageKey, pageLabel]) => {
+                  const seo = data.pageSeo[pageKey];
+                  return (
+                    <div
+                      key={pageKey}
+                      className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3"
+                    >
+                      <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0d9488]">
+                        {pageLabel}
+                      </h3>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div>
+                          <div className="flex justify-between text-[11px] font-bold text-slate-600 mb-1">
+                            <span>Meta Title</span>
+                            <span className="text-slate-400">{seo.title.length} chars</span>
+                          </div>
+                          <input
+                            type="text"
+                            value={seo.title}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setData((prev) => ({
+                                ...prev,
+                                pageSeo: {
+                                  ...prev.pageSeo,
+                                  [pageKey]: { ...prev.pageSeo[pageKey], title: val },
+                                },
+                              }));
+                            }}
+                            className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                            OG Share Image URL
+                          </label>
+                          <input
+                            type="text"
+                            value={seo.ogImage || ""}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setData((prev) => ({
+                                ...prev,
+                                pageSeo: {
+                                  ...prev.pageSeo,
+                                  [pageKey]: { ...prev.pageSeo[pageKey], ogImage: val },
+                                },
+                              }));
+                            }}
+                            className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs"
+                          />
+                        </div>
+                      </div>
+                      <div>
+                        <div className="flex justify-between text-[11px] font-bold text-slate-600 mb-1">
+                          <span>Meta Description</span>
+                          <span className="text-slate-400">{seo.description.length} chars</span>
+                        </div>
+                        <textarea
+                          rows={2}
+                          value={seo.description}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setData((prev) => ({
+                              ...prev,
+                              pageSeo: {
+                                ...prev.pageSeo,
+                                [pageKey]: { ...prev.pageSeo[pageKey], description: val },
+                              },
+                            }));
+                          }}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs"
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-4">
+                <h2 className="text-base font-extrabold text-slate-900">
+                  Global Image Alt Tags
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                      Header Logo Alt Tag
+                    </label>
+                    <input
+                      type="text"
+                      value={data.settings.headerLogoAlt}
+                      onChange={(e) =>
+                        setData((prev) => ({
+                          ...prev,
+                          settings: { ...prev.settings, headerLogoAlt: e.target.value },
+                        }))
+                      }
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                      Footer Logo Alt Tag
+                    </label>
+                    <input
+                      type="text"
+                      value={data.settings.footerLogoAlt}
+                      onChange={(e) =>
+                        setData((prev) => ({
+                          ...prev,
+                          settings: { ...prev.settings, footerLogoAlt: e.target.value },
+                        }))
+                      }
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                      Founder Photo Alt Tag
+                    </label>
+                    <input
+                      type="text"
+                      value={data.settings.founderPhotoAlt}
+                      onChange={(e) =>
+                        setData((prev) => ({
+                          ...prev,
+                          settings: { ...prev.settings, founderPhotoAlt: e.target.value },
+                        }))
+                      }
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
           )}
 

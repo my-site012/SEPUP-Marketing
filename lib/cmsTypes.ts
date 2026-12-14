@@ -5,9 +5,12 @@ export interface BlogPost {
   id: string;
   slug: string;
   title: string;
+  metaTitle?: string;
+  metaDescription?: string;
   excerpt: string;
   content: string;
   coverImage: string;
+  coverImageAlt?: string;
   category: string;
   author: string;
   publishedAt: string;
@@ -19,11 +22,29 @@ export interface CustomPage {
   id: string;
   slug: string;
   title: string;
+  metaTitle?: string;
+  metaDescription?: string;
   subtitle: string;
   coverImage?: string;
+  coverImageAlt?: string;
   content: string;
   published: boolean;
   updatedAt: string;
+}
+
+export interface PageSeoMeta {
+  title: string;
+  description: string;
+  ogImage?: string;
+}
+
+export interface CmsPageSeoMap {
+  home: PageSeoMeta;
+  about: PageSeoMeta;
+  services: PageSeoMeta;
+  caseStudies: PageSeoMeta;
+  blog: PageSeoMeta;
+  contact: PageSeoMeta;
 }
 
 export interface CmsNavItem {
@@ -45,7 +66,9 @@ export interface CmsSiteSettings {
   brandName: string;
   tagline: string;
   headerLogo: string;
+  headerLogoAlt: string;
   footerLogo: string;
+  footerLogoAlt: string;
   headerCtaText: string;
   headerCtaHref: string;
   navItems: CmsNavItem[];
@@ -69,6 +92,7 @@ export interface CmsSiteSettings {
   founderName: string;
   founderTitle: string;
   founderPhoto: string;
+  founderPhotoAlt: string;
   founderBio: string;
   aboutMission: string;
   aboutVision: string;
@@ -94,12 +118,14 @@ export interface CmsServiceSummary {
 export interface CmsMediaItem {
   id: string;
   name: string;
+  alt?: string;
   url: string;
   uploadedAt: string;
 }
 
 export interface CmsData {
   settings: CmsSiteSettings;
+  pageSeo: CmsPageSeoMap;
   caseStudies: CaseStudyItem[];
   blogs: BlogPost[];
   services: CmsServiceSummary[];

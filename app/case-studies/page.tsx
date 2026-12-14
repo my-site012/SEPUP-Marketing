@@ -10,23 +10,22 @@ import { getCmsData } from "@/lib/cmsStore";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Case Studies & Client Work | Step Up Marketing",
-  },
-  description:
-    "Real businesses. Real challenges. Explore how Step Up Marketing helps brands across Ontario and Canada build visibility, generate leads, and turn strategy into measurable outcomes.",
-  alternates: {
-    canonical: "https://www.stepupmarketing.ca/case-studies",
-  },
-  openGraph: {
-    title: "Case Studies & Project Showcases | Step Up Marketing",
-    description:
-      "Explore our client work across automotive, home services, real estate, healthcare, and beauty brands.",
-    url: "https://www.stepupmarketing.ca/case-studies",
-    siteName: BRAND.name,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await getCmsData();
+  const seo = cms.pageSeo.caseStudies;
+  return {
+    title: { absolute: seo.title },
+    description: seo.description,
+    alternates: { canonical: "https://www.stepupmarketing.ca/case-studies" },
+    openGraph: {
+      title: seo.title,
+      description: seo.description,
+      url: "https://www.stepupmarketing.ca/case-studies",
+      siteName: BRAND.name,
+      images: seo.ogImage ? [{ url: seo.ogImage }] : undefined,
+    },
+  };
+}
 
 const AGGREGATE_HIGHLIGHTS = [
   { value: "8", label: "Client Case Studies" },

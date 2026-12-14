@@ -9,6 +9,7 @@ import { useCmsSettings } from "@/components/CmsContext";
 export default function Footer() {
   const cms = useCmsSettings();
   const footerLogo = cms?.footerLogo || BRAND.footerLogo;
+  const footerLogoAlt = cms?.footerLogoAlt || "Step Up Marketing Logo";
   const brandName = cms?.brandName || BRAND.name;
   const tagline = cms?.tagline || BRAND.tagline;
   const footerDesc =
@@ -41,7 +42,7 @@ export default function Footer() {
               <div className="relative h-9 w-24 sm:h-10 sm:w-28 shrink-0">
                 <Image
                   src={footerLogo}
-                  alt={`${brandName} Logo`}
+                  alt={footerLogoAlt}
                   fill
                   sizes="120px"
                   className="object-contain object-left"
