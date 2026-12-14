@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { CmsData } from "./cmsTypes";
-import { BRAND, FOUNDER_INFO, SERVICES } from "./constants";
+import { BRAND, FOUNDER_INFO, NAV_ITEMS, SERVICES } from "./constants";
 import { CASE_STUDIES } from "./caseStudiesData";
 
 const DATA_FILE = path.join(process.cwd(), "data", "cms-content.json");
@@ -11,11 +11,28 @@ export function getDefaultCmsData(): CmsData {
     settings: {
       brandName: BRAND.name,
       tagline: BRAND.tagline,
+      headerLogo: BRAND.headerLogo,
+      footerLogo: BRAND.footerLogo,
+      headerCtaText: "Let's Talk",
+      headerCtaHref: "/contact",
+      navItems: NAV_ITEMS.map((n) => ({ label: n.label, href: n.href })),
       phoneDisplay: BRAND.phoneDisplay,
       phoneTel: BRAND.phoneTel,
       email: BRAND.email,
       address: BRAND.address,
+      hours: BRAND.hours,
+      whatsappNumber: BRAND.whatsappNumber,
       whatsappLink: BRAND.whatsappLink,
+      socialLinks: {
+        instagram: BRAND.socialLinks.instagram,
+        facebook: BRAND.socialLinks.facebook,
+        linkedin: BRAND.socialLinks.linkedin,
+        googleBusiness: BRAND.socialLinks.googleBusiness,
+        googleReviews: BRAND.googleReviewsUrl,
+        founderLinkedin: BRAND.socialLinks.founderLinkedin,
+      },
+      footerDescription: `${BRAND.tagline}. Boutique digital marketing agency based in Mississauga, Ontario, supporting growing businesses across the Greater Toronto Area and Canada.`,
+      footerCopyright: `© ${new Date().getFullYear()} Step Up Marketing. All rights reserved.`,
       heroEyebrow: "Mississauga & GTA Digital Marketing",
       heroHeadline: "Honest Marketing That Helps",
       heroHighlight: "Local Businesses Grow",
@@ -29,6 +46,11 @@ export function getDefaultCmsData(): CmsData {
       founderTitle: FOUNDER_INFO.title,
       founderPhoto: FOUNDER_INFO.photo,
       founderBio: FOUNDER_INFO.bio,
+      aboutMission: FOUNDER_INFO.mission,
+      aboutVision: FOUNDER_INFO.vision,
+      contactHeading: "Let's Talk About Your Business.",
+      contactDescription:
+        "Whether you need a full marketing strategy, a new website, or ongoing hands-on management, we're here to help you scale with confidence.",
     },
     caseStudies: CASE_STUDIES,
     blogs: [
@@ -138,7 +160,17 @@ export async function getCmsData(): Promise<CmsData> {
       return {
         ...defaults,
         ...parsed,
-        settings: { ...defaults.settings, ...(parsed.settings || {}) },
+        settings: {
+          ...defaults.settings,
+          ...(parsed.settings || {}),
+          socialLinks: {
+            ...defaults.settings.socialLinks,
+            ...(parsed.settings?.socialLinks || {}),
+          },
+          navItems: parsed.settings?.navItems?.length
+            ? parsed.settings.navItems
+            : defaults.settings.navItems,
+        },
         caseStudies: parsed.caseStudies?.length ? parsed.caseStudies : defaults.caseStudies,
         blogs: parsed.blogs ?? defaults.blogs,
         services: parsed.services?.length ? parsed.services : defaults.services,

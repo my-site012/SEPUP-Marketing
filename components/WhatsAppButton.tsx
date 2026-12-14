@@ -2,9 +2,13 @@
 
 import React, { useState } from "react";
 import { BRAND } from "@/lib/constants";
+import { useCmsSettings } from "@/components/CmsContext";
 
 export default function WhatsAppButton() {
   const [showTooltip, setShowTooltip] = useState(false);
+  const cms = useCmsSettings();
+  const whatsappLink = cms?.whatsappLink || BRAND.whatsappLink;
+  const phoneDisplay = cms?.phoneDisplay || BRAND.phoneDisplay;
 
   return (
     <aside
@@ -13,7 +17,7 @@ export default function WhatsAppButton() {
     >
       {/* Expanded Pill / Tooltip */}
       <a
-        href={BRAND.whatsappLink}
+        href={whatsappLink}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with an Expert on WhatsApp"
@@ -27,10 +31,10 @@ export default function WhatsAppButton() {
 
       {/* Circular Floating WhatsApp Button */}
       <a
-        href={BRAND.whatsappLink}
+        href={whatsappLink}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp +1 416-873-5556"
+        aria-label={`Chat on WhatsApp ${phoneDisplay}`}
         className="relative w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white flex items-center justify-center shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-[#25D366]/30"
       >
         {/* Subtle pulsing background ring */}

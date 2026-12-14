@@ -1,8 +1,22 @@
+"use client";
+
 import React from "react";
 import { BRAND, SERVICE_AREAS } from "@/lib/constants";
 import ContactForm from "@/components/ContactForm";
+import { useCmsSettings } from "@/components/CmsContext";
 
 export default function ContactSection() {
+  const cms = useCmsSettings();
+  const heading = cms?.contactHeading || "Let's Talk About Your Business.";
+  const description =
+    cms?.contactDescription ||
+    "Whether you need a full marketing strategy, a new website, or ongoing hands-on management, we're here to help you scale with confidence.";
+  const phoneTel = cms?.phoneTel || BRAND.phoneTel;
+  const phoneDisplay = cms?.phoneDisplay || BRAND.phoneDisplay;
+  const email = cms?.email || BRAND.email;
+  const address = cms?.address || BRAND.address;
+  const hours = cms?.hours || BRAND.hours;
+  const whatsappLink = cms?.whatsappLink || BRAND.whatsappLink;
   return (
     <section className="w-full py-space-2xl bg-slate-50" id="contact">
       <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
@@ -14,10 +28,10 @@ export default function ContactSection() {
                 Get In Touch
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-on-surface tracking-tight leading-snug">
-                Let&apos;s Talk About Your Business.
+                {heading}
               </h2>
               <p className="font-body-lead text-body-lead text-on-surface-variant mt-2">
-                Whether you need a full marketing strategy, a new website, or ongoing hands-on management, we&apos;re here to help you scale with confidence.
+                {description}
               </p>
             </div>
 
@@ -26,7 +40,7 @@ export default function ContactSection() {
               {/* Phone Line */}
               <a
                 className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-teal-500/15 shadow-sm hover:shadow-md transition-all group"
-                href={`tel:${BRAND.phoneTel}`}
+                href={`tel:${phoneTel}`}
               >
                 <div className="w-12 h-12 rounded-xl bg-teal-50 text-[#0d9488] flex items-center justify-center shrink-0">
                   <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
@@ -38,7 +52,7 @@ export default function ContactSection() {
                     Direct Phone Line (Canada)
                   </p>
                   <p className="font-headline-sm text-[16px] text-on-surface font-semibold group-hover:text-[#0d9488] transition-colors">
-                    {BRAND.phoneDisplay}
+                    {phoneDisplay}
                   </p>
                 </div>
               </a>
@@ -46,7 +60,7 @@ export default function ContactSection() {
               {/* WhatsApp Direct Line */}
               <a
                 className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-[#25D366]/30 shadow-sm hover:shadow-md transition-all group"
-                href={BRAND.whatsappLink}
+                href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -65,7 +79,7 @@ export default function ContactSection() {
                     WhatsApp Chat
                   </p>
                   <p className="font-headline-sm text-[16px] text-on-surface font-semibold group-hover:text-[#16a34a] transition-colors">
-                    {BRAND.phoneDisplay} (Quick Response)
+                    {phoneDisplay} (Quick Response)
                   </p>
                 </div>
               </a>
@@ -73,7 +87,7 @@ export default function ContactSection() {
               {/* Email Line */}
               <a
                 className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-[#4ecdc4]/20 shadow-sm hover:shadow-md transition-all group"
-                href={`mailto:${BRAND.email}`}
+                href={`mailto:${email}`}
               >
                 <div className="w-12 h-12 rounded-xl bg-[#ccfbf1] text-[#0d9488] flex items-center justify-center shrink-0">
                   <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
@@ -85,7 +99,7 @@ export default function ContactSection() {
                     Official Email
                   </p>
                   <p className="font-headline-sm text-[16px] text-on-surface font-semibold group-hover:text-[#0d9488] transition-colors">
-                    {BRAND.email}
+                    {email}
                   </p>
                 </div>
               </a>
@@ -102,11 +116,11 @@ export default function ContactSection() {
                     Business Address
                   </p>
                   <p className="font-body-md text-[14px] text-on-surface font-medium leading-relaxed">
-                    {BRAND.address}
+                    {address}
                   </p>
                   <p className="text-xs text-slate-500 mt-1 flex items-center gap-1">
                     <span className="material-symbols-outlined text-[15px] text-slate-400">schedule</span>
-                    <span>Business Hours: {BRAND.hours}</span>
+                    <span>Business Hours: {hours}</span>
                   </p>
                 </div>
               </div>

@@ -1,9 +1,36 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { BRAND, FOOTER_SECTIONS } from "@/lib/constants";
+import { useCmsSettings } from "@/components/CmsContext";
 
 export default function Footer() {
+  const cms = useCmsSettings();
+  const footerLogo = cms?.footerLogo || BRAND.footerLogo;
+  const brandName = cms?.brandName || BRAND.name;
+  const tagline = cms?.tagline || BRAND.tagline;
+  const footerDesc =
+    cms?.footerDescription ||
+    `${tagline}. Boutique digital marketing agency based in Mississauga, Ontario, supporting growing businesses across the Greater Toronto Area and Canada.`;
+  const address = cms?.address || BRAND.address;
+  const phoneTel = cms?.phoneTel || BRAND.phoneTel;
+  const phoneDisplay = cms?.phoneDisplay || BRAND.phoneDisplay;
+  const email = cms?.email || BRAND.email;
+  const hours = cms?.hours || BRAND.hours;
+  const whatsappLink = cms?.whatsappLink || BRAND.whatsappLink;
+  const socials = cms?.socialLinks || {
+    instagram: BRAND.socialLinks.instagram,
+    facebook: BRAND.socialLinks.facebook,
+    linkedin: BRAND.socialLinks.linkedin,
+    googleBusiness: BRAND.socialLinks.googleBusiness,
+    googleReviews: BRAND.googleReviewsUrl,
+    founderLinkedin: BRAND.socialLinks.founderLinkedin,
+  };
+  const copyrightText =
+    cms?.footerCopyright ||
+    `© ${new Date().getFullYear()} ${brandName}. All rights reserved. Mississauga, Ontario, Canada.`;
   return (
     <footer className="w-full bg-slate-50 border-t border-teal-500/20 shadow-sm">
       <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin pt-space-2xl pb-space-lg">
@@ -13,8 +40,8 @@ export default function Footer() {
             <Link href="/" className="flex items-center gap-3" aria-label="Step Up Marketing Home">
               <div className="relative h-9 w-24 sm:h-10 sm:w-28 shrink-0">
                 <Image
-                  src={BRAND.footerLogo}
-                  alt="Step Up Marketing Logo"
+                  src={footerLogo}
+                  alt={`${brandName} Logo`}
                   fill
                   sizes="120px"
                   className="object-contain object-left"
@@ -23,23 +50,23 @@ export default function Footer() {
             </Link>
 
             <p className="font-body-md text-sm text-on-surface-variant max-w-sm leading-relaxed">
-              {BRAND.tagline}. Boutique digital marketing agency based in Mississauga, Ontario, supporting growing businesses across the Greater Toronto Area and Canada.
+              {footerDesc}
             </p>
 
             <div className="text-xs text-slate-600 space-y-1">
-              <p className="font-bold text-slate-800">{BRAND.address}</p>
-              <p>Phone: <a href={`tel:${BRAND.phoneTel}`} className="hover:text-primary transition-colors font-medium">{BRAND.phoneDisplay}</a></p>
-              <p>Email: <a href={`mailto:${BRAND.email}`} className="hover:text-primary transition-colors font-medium">{BRAND.email}</a></p>
-              <p>Hours: {BRAND.hours}</p>
+              <p className="font-bold text-slate-800">{address}</p>
+              <p>Phone: <a href={`tel:${phoneTel}`} className="hover:text-primary transition-colors font-medium">{phoneDisplay}</a></p>
+              <p>Email: <a href={`mailto:${email}`} className="hover:text-primary transition-colors font-medium">{email}</a></p>
+              <p>Hours: {hours}</p>
             </div>
 
-            {/* Official Social Links from Client Doc */}
+            {/* Official Social Links */}
             <div className="flex items-center gap-2 pt-2">
               {/* Instagram */}
               <a
                 aria-label="Instagram"
                 className="w-9 h-9 rounded-full bg-white border border-teal-500/20 flex items-center justify-center text-slate-700 hover:bg-[#e1306c] hover:text-white transition-colors shadow-2xs"
-                href={BRAND.socialLinks.instagram}
+                href={socials.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -52,7 +79,7 @@ export default function Footer() {
               <a
                 aria-label="Facebook"
                 className="w-9 h-9 rounded-full bg-white border border-teal-500/20 flex items-center justify-center text-slate-700 hover:bg-[#1877f2] hover:text-white transition-colors shadow-2xs"
-                href={BRAND.socialLinks.facebook}
+                href={socials.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -65,7 +92,7 @@ export default function Footer() {
               <a
                 aria-label="LinkedIn"
                 className="w-9 h-9 rounded-full bg-white border border-teal-500/20 flex items-center justify-center text-slate-700 hover:bg-[#0077b5] hover:text-white transition-colors shadow-2xs"
-                href={BRAND.socialLinks.linkedin}
+                href={socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -78,7 +105,7 @@ export default function Footer() {
               <a
                 aria-label="Google Business Profile"
                 className="w-9 h-9 rounded-full bg-white border border-teal-500/20 flex items-center justify-center text-slate-700 hover:bg-[#4285f4] hover:text-white transition-colors shadow-2xs"
-                href={BRAND.socialLinks.googleBusiness}
+                href={socials.googleBusiness}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -89,7 +116,7 @@ export default function Footer() {
               <a
                 aria-label="WhatsApp"
                 className="w-9 h-9 rounded-full bg-white border border-teal-500/20 flex items-center justify-center text-[#16a34a] hover:bg-[#16a34a] hover:text-white transition-colors shadow-2xs"
-                href={BRAND.whatsappLink}
+                href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -170,11 +197,9 @@ export default function Footer() {
 
         {/* Bottom Legal Copyright Bar */}
         <div className="pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <p>
-            &copy; {new Date().getFullYear()} {BRAND.name}. All rights reserved. Mississauga, Ontario, Canada.
-          </p>
+          <p>{copyrightText}</p>
           <div className="flex items-center gap-4">
-            <span className="text-slate-400">Supporting businesses ready to scale</span>
+            <span className="text-slate-400">{tagline}</span>
           </div>
         </div>
       </div>

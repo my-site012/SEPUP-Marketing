@@ -4,6 +4,7 @@ import React, { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { NAV_ITEMS, BRAND } from "@/lib/constants";
+import { useCmsSettings } from "@/components/CmsContext";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -11,6 +12,9 @@ interface MobileMenuProps {
 }
 
 export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
+  const cms = useCmsSettings();
+  const logoSrc = cms?.headerLogo || BRAND.headerLogo;
+  const navItems = cms?.navItems?.length ? cms.navItems : NAV_ITEMS;
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -50,7 +54,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           <div className="flex items-center justify-between pb-5 border-b border-teal-500/15">
             <Link href="/" onClick={onClose} className="relative h-8 w-24 shrink-0">
               <Image
-                src={BRAND.headerLogo}
+                src={logoSrc}
                 alt="Step Up Marketing Logo"
                 fill
                 sizes="100px"
@@ -68,7 +72,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
           {/* Navigation Links */}
           <nav className="flex flex-col gap-2 pt-6">
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}

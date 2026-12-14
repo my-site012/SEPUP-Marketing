@@ -5,9 +5,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { NAV_ITEMS, BRAND } from "@/lib/constants";
 import MobileMenu from "@/components/MobileMenu";
+import { useCmsSettings } from "@/components/CmsContext";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const cms = useCmsSettings();
+  const logoSrc = cms?.headerLogo || BRAND.headerLogo;
+  const brandName = cms?.brandName || BRAND.name;
+  const navItems = cms?.navItems?.length ? cms.navItems : NAV_ITEMS;
+  const phoneTel = cms?.phoneTel || BRAND.phoneTel;
+  const ctaText = cms?.headerCtaText || "Let's Talk";
+  const ctaHref = cms?.headerCtaHref || "/contact";
 
   return (
     <>
@@ -17,8 +25,8 @@ export default function Header() {
           <Link href="/" className="flex items-center gap-2.5 shrink-0 group py-1" aria-label="Step Up Marketing Home">
             <div className="relative h-9 w-24 sm:h-10 sm:w-28 md:h-11 md:w-32 shrink-0 transition-transform duration-200 group-hover:scale-[1.03]">
               <Image
-                src={BRAND.headerLogo}
-                alt="Step Up Marketing Logo"
+                src={logoSrc}
+                alt={`${brandName} Logo`}
                 fill
                 sizes="(max-width: 640px) 100px, 130px"
                 className="object-contain object-left"
@@ -29,16 +37,11 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden xl:flex items-center gap-space-md" aria-label="Main Navigation">
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                aria-current={item.isActive ? "page" : undefined}
-                className={
-                  item.isActive
-                    ? "transition-colors py-1 text-primary font-bold border-b-2 border-primary pb-1 font-label-lg text-label-lg"
-                    : "font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-1"
-                }
+                className="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-1"
               >
                 {item.label}
               </Link>
@@ -49,9 +52,9 @@ export default function Header() {
           <div className="flex items-center gap-2 sm:gap-space-sm shrink-0">
             {/* Quick Call Action for Mobile App feel */}
             <a
-              href={`tel:${BRAND.phoneTel}`}
+              href={`tel:${phoneTel}`}
               className="sm:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-teal-50 text-[#0d9488] border border-teal-200/70 text-xs font-bold active:scale-95 transition-transform shadow-xs"
-              aria-label="Call Step Up Marketing"
+              aria-label={`Call ${brandName}`}
             >
               <span className="material-symbols-outlined text-[16px]">call</span>
               <span>Call</span>
@@ -59,10 +62,10 @@ export default function Header() {
 
             {/* Desktop CTA Button */}
             <Link
-              href="/contact"
+              href={ctaHref}
               className="hidden sm:inline-flex items-center justify-center rounded-full bg-slate-900 hover:bg-slate-800 text-white font-label-lg text-label-lg px-6 py-2.5 shadow-md hover:shadow-lg transition-all font-bold"
             >
-              Let&apos;s Talk
+              {ctaText}
             </Link>
 
             {/* Hamburger Button for Mobile/Tablet */}

@@ -25,14 +25,39 @@ export interface CustomPage {
   updatedAt: string;
 }
 
+export interface CmsNavItem {
+  label: string;
+  href: string;
+  isActive?: boolean;
+}
+
+export interface CmsSocialLinks {
+  instagram: string;
+  facebook: string;
+  linkedin: string;
+  googleBusiness: string;
+  googleReviews: string;
+  founderLinkedin: string;
+}
+
 export interface CmsSiteSettings {
   brandName: string;
   tagline: string;
+  headerLogo: string;
+  footerLogo: string;
+  headerCtaText: string;
+  headerCtaHref: string;
+  navItems: CmsNavItem[];
   phoneDisplay: string;
   phoneTel: string;
   email: string;
   address: string;
+  hours: string;
+  whatsappNumber: string;
   whatsappLink: string;
+  socialLinks: CmsSocialLinks;
+  footerDescription: string;
+  footerCopyright: string;
   heroEyebrow: string;
   heroHeadline: string;
   heroHighlight: string;
@@ -44,6 +69,10 @@ export interface CmsSiteSettings {
   founderTitle: string;
   founderPhoto: string;
   founderBio: string;
+  aboutMission: string;
+  aboutVision: string;
+  contactHeading: string;
+  contactDescription: string;
 }
 
 export interface CmsServiceSummary {

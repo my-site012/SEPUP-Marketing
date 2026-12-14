@@ -26,6 +26,8 @@ import type { CaseStudyItem } from "@/lib/caseStudiesData";
 
 type TabId =
   | "overview"
+  | "header"
+  | "footerSocials"
   | "settings"
   | "caseStudies"
   | "blogs"
@@ -214,7 +216,9 @@ export default function CmsDashboard({
 
   const navItems: { id: TabId; label: string; icon: React.ReactNode }[] = [
     { id: "overview", label: "Overview", icon: <LayoutDashboard className="w-4 h-4" /> },
-    { id: "settings", label: "Site Content & Hero", icon: <Settings className="w-4 h-4" /> },
+    { id: "header", label: "Header, Logos & Nav", icon: <Settings className="w-4 h-4" /> },
+    { id: "footerSocials", label: "Footer, Address & Socials", icon: <Globe className="w-4 h-4" /> },
+    { id: "settings", label: "Home, About & Contact", icon: <FileText className="w-4 h-4" /> },
     { id: "caseStudies", label: `Case Studies (${data.caseStudies.length})`, icon: <Briefcase className="w-4 h-4" /> },
     { id: "blogs", label: `Blog Posts (${data.blogs.length})`, icon: <FileText className="w-4 h-4" /> },
     { id: "pages", label: `Custom Pages (${data.customPages.length})`, icon: <Globe className="w-4 h-4" /> },
@@ -392,6 +396,410 @@ export default function CmsDashboard({
             </div>
           )}
 
+          {/* HEADER, LOGOS & NAVIGATION */}
+          {activeTab === "header" && (
+            <div className="space-y-6">
+              <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-5">
+                <h2 className="text-base font-extrabold text-slate-900">
+                  Website Logos &amp; Header CTA
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                      Header Logo URL
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={data.settings.headerLogo}
+                        onChange={(e) =>
+                          setData((prev) => ({
+                            ...prev,
+                            settings: { ...prev.settings, headerLogo: e.target.value },
+                          }))
+                        }
+                        className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                      />
+                      <label className="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer shrink-0">
+                        Upload
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) =>
+                            handleFileUpload(e, (url) =>
+                              setData((prev) => ({
+                                ...prev,
+                                settings: { ...prev.settings, headerLogo: url },
+                              }))
+                            )
+                          }
+                        />
+                      </label>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                      Footer Logo URL
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={data.settings.footerLogo}
+                        onChange={(e) =>
+                          setData((prev) => ({
+                            ...prev,
+                            settings: { ...prev.settings, footerLogo: e.target.value },
+                          }))
+                        }
+                        className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                      />
+                      <label className="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer shrink-0">
+                        Upload
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) =>
+                            handleFileUpload(e, (url) =>
+                              setData((prev) => ({
+                                ...prev,
+                                settings: { ...prev.settings, footerLogo: url },
+                              }))
+                            )
+                          }
+                        />
+                      </label>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                      Header CTA Button Text
+                    </label>
+                    <input
+                      type="text"
+                      value={data.settings.headerCtaText}
+                      onChange={(e) =>
+                        setData((prev) => ({
+                          ...prev,
+                          settings: { ...prev.settings, headerCtaText: e.target.value },
+                        }))
+                      }
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                      Header CTA Link
+                    </label>
+                    <input
+                      type="text"
+                      value={data.settings.headerCtaHref}
+                      onChange={(e) =>
+                        setData((prev) => ({
+                          ...prev,
+                          settings: { ...prev.settings, headerCtaHref: e.target.value },
+                        }))
+                      }
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Navigation Menu Links */}
+              <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-base font-extrabold text-slate-900">
+                    Header Navigation Links
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setData((prev) => ({
+                        ...prev,
+                        settings: {
+                          ...prev.settings,
+                          navItems: [
+                            ...prev.settings.navItems,
+                            { label: "New Link", href: "/p/faq" },
+                          ],
+                        },
+                      }))
+                    }
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0d9488] text-white text-xs font-bold"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Add Menu Item</span>
+                  </button>
+                </div>
+
+                <div className="space-y-2.5">
+                  {data.settings.navItems.map((nav, idx) => (
+                    <div key={idx} className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                      <input
+                        type="text"
+                        value={nav.label}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setData((prev) => {
+                            const next = [...prev.settings.navItems];
+                            next[idx] = { ...next[idx], label: val };
+                            return {
+                              ...prev,
+                              settings: { ...prev.settings, navItems: next },
+                            };
+                          });
+                        }}
+                        placeholder="Label"
+                        className="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                      <input
+                        type="text"
+                        value={nav.href}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setData((prev) => {
+                            const next = [...prev.settings.navItems];
+                            next[idx] = { ...next[idx], href: val };
+                            return {
+                              ...prev,
+                              settings: { ...prev.settings, navItems: next },
+                            };
+                          });
+                        }}
+                        placeholder="/path"
+                        className="sm:col-span-6 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono"
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setData((prev) => ({
+                            ...prev,
+                            settings: {
+                              ...prev.settings,
+                              navItems: prev.settings.navItems.filter((_, i) => i !== idx),
+                            },
+                          }))
+                        }
+                        className="sm:col-span-1 p-2 rounded-xl text-red-600 hover:bg-red-50 flex justify-center"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* FOOTER, ADDRESS, WHATSAPP & SOCIALS */}
+          {activeTab === "footerSocials" && (
+            <div className="space-y-6">
+              <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-4">
+                <h2 className="text-base font-extrabold text-slate-900">
+                  Address, Phone, WhatsApp &amp; Hours
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                      Phone Display
+                    </label>
+                    <input
+                      type="text"
+                      value={data.settings.phoneDisplay}
+                      onChange={(e) =>
+                        setData((prev) => ({
+                          ...prev,
+                          settings: { ...prev.settings, phoneDisplay: e.target.value },
+                        }))
+                      }
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                      Phone Tel (e.g. +14168735556)
+                    </label>
+                    <input
+                      type="text"
+                      value={data.settings.phoneTel}
+                      onChange={(e) =>
+                        setData((prev) => ({
+                          ...prev,
+                          settings: { ...prev.settings, phoneTel: e.target.value },
+                        }))
+                      }
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                      WhatsApp Number
+                    </label>
+                    <input
+                      type="text"
+                      value={data.settings.whatsappNumber}
+                      onChange={(e) =>
+                        setData((prev) => ({
+                          ...prev,
+                          settings: { ...prev.settings, whatsappNumber: e.target.value },
+                        }))
+                      }
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                      WhatsApp Direct Link (https://wa.me/...)
+                    </label>
+                    <input
+                      type="text"
+                      value={data.settings.whatsappLink}
+                      onChange={(e) =>
+                        setData((prev) => ({
+                          ...prev,
+                          settings: { ...prev.settings, whatsappLink: e.target.value },
+                        }))
+                      }
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                      Official Email
+                    </label>
+                    <input
+                      type="email"
+                      value={data.settings.email}
+                      onChange={(e) =>
+                        setData((prev) => ({
+                          ...prev,
+                          settings: { ...prev.settings, email: e.target.value },
+                        }))
+                      }
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">
+                      Business Hours
+                    </label>
+                    <input
+                      type="text"
+                      value={data.settings.hours}
+                      onChange={(e) =>
+                        setData((prev) => ({
+                          ...prev,
+                          settings: { ...prev.settings, hours: e.target.value },
+                        }))
+                      }
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 mb-1">
+                    Office Address
+                  </label>
+                  <input
+                    type="text"
+                    value={data.settings.address}
+                    onChange={(e) =>
+                      setData((prev) => ({
+                        ...prev,
+                        settings: { ...prev.settings, address: e.target.value },
+                      }))
+                    }
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-4">
+                <h2 className="text-base font-extrabold text-slate-900">
+                  Social Icons &amp; Footer Copy
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {(
+                    [
+                      ["instagram", "Instagram URL"],
+                      ["facebook", "Facebook URL"],
+                      ["linkedin", "Company LinkedIn URL"],
+                      ["googleBusiness", "Google Business Profile URL"],
+                      ["googleReviews", "Google Reviews URL"],
+                      ["founderLinkedin", "Founder LinkedIn URL"],
+                    ] as const
+                  ).map(([key, label]) => (
+                    <div key={key}>
+                      <label className="block text-xs font-bold text-slate-600 mb-1">
+                        {label}
+                      </label>
+                      <input
+                        type="text"
+                        value={data.settings.socialLinks[key]}
+                        onChange={(e) =>
+                          setData((prev) => ({
+                            ...prev,
+                            settings: {
+                              ...prev.settings,
+                              socialLinks: {
+                                ...prev.settings.socialLinks,
+                                [key]: e.target.value,
+                              },
+                            },
+                          }))
+                        }
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs"
+                      />
+                    </div>
+                  ))}
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 mb-1">
+                    Footer Description
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={data.settings.footerDescription}
+                    onChange={(e) =>
+                      setData((prev) => ({
+                        ...prev,
+                        settings: {
+                          ...prev.settings,
+                          footerDescription: e.target.value,
+                        },
+                      }))
+                    }
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 mb-1">
+                    Footer Copyright Line
+                  </label>
+                  <input
+                    type="text"
+                    value={data.settings.footerCopyright}
+                    onChange={(e) =>
+                      setData((prev) => ({
+                        ...prev,
+                        settings: {
+                          ...prev.settings,
+                          footerCopyright: e.target.value,
+                        },
+                      }))
+                    }
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* SITE SETTINGS & HERO */}
           {activeTab === "settings" && (
             <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-5">
@@ -410,6 +818,7 @@ export default function CmsDashboard({
                     ["founderTitle", "Founder Title"],
                     ["founderPhoto", "Founder Photo URL"],
                     ["ctaHeading", "Bottom CTA Heading"],
+                    ["contactHeading", "Contact Section Heading"],
                   ] as const
                 ).map(([key, label]) => (
                   <div key={key}>
@@ -429,6 +838,58 @@ export default function CmsDashboard({
                     />
                   </div>
                 ))}
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 mb-1">
+                    About Mission
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={data.settings.aboutMission}
+                    onChange={(e) =>
+                      setData((prev) => ({
+                        ...prev,
+                        settings: { ...prev.settings, aboutMission: e.target.value },
+                      }))
+                    }
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 mb-1">
+                    About Vision
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={data.settings.aboutVision}
+                    onChange={(e) =>
+                      setData((prev) => ({
+                        ...prev,
+                        settings: { ...prev.settings, aboutVision: e.target.value },
+                      }))
+                    }
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-600 mb-1">
+                  Contact Section Description
+                </label>
+                <textarea
+                  rows={2}
+                  value={data.settings.contactDescription}
+                  onChange={(e) =>
+                    setData((prev) => ({
+                      ...prev,
+                      settings: { ...prev.settings, contactDescription: e.target.value },
+                    }))
+                  }
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs"
+                />
               </div>
 
               <div>

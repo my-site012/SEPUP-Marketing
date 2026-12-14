@@ -1,9 +1,13 @@
+
+
 import type { Metadata, Viewport } from "next";
 import { Inter, DM_Sans } from "next/font/google";
 import "@/styles/globals.css";
 import { siteMetadata, generateStructuredData } from "@/lib/metadata";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import MobileAppNav from "@/components/MobileAppNav";
+import { CmsProvider } from "@/components/CmsContext";
+import { getCmsData } from "@/lib/cmsStore";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -89,12 +93,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   const structuredData = generateStructuredData();
+  const cms = await getCmsData();
 
   return (
     <html lang="en" className={`${inter.variable} ${dmSans.variable} scroll-smooth`}>
@@ -109,9 +114,11 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased text-on-surface bg-surface selection:bg-teal-100 selection:text-teal-900 min-h-screen flex flex-col justify-between">
-        {children}
-        <WhatsAppButton />
-        <MobileAppNav />
+        <CmsProvider settings={cms.settings}>
+          {children}
+          <WhatsAppButton />
+          <MobileAppNav />
+        </CmsProvider>
       </body>
     </html>
   );
