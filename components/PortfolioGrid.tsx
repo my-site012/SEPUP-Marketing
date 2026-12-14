@@ -46,24 +46,40 @@ export default function PortfolioGrid() {
               className="group rounded-3xl bg-white border border-slate-200/80 overflow-hidden shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.12)] hover:-translate-y-1 hover:border-slate-300 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-100">
-                  <Image
-                    src={item.heroImage}
-                    alt={item.heroImageAlt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent" />
+                <div className="p-3 pb-0 bg-gradient-to-br from-slate-50 via-teal-50/30 to-sky-50/30">
+                  <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-white border border-slate-200/80 flex items-center justify-center p-6">
+                    {item.logo ? (
+                      <Image
+                        src={item.logo}
+                        alt={`${item.clientName} logo`}
+                        width={300}
+                        height={150}
+                        className="max-h-28 w-auto object-contain group-hover:scale-105 transition-transform duration-500 ease-out"
+                      />
+                    ) : (
+                      <div className="flex flex-col items-center justify-center text-center px-4">
+                        <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-50 to-sky-50 border border-teal-200/70 flex items-center justify-center text-lg font-extrabold text-[#0d9488] mb-2 shadow-2xs">
+                          {item.clientName
+                            .split(" ")
+                            .slice(0, 2)
+                            .map((w) => w[0])
+                            .join("")}
+                        </span>
+                        <span className="text-base font-extrabold text-slate-900 tracking-tight leading-snug">
+                          {item.clientName}
+                        </span>
+                      </div>
+                    )}
 
-                  <span className="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[11px] font-bold text-slate-900 shadow-sm">
-                    {item.industry}
-                  </span>
+                    <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-slate-100/95 text-[11px] font-bold text-slate-800 border border-slate-200/80">
+                      {item.industry}
+                    </span>
 
-                  <span className="absolute bottom-3 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-[11px] font-medium border border-white/10">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                    <span>{item.location}</span>
-                  </span>
+                    <span className="absolute bottom-2.5 left-3 inline-flex items-center gap-1.5 text-slate-600 text-[11px] font-semibold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                      <span>{item.location}</span>
+                    </span>
+                  </div>
                 </div>
 
                 <div className="p-6 space-y-2.5">

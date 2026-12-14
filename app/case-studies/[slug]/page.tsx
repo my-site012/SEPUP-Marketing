@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CaseStudyGallery from "@/components/CaseStudyGallery";
+import LiveWebsiteShowcase from "@/components/LiveWebsiteShowcase";
 import { CASE_STUDIES, getCaseStudyBySlug } from "@/lib/caseStudiesData";
 import { BRAND } from "@/lib/constants";
 
@@ -264,6 +265,14 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
             >
               04 Full Visual Gallery ({cs.gallery.length})
             </a>
+            {cs.websiteUrl && (
+              <a
+                href="#live-website"
+                className="px-3 py-1.5 rounded-full bg-teal-50 hover:bg-teal-100 text-[#0d9488] transition-colors"
+              >
+                05 Live Website Preview
+              </a>
+            )}
           </div>
         </div>
 
@@ -537,6 +546,11 @@ export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
             <CaseStudyGallery items={cs.gallery} clientName={cs.clientName} />
           </div>
         </section>
+
+        {/* 4.5 LIVE WEBSITE EMBED (for clients with websiteUrl) */}
+        {cs.websiteUrl && (
+          <LiveWebsiteShowcase url={cs.websiteUrl} clientName={cs.clientName} />
+        )}
 
         {/* 5. PREV / NEXT & RELATED CASE STUDIES */}
         <section className="w-full py-16 bg-surface">

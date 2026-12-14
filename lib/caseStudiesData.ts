@@ -77,7 +77,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     summary:
       "Unified 11 separate car wash locations under a single cohesive website, membership journey, and multi-channel social & paid media system.",
     location: "Ontario (11 Locations)",
-    websiteUrl: "https://www.washmycar.ca",
+    websiteUrl: "https://washmycar.ca",
     heroImage: "/case-studies/valet-car-wash/image26.png",
     heroImageAlt: "Valet Car Wash multi-location brand and digital campaign showcase",
     featuredMetric: {
@@ -265,6 +265,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     summary:
       "Seasonal Meta & Google Ads paired with website SEO and Google Business Profile optimization to drive year-round home service leads.",
     location: "Greater Toronto Area (GTA)",
+    websiteUrl: "https://twoboysandatoolkit.com",
     heroImage: "/case-studies/two-boys-and-a-toolkit/drive/2b1t-team-hero.webp",
     heroImageAlt: "Two Boys and a Toolkit team and service truck",
     featuredMetric: {
@@ -308,6 +309,9 @@ export const CASE_STUDIES: CaseStudyItem[] = [
         caption: "Google Search Ads — Seasonal messaging for Gutter Cleaning, Window Washing & Pressure Washing",
         span: "full",
       },
+    ],
+    externalLinks: [
+      { label: "Visit Website (twoboysandatoolkit.com)", url: "https://twoboysandatoolkit.com" },
     ],
     ctaText: "Want a marketing strategy built around your business goals? Talk to Step Up Marketing.",
   },
