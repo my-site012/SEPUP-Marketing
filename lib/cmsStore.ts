@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { CmsData } from "./cmsTypes";
-import { BRAND, FOUNDER_INFO, NAV_ITEMS, SERVICES } from "./constants";
+import { BRAND, FOUNDER_INFO, NAV_ITEMS, SERVICES, TESTIMONIALS } from "./constants";
 import { CASE_STUDIES } from "./caseStudiesData";
 
 const DATA_FILE = path.join(process.cwd(), "data", "cms-content.json");
@@ -51,6 +51,13 @@ export function getDefaultCmsData(): CmsData {
       contactHeading: "Let's Talk About Your Business.",
       contactDescription:
         "Whether you need a full marketing strategy, a new website, or ongoing hands-on management, we're here to help you scale with confidence.",
+      announcementEnabled: false,
+      announcementText: "Now booking Q1 Strategy Calls for Mississauga & GTA businesses.",
+      announcementLink: "/contact",
+      seoTitle: "Step Up Marketing | Supporting Businesses Ready to Scale with Marketing",
+      seoDescription:
+        "Boutique digital marketing agency in Mississauga & GTA supporting growing businesses with practical marketing strategies, creative solutions, and hands-on execution.",
+      testimonials: TESTIMONIALS,
     },
     caseStudies: CASE_STUDIES,
     blogs: [
@@ -170,6 +177,9 @@ export async function getCmsData(): Promise<CmsData> {
           navItems: parsed.settings?.navItems?.length
             ? parsed.settings.navItems
             : defaults.settings.navItems,
+          testimonials: parsed.settings?.testimonials?.length
+            ? parsed.settings.testimonials
+            : defaults.settings.testimonials,
         },
         caseStudies: parsed.caseStudies?.length ? parsed.caseStudies : defaults.caseStudies,
         blogs: parsed.blogs ?? defaults.blogs,

@@ -1,4 +1,5 @@
 import { CaseStudyItem } from "./caseStudiesData";
+import { TestimonialItem } from "./constants";
 
 export interface BlogPost {
   id: string;
@@ -73,6 +74,12 @@ export interface CmsSiteSettings {
   aboutVision: string;
   contactHeading: string;
   contactDescription: string;
+  announcementEnabled: boolean;
+  announcementText: string;
+  announcementLink: string;
+  seoTitle: string;
+  seoDescription: string;
+  testimonials: TestimonialItem[];
 }
 
 export interface CmsServiceSummary {

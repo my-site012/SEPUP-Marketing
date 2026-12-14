@@ -3,14 +3,19 @@
 import React, { useState, useEffect, useRef } from "react";
 import { TESTIMONIALS, BRAND } from "@/lib/constants";
 import TestimonialCard from "@/components/TestimonialCard";
+import { useCmsSettings } from "@/components/CmsContext";
 
 export default function Testimonials() {
+  const cms = useCmsSettings();
+  const reviews = cms?.testimonials?.length ? cms.testimonials : TESTIMONIALS;
+  const googleReviewsUrl = cms?.socialLinks?.googleReviews || BRAND.googleReviewsUrl;
+  const founderLinkedin = cms?.socialLinks?.founderLinkedin || BRAND.socialLinks.founderLinkedin;
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
 
-  const totalReviews = TESTIMONIALS.length;
+  const totalReviews = reviews.length;
 
   const nextSlide = () => {
     setActiveIndex((prev) => (prev + 1) % totalReviews);
@@ -70,7 +75,7 @@ export default function Testimonials() {
           {/* Social Proof Link Badges */}
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <a
-              href={BRAND.googleReviewsUrl}
+              href={googleReviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-800 hover:bg-slate-50 transition-all shadow-2xs"
@@ -86,7 +91,7 @@ export default function Testimonials() {
             </a>
 
             <a
-              href={BRAND.socialLinks.founderLinkedin}
+              href={founderLinkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-bold text-[#0077b5] hover:bg-slate-50 transition-all shadow-2xs"
@@ -102,7 +107,7 @@ export default function Testimonials() {
 
         {/* 1. DESKTOP VIEW: Full 3-Column Grid */}
         <div className="hidden md:grid md:grid-cols-3 gap-6">
-          {TESTIMONIALS.map((testimonial) => (
+          {reviews.map((testimonial) => (
             <TestimonialCard key={testimonial.id} testimonial={testimonial} />
           ))}
         </div>
@@ -119,14 +124,14 @@ export default function Testimonials() {
           <div className="overflow-hidden min-h-[340px] flex items-stretch">
             <div
               className="w-full transition-all duration-300 ease-out transform"
-              key={TESTIMONIALS[activeIndex].id}
+              key={reviews[activeIndex % totalReviews].id}
             >
-              <TestimonialCard testimonial={TESTIMONIALS[activeIndex]} />
+              <TestimonialCard testimonial={reviews[activeIndex % totalReviews]} />
             </div>
           </div>
 
           <div className="flex items-center justify-center gap-2 mt-4">
-            {TESTIMONIALS.map((_, idx) => (
+            {reviews.map((_, idx) => (
               <button
                 key={idx}
                 type="button"

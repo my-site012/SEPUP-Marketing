@@ -16,10 +16,19 @@ export default function Header() {
   const phoneTel = cms?.phoneTel || BRAND.phoneTel;
   const ctaText = cms?.headerCtaText || "Let's Talk";
   const ctaHref = cms?.headerCtaHref || "/contact";
+  const showAnnouncement = Boolean(cms?.announcementEnabled && cms?.announcementText);
 
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+        {showAnnouncement && (
+          <div className="w-full bg-slate-900 text-white text-xs font-semibold py-2 px-4 text-center">
+            <Link href={cms?.announcementLink || "/contact"} className="hover:underline inline-flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#4ecdc4]" />
+              <span>{cms?.announcementText}</span>
+            </Link>
+          </div>
+        )}
         <div className="h-20 max-w-[1440px] mx-auto px-margin-mobile lg:px-margin flex items-center justify-between gap-gutter">
           {/* Logo & Brand Mark */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0 group py-1" aria-label="Step Up Marketing Home">

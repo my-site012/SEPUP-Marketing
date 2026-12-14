@@ -33,6 +33,7 @@ type TabId =
   | "blogs"
   | "pages"
   | "services"
+  | "testimonials"
   | "media";
 
 interface CmsDashboardProps {
@@ -223,6 +224,7 @@ export default function CmsDashboard({
     { id: "blogs", label: `Blog Posts (${data.blogs.length})`, icon: <FileText className="w-4 h-4" /> },
     { id: "pages", label: `Custom Pages (${data.customPages.length})`, icon: <Globe className="w-4 h-4" /> },
     { id: "services", label: `Services (${data.services.length})`, icon: <Layers className="w-4 h-4" /> },
+    { id: "testimonials", label: `Reviews (${data.settings.testimonials.length})`, icon: <CheckCircle2 className="w-4 h-4" /> },
     { id: "media", label: `Photo Library (${data.media.length})`, icon: <ImageIcon className="w-4 h-4" /> },
   ];
 
@@ -505,6 +507,57 @@ export default function CmsDashboard({
                         }))
                       }
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono"
+                    />
+                  </div>
+                </div>
+
+                {/* Top Announcement Bar */}
+                <div className="pt-4 border-t border-slate-100 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-sm font-extrabold text-slate-900">
+                      Top Announcement / Promo Bar
+                    </h3>
+                    <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-700">
+                      <input
+                        type="checkbox"
+                        checked={data.settings.announcementEnabled}
+                        onChange={(e) =>
+                          setData((prev) => ({
+                            ...prev,
+                            settings: {
+                              ...prev.settings,
+                              announcementEnabled: e.target.checked,
+                            },
+                          }))
+                        }
+                      />
+                      <span>Show on Website</span>
+                    </label>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <input
+                      type="text"
+                      value={data.settings.announcementText}
+                      onChange={(e) =>
+                        setData((prev) => ({
+                          ...prev,
+                          settings: { ...prev.settings, announcementText: e.target.value },
+                        }))
+                      }
+                      placeholder="Promo or announcement message"
+                      className="px-3.5 py-2 rounded-xl border border-slate-300 text-xs"
+                    />
+                    <input
+                      type="text"
+                      value={data.settings.announcementLink}
+                      onChange={(e) =>
+                        setData((prev) => ({
+                          ...prev,
+                          settings: { ...prev.settings, announcementLink: e.target.value },
+                        }))
+                      }
+                      placeholder="/contact"
+                      className="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-mono"
                     />
                   </div>
                 </div>
@@ -1542,6 +1595,129 @@ export default function CmsDashboard({
                         const next = [...prev.services];
                         next[idx] = { ...next[idx], description: val };
                         return { ...prev, services: next };
+                      });
+                    }}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* TESTIMONIALS / REVIEWS MANAGER */}
+          {activeTab === "testimonials" && (
+            <div className="space-y-4">
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setData((prev) => ({
+                      ...prev,
+                      settings: {
+                        ...prev.settings,
+                        testimonials: [
+                          {
+                            id: `review-${Date.now()}`,
+                            quote: "Great experience working with Step Up Marketing!",
+                            author: "Client Name",
+                            role: "Business Owner",
+                            location: "Mississauga, ON",
+                            initials: "CN",
+                            starColor: "text-[#0d9488]",
+                            avatarBg: "bg-gradient-to-r from-[#0d9488] to-[#0284c7]",
+                            locationColor: "text-[#0d9488]",
+                            borderColor: "border-teal-200",
+                          },
+                          ...prev.settings.testimonials,
+                        ],
+                      },
+                    }))
+                  }
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0d9488] hover:bg-[#0f766e] text-white text-xs font-bold"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>Add Client Review</span>
+                </button>
+              </div>
+
+              {data.settings.testimonials.map((rev, idx) => (
+                <div
+                  key={rev.id}
+                  className="p-5 rounded-2xl bg-white border border-slate-200 space-y-3"
+                >
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-sm font-extrabold text-slate-900">
+                      {rev.author} — {rev.location}
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setData((prev) => ({
+                          ...prev,
+                          settings: {
+                            ...prev.settings,
+                            testimonials: prev.settings.testimonials.filter((_, i) => i !== idx),
+                          },
+                        }))
+                      }
+                      className="p-1.5 rounded-lg text-red-600 hover:bg-red-50"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <input
+                      type="text"
+                      value={rev.author}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setData((prev) => {
+                          const next = [...prev.settings.testimonials];
+                          next[idx] = { ...next[idx], author: val };
+                          return { ...prev, settings: { ...prev.settings, testimonials: next } };
+                        });
+                      }}
+                      placeholder="Author Name"
+                      className="px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                    />
+                    <input
+                      type="text"
+                      value={rev.role}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setData((prev) => {
+                          const next = [...prev.settings.testimonials];
+                          next[idx] = { ...next[idx], role: val };
+                          return { ...prev, settings: { ...prev.settings, testimonials: next } };
+                        });
+                      }}
+                      placeholder="Role / Industry"
+                      className="px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                    />
+                    <input
+                      type="text"
+                      value={rev.location}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setData((prev) => {
+                          const next = [...prev.settings.testimonials];
+                          next[idx] = { ...next[idx], location: val };
+                          return { ...prev, settings: { ...prev.settings, testimonials: next } };
+                        });
+                      }}
+                      placeholder="City"
+                      className="px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                    />
+                  </div>
+                  <textarea
+                    rows={3}
+                    value={rev.quote}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setData((prev) => {
+                        const next = [...prev.settings.testimonials];
+                        next[idx] = { ...next[idx], quote: val };
+                        return { ...prev, settings: { ...prev.settings, testimonials: next } };
                       });
                     }}
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
