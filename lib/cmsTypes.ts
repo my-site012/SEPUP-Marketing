@@ -117,6 +117,11 @@ export interface CmsServiceSummary {
   description: string;
   badge: string;
   pricingNote: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  keywords?: string;
+  heroImage?: string;
+  heroImageAlt?: string;
 }
 
 export interface CmsMediaItem {

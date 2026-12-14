@@ -1836,6 +1836,117 @@ export default function CmsDashboard({
                     }}
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
                   />
+
+                  {/* Per-Service On-Page SEO */}
+                  <div className="pt-3 border-t border-slate-100 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0d9488]">
+                        On-Page SEO (/services/{srv.id})
+                      </span>
+                      <Link
+                        href={`/services/${srv.id}`}
+                        target="_blank"
+                        className="text-[11px] font-bold text-slate-500 hover:text-[#0d9488] inline-flex items-center gap-1"
+                      >
+                        <span>View</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </Link>
+                    </div>
+                    <div>
+                      <div className="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
+                        <span>Meta Title</span>
+                        <span>{(srv.metaTitle || "").length} chars</span>
+                      </div>
+                      <input
+                        type="text"
+                        value={srv.metaTitle || ""}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setData((prev) => {
+                            const next = [...prev.services];
+                            next[idx] = { ...next[idx], metaTitle: val };
+                            return { ...prev, services: next };
+                          });
+                        }}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                    </div>
+                    <div>
+                      <div className="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
+                        <span>Meta Description</span>
+                        <span>{(srv.metaDescription || "").length} chars</span>
+                      </div>
+                      <textarea
+                        rows={2}
+                        value={srv.metaDescription || ""}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setData((prev) => {
+                            const next = [...prev.services];
+                            next[idx] = { ...next[idx], metaDescription: val };
+                            return { ...prev, services: next };
+                          });
+                        }}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                        SEO Keywords (comma separated)
+                      </label>
+                      <input
+                        type="text"
+                        value={srv.keywords || ""}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setData((prev) => {
+                            const next = [...prev.services];
+                            next[idx] = { ...next[idx], keywords: val };
+                            return { ...prev, services: next };
+                          });
+                        }}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <div>
+                        <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                          Hero Image URL
+                        </label>
+                        <input
+                          type="text"
+                          value={srv.heroImage || ""}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setData((prev) => {
+                              const next = [...prev.services];
+                              next[idx] = { ...next[idx], heroImage: val };
+                              return { ...prev, services: next };
+                            });
+                          }}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold text-slate-500 mb-1">
+                          Hero Image Alt Tag
+                        </label>
+                        <input
+                          type="text"
+                          value={srv.heroImageAlt || ""}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setData((prev) => {
+                              const next = [...prev.services];
+                              next[idx] = { ...next[idx], heroImageAlt: val };
+                              return { ...prev, services: next };
+                            });
+                          }}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                        />
+                      </div>
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>

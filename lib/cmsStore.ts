@@ -3,6 +3,7 @@ import path from "path";
 import { CmsData } from "./cmsTypes";
 import { BRAND, FOUNDER_INFO, NAV_ITEMS, SERVICES, TESTIMONIALS } from "./constants";
 import { CASE_STUDIES } from "./caseStudiesData";
+import { SERVICES_DATA } from "./servicesData";
 
 const DATA_FILE = path.join(process.cwd(), "data", "cms-content.json");
 
@@ -147,14 +148,22 @@ In many cases, pairing both—using Meta to build local awareness and Google Sea
         published: true,
       },
     ],
-    services: SERVICES.map((s) => ({
-      id: s.id,
-      title: s.title,
-      shortTitle: s.shortTitle,
-      description: s.description,
-      badge: s.badge,
-      pricingNote: s.pricingNote,
-    })),
+    services: SERVICES.map((s) => {
+      const detail = SERVICES_DATA.find((d) => d.slug === s.id);
+      return {
+        id: s.id,
+        title: s.title,
+        shortTitle: s.shortTitle,
+        description: s.description,
+        badge: s.badge,
+        pricingNote: s.pricingNote,
+        metaTitle: detail?.metaTitle || `${s.title} | Step Up Marketing`,
+        metaDescription: detail?.metaDescription || s.description,
+        keywords: detail?.keywords?.join(", ") || "",
+        heroImage: detail?.heroImage || "",
+        heroImageAlt: detail?.title || s.title,
+      };
+    }),
     customPages: [
       {
         id: "page-faq",
@@ -232,7 +241,12 @@ export async function getCmsData(): Promise<CmsData> {
         },
         caseStudies: parsed.caseStudies?.length ? parsed.caseStudies : defaults.caseStudies,
         blogs: parsed.blogs ?? defaults.blogs,
-        services: parsed.services?.length ? parsed.services : defaults.services,
+        services: parsed.services?.length
+          ? parsed.services.map((ps) => {
+              const def = defaults.services.find((ds) => ds.id === ps.id);
+              return { ...def, ...ps };
+            })
+          : defaults.services,
         customPages: parsed.customPages ?? defaults.customPages,
         media: parsed.media ?? defaults.media,
       };

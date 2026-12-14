@@ -9,6 +9,9 @@ import ContactForm from "@/components/ContactForm";
 import RealisticFeatureIcon from "@/components/RealisticFeatureIcon";
 import { SERVICES_DATA, ServiceDetail } from "@/lib/servicesData";
 import { BRAND } from "@/lib/constants";
+import { getCmsData } from "@/lib/cmsStore";
+
+export const dynamic = "force-dynamic";
 
 interface ServicePageProps {
   params: {
@@ -80,10 +83,36 @@ export async function generateStaticParams() {
   }));
 }
 
+async function getMergedService(slug: string) {
+  const base = SERVICES_DATA.find((s) => s.slug === slug);
+  if (!base) return null;
+  const cms = await getCmsData();
+  const cmsSrv = cms.services.find((s) => s.id === base.slug || s.id === slug);
+  if (!cmsSrv) {
+    return { ...base, heroImageAlt: base.title };
+  }
+  const parsedKeywords = cmsSrv.keywords
+    ? cmsSrv.keywords
+        .split(",")
+        .map((k) => k.trim())
+        .filter(Boolean)
+    : base.keywords;
+  return {
+    ...base,
+    title: cmsSrv.title || base.title,
+    description: cmsSrv.description || base.description,
+    metaTitle: cmsSrv.metaTitle || base.metaTitle,
+    metaDescription: cmsSrv.metaDescription || base.metaDescription,
+    keywords: parsedKeywords.length ? parsedKeywords : base.keywords,
+    heroImage: cmsSrv.heroImage || base.heroImage,
+    heroImageAlt: cmsSrv.heroImageAlt || cmsSrv.title || base.title,
+  };
+}
+
 export async function generateMetadata({
   params,
 }: ServicePageProps): Promise<Metadata> {
-  const service = SERVICES_DATA.find((s) => s.slug === params.slug);
+  const service = await getMergedService(params.slug);
   if (!service) return {};
 
   const canonicalUrl = `https://www.stepupmarketing.ca/services/${service.slug}`;
@@ -107,7 +136,7 @@ export async function generateMetadata({
           url: service.heroImage,
           width: 1200,
           height: 630,
-          alt: service.title,
+          alt: service.heroImageAlt,
         },
       ],
     },
@@ -120,8 +149,8 @@ export async function generateMetadata({
   };
 }
 
-export default function ServicePage({ params }: ServicePageProps) {
-  const service = SERVICES_DATA.find((s) => s.slug === params.slug);
+export default async function ServicePage({ params }: ServicePageProps) {
+  const service = await getMergedService(params.slug);
 
   if (!service) {
     notFound();
@@ -184,7 +213,7 @@ export default function ServicePage({ params }: ServicePageProps) {
           <div className="absolute inset-0 z-0 pointer-events-none">
             <Image
               src={service.heroImage}
-              alt={service.title}
+              alt={service.heroImageAlt}
               fill
               priority
               sizes="100vw"
