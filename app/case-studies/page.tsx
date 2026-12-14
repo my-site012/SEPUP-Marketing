@@ -6,6 +6,9 @@ import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
 import CaseStudiesClientGrid from "@/components/CaseStudiesClientGrid";
 import { BRAND } from "@/lib/constants";
+import { getCmsData } from "@/lib/cmsStore";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: {
@@ -32,7 +35,9 @@ const AGGREGATE_HIGHLIGHTS = [
   { value: "205+", label: "Verified Leads & Conversions" },
 ];
 
-export default function CaseStudiesPage() {
+export default async function CaseStudiesPage() {
+  const cms = await getCmsData();
+
   return (
     <>
       <Header />
@@ -101,7 +106,7 @@ export default function CaseStudiesPage() {
         {/* FILTERABLE CASE STUDY GRID */}
         <section className="w-full py-16 lg:py-20 bg-surface">
           <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
-            <CaseStudiesClientGrid />
+            <CaseStudiesClientGrid items={cms.caseStudies} />
           </div>
         </section>
 

@@ -7,8 +7,11 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CaseStudyGallery from "@/components/CaseStudyGallery";
 import LiveWebsiteShowcase from "@/components/LiveWebsiteShowcase";
-import { CASE_STUDIES, getCaseStudyBySlug } from "@/lib/caseStudiesData";
+import { CASE_STUDIES } from "@/lib/caseStudiesData";
+import { getCmsData } from "@/lib/cmsStore";
 import { BRAND } from "@/lib/constants";
+
+export const dynamic = "force-dynamic";
 
 interface CaseStudyPageProps {
   params: {
@@ -25,7 +28,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: CaseStudyPageProps): Promise<Metadata> {
-  const cs = getCaseStudyBySlug(params.slug);
+  const cms = await getCmsData();
+  const cs = cms.caseStudies.find((item) => item.slug === params.slug);
   if (!cs) return {};
 
   return {
@@ -51,19 +55,22 @@ export async function generateMetadata({
   };
 }
 
-export default function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
-  const cs = getCaseStudyBySlug(params.slug);
+export default async function CaseStudyDetailPage({
+  params,
+}: CaseStudyPageProps) {
+  const cms = await getCmsData();
+  const list = cms.caseStudies;
+  const cs = list.find((item) => item.slug === params.slug);
   if (!cs) {
     notFound();
   }
 
-  const currentIndex = CASE_STUDIES.findIndex((item) => item.slug === cs.slug);
-  const prevStudy =
-    CASE_STUDIES[(currentIndex - 1 + CASE_STUDIES.length) % CASE_STUDIES.length];
-  const nextStudy = CASE_STUDIES[(currentIndex + 1) % CASE_STUDIES.length];
+  const currentIndex = list.findIndex((item) => item.slug === cs.slug);
+  const prevStudy = list[(currentIndex - 1 + list.length) % list.length];
+  const nextStudy = list[(currentIndex + 1) % list.length];
   const relatedStudies = [
-    CASE_STUDIES[(currentIndex + 1) % CASE_STUDIES.length],
-    CASE_STUDIES[(currentIndex + 2) % CASE_STUDIES.length],
+    list[(currentIndex + 1) % list.length],
+    list[(currentIndex + 2) % list.length],
   ];
 
   return (

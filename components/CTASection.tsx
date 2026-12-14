@@ -1,8 +1,18 @@
 import React from "react";
 import Link from "next/link";
 import { BRAND } from "@/lib/constants";
+import type { CmsSiteSettings } from "@/lib/cmsTypes";
 
-export default function CTASection() {
+interface CTASectionProps {
+  settings?: CmsSiteSettings;
+}
+
+export default function CTASection({ settings }: CTASectionProps) {
+  const heading = settings?.ctaHeading || "Need a Hand With Your Marketing?";
+  const description =
+    settings?.ctaDescription ||
+    "Tell us where your business is right now. We'll give you an honest look at what's working, what isn't, and a practical plan that fits your budget.";
+  const whatsappLink = settings?.whatsappLink || BRAND.whatsappLink;
   return (
     <section className="w-full py-space-xl bg-surface">
       <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
@@ -23,11 +33,11 @@ export default function CTASection() {
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-[40px] text-white font-black tracking-tight leading-[1.2]">
-              Need a Hand With Your Marketing?
+              {heading}
             </h2>
 
             <p className="font-body-lead text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
-              Tell us where your business is right now. We&apos;ll give you an honest look at what&apos;s working, what isn&apos;t, and a practical plan that fits your budget.
+              {description}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -41,7 +51,7 @@ export default function CTASection() {
                 </span>
               </Link>
               <a
-                href={BRAND.whatsappLink}
+                href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 sm:py-4 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white font-label-lg text-sm transition-all duration-200 border border-white/20 font-semibold"

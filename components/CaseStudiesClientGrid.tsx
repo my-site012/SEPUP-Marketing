@@ -7,15 +7,23 @@ import {
   CASE_STUDIES,
   CASE_STUDY_CATEGORIES,
   CaseStudyCategory,
+  CaseStudyItem,
 } from "@/lib/caseStudiesData";
 
-export default function CaseStudiesClientGrid() {
+interface CaseStudiesClientGridProps {
+  items?: CaseStudyItem[];
+}
+
+export default function CaseStudiesClientGrid({
+  items,
+}: CaseStudiesClientGridProps) {
+  const allStudies = items && items.length > 0 ? items : CASE_STUDIES;
   const [activeCategory, setActiveCategory] = useState<CaseStudyCategory>("All");
 
   const filtered =
     activeCategory === "All"
-      ? CASE_STUDIES
-      : CASE_STUDIES.filter((item) => item.category === activeCategory);
+      ? allStudies
+      : allStudies.filter((item) => item.category === activeCategory);
 
   const showSpotlight = activeCategory === "All" && filtered.length > 0;
   const spotlightItem = showSpotlight ? filtered[0] : null;
@@ -28,8 +36,8 @@ export default function CaseStudiesClientGrid() {
         {CASE_STUDY_CATEGORIES.map((category) => {
           const count =
             category === "All"
-              ? CASE_STUDIES.length
-              : CASE_STUDIES.filter((c) => c.category === category).length;
+              ? allStudies.length
+              : allStudies.filter((c) => c.category === category).length;
           const isActive = activeCategory === category;
 
           return (

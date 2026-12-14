@@ -8,9 +8,8 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Case Studies", href: "/case-studies" },
+  { label: "Blog", href: "/blog" },
   { label: "About Us", href: "/about" },
-  { label: "Our Framework", href: "/#framework" },
-  { label: "Industries", href: "/#industries" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -720,6 +719,8 @@ export const FOOTER_SECTIONS = {
   company: [
     { label: "About Us", href: "/about" },
     { label: "Case Studies", href: "/case-studies" },
+    { label: "Blog", href: "/blog" },
+    { label: "CMS Admin", href: "/admin" },
     { label: "Founder Profile", href: "/about#founder" },
     { label: "Why Partner With Us", href: "/#why-us" },
     { label: "Our Framework", href: "/#framework" },

@@ -1,11 +1,16 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { CASE_STUDIES } from "@/lib/caseStudiesData";
+import { CASE_STUDIES, CaseStudyItem } from "@/lib/caseStudiesData";
 
-export default function PortfolioGrid() {
+interface PortfolioGridProps {
+  caseStudies?: CaseStudyItem[];
+}
+
+export default function PortfolioGrid({ caseStudies }: PortfolioGridProps) {
+  const list = caseStudies && caseStudies.length > 0 ? caseStudies : CASE_STUDIES;
   // Feature the first 6 case studies on the homepage
-  const featured = CASE_STUDIES.slice(0, 6);
+  const featured = list.slice(0, 6);
 
   return (
     <section className="w-full py-space-2xl bg-surface" id="portfolio">
@@ -27,7 +32,7 @@ export default function PortfolioGrid() {
             href="/case-studies"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-950 text-white font-label-lg text-xs sm:text-sm group font-bold hover:bg-slate-800 transition-colors shrink-0 shadow-sm"
           >
-            <span>View All {CASE_STUDIES.length} Case Studies</span>
+            <span>View All {list.length} Case Studies</span>
             <span
               className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform"
               aria-hidden="true"

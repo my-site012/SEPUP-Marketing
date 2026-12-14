@@ -2,8 +2,20 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { HERO_TRUST_ITEMS, BRAND } from "@/lib/constants";
+import type { CmsSiteSettings } from "@/lib/cmsTypes";
 
-export default function Hero() {
+interface HeroProps {
+  settings?: CmsSiteSettings;
+}
+
+export default function Hero({ settings }: HeroProps) {
+  const eyebrow = settings?.heroEyebrow || "Mississauga & GTA Digital Marketing";
+  const headline = settings?.heroHeadline || "Honest Marketing That Helps";
+  const highlight = settings?.heroHighlight || "Local Businesses Grow";
+  const description =
+    settings?.heroDescription ||
+    "We work alongside business owners across Mississauga and the GTA to build websites, run ads that actually convert, and show up where your customers are looking.";
+  const primaryCta = settings?.heroPrimaryCta || "Book a Free Call";
   return (
     <section className="relative w-full pt-8 pb-16 lg:pt-14 lg:pb-28 overflow-hidden bg-surface">
       {/* Ambient Radial Glow with Light Logo Colors */}
@@ -23,22 +35,22 @@ export default function Hero() {
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#0d9488]" />
               </span>
               <span className="font-label-eyebrow text-label-eyebrow tracking-widest text-[#0f766e] uppercase font-bold">
-                Mississauga &amp; GTA Digital Marketing
+                {eyebrow}
               </span>
             </div>
 
             {/* Main Display Headline */}
             <h1 className="text-[28px] sm:text-4xl lg:text-[46px] font-extrabold text-slate-900 tracking-tight leading-[1.15] max-w-2xl">
-              Honest Marketing That Helps{" "}
+              {headline}{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0d9488] via-[#0284c7] to-[#d97706]">
-                Local Businesses Grow
+                {highlight}
               </span>
               .
             </h1>
 
             {/* Body Description */}
             <p className="text-sm sm:text-base lg:text-[17px] leading-relaxed text-slate-600 max-w-xl">
-              We work alongside business owners across Mississauga and the GTA to build websites, run ads that actually convert, and show up where your customers are looking.
+              {description}
             </p>
 
             {/* Action Buttons */}
@@ -47,7 +59,7 @@ export default function Hero() {
                 href="/contact"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-label-lg text-label-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 group font-bold text-center"
               >
-                <span>Book a Free Call</span>
+                <span>{primaryCta}</span>
                 <span className="material-symbols-outlined text-[20px] transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
                   arrow_forward
                 </span>

@@ -14,15 +14,20 @@ import Testimonials from "@/components/Testimonials";
 import CTASection from "@/components/CTASection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import { getCmsData } from "@/lib/cmsStore";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const cms = await getCmsData();
+
   return (
     <>
       <Header />
       <main className="w-full pt-20 pb-20 md:pb-0 bg-surface">
         <div className="flex flex-col w-full">
           {/* SECTION 1: HERO SECTION */}
-          <Hero />
+          <Hero settings={cms.settings} />
 
           {/* SECTION 2: CANADIAN LOCAL PROOF STRIP */}
           <TrustBar />
@@ -48,14 +53,14 @@ export default function HomePage() {
           {/* SECTION 9: WHY CLIENTS CHOOSE US (7 USPS) */}
           <WhyUsSection />
 
-          {/* SECTION 10: PORTFOLIO & WORK SAMPLES (ROUND 2) */}
-          <PortfolioGrid />
+          {/* SECTION 10: PORTFOLIO & WORK SAMPLES */}
+          <PortfolioGrid caseStudies={cms.caseStudies} />
 
           {/* SECTION 11: TESTIMONIALS & REVIEWS (GOOGLE & LINKEDIN) */}
           <Testimonials />
 
           {/* SECTION 12: CALL TO ACTION BANNER */}
-          <CTASection />
+          <CTASection settings={cms.settings} />
 
           {/* SECTION 13: CONTACT & MISSISSAUGA OFFICE LOCATION */}
           <ContactSection />
