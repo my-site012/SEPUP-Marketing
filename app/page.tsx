@@ -41,43 +41,35 @@ export default async function HomePage() {
       <Header />
       <main className="w-full pt-20 pb-20 md:pb-0 bg-surface">
         <div className="flex flex-col w-full">
-          {/* SECTION 1: HERO SECTION */}
+          {/* 1. HERO */}
           <Hero settings={cms.settings} />
 
-          {/* SECTION 2: CANADIAN LOCAL PROOF STRIP */}
+          {/* 2. CLIENT RESULTS & PROOF */}
           <TrustBar />
 
-          {/* SECTION 3: 4-PILLAR CUSTOMER LIFECYCLE (ATTRACT, ENGAGE, CONVERT, RETAIN) */}
-          <MarketingFunnel />
-
-          {/* SECTION 4: ABOUT US & FOUNDER SPOTLIGHT (GARVITA UPPAL) */}
-          <AboutSection />
-
-          {/* SECTION 5: "YOUR EXTENDED MARKETING TEAM" BANNER */}
-          <ExtendedTeamBanner />
-
-          {/* SECTION 6: 11 CORE SERVICES */}
+          {/* 3. SERVICES */}
           <ServicesGrid />
 
-          {/* SECTION 7: SPECIALIZED CANADIAN SMB VERTICALS */}
-          <IndustriesGrid />
-
-          {/* SECTION 8: 4-STEP HONEST PROCESS */}
+          {/* 4. HOW WE WORK */}
           <ProcessSection />
+          <MarketingFunnel />
 
-          {/* SECTION 9: WHY CLIENTS CHOOSE US (7 USPS) */}
-          <WhyUsSection />
-
-          {/* SECTION 10: PORTFOLIO & WORK SAMPLES */}
+          {/* 5. CASE STUDIES */}
           <PortfolioGrid caseStudies={cms.caseStudies} />
 
-          {/* SECTION 11: TESTIMONIALS & REVIEWS (GOOGLE & LINKEDIN) */}
+          {/* 6. FOUNDER SPOTLIGHT */}
+          <AboutSection />
+          <ExtendedTeamBanner />
+          <IndustriesGrid />
+          <WhyUsSection />
+
+          {/* 7. TESTIMONIALS */}
           <Testimonials />
 
-          {/* SECTION 12: CALL TO ACTION BANNER */}
+          {/* CTA BANNER */}
           <CTASection settings={cms.settings} />
 
-          {/* SECTION 13: CONTACT & MISSISSAUGA OFFICE LOCATION */}
+          {/* 8. CONTACT */}
           <ContactSection />
         </div>
       </main>

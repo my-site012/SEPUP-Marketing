@@ -712,7 +712,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       },
       {
         "icon": "track_changes",
-        "title": "Conversion Telemetry",
+        "title": "Lead & Call Tracking",
         "description": "GA4 and call tracking integration verifying every phone call and form submission."
       },
       {
@@ -1007,7 +1007,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     ],
     "rating": "4.9 / 5.0",
     "startingPrice": "Contact for Pricing",
-    "timeline": "30-Day Content Calibration",
+    "timeline": "30-Day Content Setup",
     "sla": "Quarterly AI Discoverability Audit",
     "heroImage": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1800&q=80",
     "icon": "psychology",
@@ -1207,7 +1207,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     ],
     "rating": "4.9 / 5.0",
     "startingPrice": "Contact for Pricing",
-    "timeline": "30-Day Content Calibration",
+    "timeline": "30-Day Content Setup",
     "sla": "Quarterly AI Discoverability Audit",
     "heroImage": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1800&q=80",
     "icon": "psychology",

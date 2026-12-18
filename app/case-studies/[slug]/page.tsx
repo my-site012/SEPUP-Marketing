@@ -124,19 +124,19 @@ export default async function CaseStudyDetailPage({
                   </span>
                 </div>
 
-                <div className="flex items-center gap-3.5">
+                <div className="flex flex-wrap items-center gap-4">
                   {cs.logo && (
-                    <div className="px-3.5 py-2 rounded-xl bg-white shadow-md shrink-0">
+                    <div className="px-4 py-2.5 rounded-2xl bg-white shadow-md shrink-0">
                       <Image
                         src={cs.logo}
                         alt={`${cs.clientName} logo`}
-                        width={130}
-                        height={44}
-                        className="h-8 w-auto object-contain"
+                        width={170}
+                        height={60}
+                        className="h-11 sm:h-12 w-auto object-contain"
                       />
                     </div>
                   )}
-                  <p className="text-sm sm:text-base font-bold text-teal-400 uppercase tracking-wider">
+                  <p className="text-sm sm:text-base font-bold text-teal-300 uppercase tracking-wider">
                     {cs.clientName}
                   </p>
                 </div>
@@ -334,20 +334,26 @@ export default async function CaseStudyDetailPage({
                   <p className="text-base text-slate-600 leading-relaxed mb-5">
                     {cs.solution}
                   </p>
-                  {cs.gallery[1] && (
-                    <figure className="mb-5 rounded-2xl overflow-hidden bg-slate-50 border border-slate-200/80">
-                      <Image
-                        src={cs.gallery[1].src}
-                        alt={cs.gallery[1].alt}
-                        width={1200}
-                        height={750}
-                        className="w-full h-auto max-h-[380px] object-contain"
-                      />
-                      <figcaption className="px-4 py-2.5 text-xs font-semibold text-slate-600 border-t border-slate-200/60">
-                        {cs.gallery[1].caption}
-                      </figcaption>
-                    </figure>
-                  )}
+                  {(() => {
+                    const solImg =
+                      cs.gallery.find((g) => g.src !== cs.heroImage && g.src !== cs.gallery[0]?.src) ||
+                      cs.gallery[1];
+                    if (!solImg) return null;
+                    return (
+                      <figure className="mb-5 rounded-2xl overflow-hidden bg-slate-50 border border-slate-200/80">
+                        <Image
+                          src={solImg.src}
+                          alt={solImg.alt}
+                          width={1200}
+                          height={750}
+                          className="w-full h-auto max-h-[380px] object-contain"
+                        />
+                        <figcaption className="px-4 py-2.5 text-xs font-semibold text-slate-600 border-t border-slate-200/60">
+                          {solImg.caption}
+                        </figcaption>
+                      </figure>
+                    );
+                  })()}
                   <div className="pt-4 border-t border-slate-100 flex flex-wrap gap-2">
                     {cs.services.map((srv) => (
                       <span

@@ -17,43 +17,32 @@ export default function AboutSection() {
       <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
-          {/* Owner Image - High-end modern card design */}
-          <div className="lg:col-span-5 relative group">
-            {/* Ambient glow backdrop using logo colors */}
-            <div className="absolute -inset-2 bg-gradient-to-tr from-[#4ecdc4]/25 via-[#fbbf24]/20 to-[#38bdf8]/25 rounded-[2.5rem] blur-xl opacity-75 group-hover:opacity-100 transition duration-500 -z-10" />
+          {/* Owner Image - Compact, balanced Founder Spotlight */}
+          <div className="lg:col-span-4 relative group max-w-[300px] mx-auto lg:mx-0 w-full">
+            <div className="absolute -inset-2 bg-gradient-to-tr from-[#4ecdc4]/20 via-[#fbbf24]/15 to-[#38bdf8]/20 rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition duration-500 -z-10" />
 
-            <div className="relative rounded-[2rem] overflow-hidden shadow-2xl bg-white border-2 border-white/80 ring-1 ring-slate-900/5">
-              {/* Photo Container */}
-              <div className="relative aspect-[4/5] w-full overflow-hidden bg-slate-100">
+            <div className="relative rounded-3xl overflow-hidden shadow-lg bg-white border border-slate-200/80">
+              {/* Compact Photo Container */}
+              <div className="relative aspect-square w-full overflow-hidden bg-slate-100">
                 <Image
                   src={FOUNDER_INFO.photo}
                   alt={`${FOUNDER_INFO.name} - ${FOUNDER_INFO.title} at Step Up Marketing`}
                   fill
                   quality={95}
-                  sizes="(max-width: 1024px) 100vw, 500px"
+                  sizes="(max-width: 1024px) 280px, 300px"
                   className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                   priority
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none" />
-
-                {/* Top Floating Badge */}
-                <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md shadow-md border border-white/80">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-xs font-bold text-slate-900 tracking-tight">Founder Spotlight</span>
-                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent pointer-events-none" />
 
                 {/* Bottom Overlay Info Card */}
-                <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-slate-950/70 backdrop-blur-md border border-white/15 text-white flex items-center justify-between gap-3 shadow-lg">
+                <div className="absolute bottom-3 left-3 right-3 p-3 rounded-2xl bg-slate-950/75 backdrop-blur-md border border-white/15 text-white flex items-center justify-between gap-2.5 shadow-md">
                   <div>
-                    <h3 className="text-lg font-extrabold text-white leading-tight">
+                    <h3 className="text-base font-extrabold text-white leading-tight">
                       {FOUNDER_INFO.name}
                     </h3>
-                    <p className="text-xs font-semibold text-teal-300">
+                    <p className="text-[11px] font-semibold text-teal-300">
                       {FOUNDER_INFO.title}
-                    </p>
-                    <p className="text-[11px] text-slate-300 font-medium mt-0.5 flex items-center gap-1">
-                      <span className="material-symbols-outlined text-[13px] text-teal-400">location_on</span>
-                      <span>Mississauga & GTA, Ontario</span>
                     </p>
                   </div>
 
@@ -61,10 +50,10 @@ export default function AboutSection() {
                     href={BRAND.socialLinks.founderLinkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-xl bg-white/15 hover:bg-[#0077b5] text-white flex items-center justify-center transition-all duration-200 shrink-0 hover:scale-105 shadow-md"
+                    className="w-8 h-8 rounded-xl bg-white/15 hover:bg-[#0077b5] text-white flex items-center justify-center transition-all duration-200 shrink-0"
                     aria-label={`${FOUNDER_INFO.name} LinkedIn Profile`}
                   >
-                    <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                       <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.2a1.66 1.66 0 0 0-1.66 1.66 1.66 1.66 0 0 0 1.66 1.66 1.66 1.66 0 0 0 1.66-1.66c0-.92-.74-1.66-1.66-1.66Z" />
                     </svg>
                   </a>
@@ -73,31 +62,29 @@ export default function AboutSection() {
             </div>
 
             {/* Quick Experience Badges below photo */}
-            <div className="grid grid-cols-2 gap-3 mt-4">
-              <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
+            <div className="grid grid-cols-2 gap-2.5 mt-3">
+              <div className="p-3 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
                   Experience
                 </span>
-                <p className="text-lg font-extrabold text-slate-900 mt-0.5">
+                <p className="text-base font-extrabold text-slate-900 mt-0.5">
                   10+ Years
                 </p>
-                <p className="text-[11px] text-slate-500">Digital Strategy & Growth</p>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-xs">
-                <span className="text-[10px] font-bold text-rose-100 uppercase tracking-wider block">
-                  Established
+              <div className="p-3 rounded-2xl bg-slate-900 text-white shadow-xs">
+                <span className="text-[10px] font-bold text-teal-300 uppercase tracking-wider block">
+                  Location
                 </span>
-                <p className="text-lg font-extrabold text-white mt-0.5">
-                  2025
+                <p className="text-sm font-extrabold text-white mt-0.5">
+                  Mississauga &amp; GTA
                 </p>
-                <p className="text-[11px] text-rose-100">Mississauga & GTA</p>
               </div>
             </div>
           </div>
 
-          {/* Crisp, Focused Content Column (Not overloaded) */}
-          <div className="lg:col-span-7 flex flex-col gap-5">
+          {/* Crisp, Focused Content Column */}
+          <div className="lg:col-span-8 flex flex-col gap-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal-50 text-[#0d9488] font-bold text-xs uppercase tracking-wider w-max">
               About Step Up Marketing
             </div>

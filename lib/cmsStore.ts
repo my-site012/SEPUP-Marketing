@@ -37,10 +37,10 @@ export function getDefaultCmsData(): CmsData {
       footerDescription: `${BRAND.tagline}. Boutique digital marketing agency based in Mississauga, Ontario, supporting growing businesses across the Greater Toronto Area and Canada.`,
       footerCopyright: `© ${new Date().getFullYear()} Step Up Marketing. All rights reserved.`,
       heroEyebrow: "Mississauga & GTA Digital Marketing",
-      heroHeadline: "Honest Marketing That Helps",
-      heroHighlight: "Local Businesses Grow",
+      heroHeadline: "Your Founder-Led",
+      heroHighlight: "Outsourced Marketing Department",
       heroDescription:
-        "We work alongside business owners across Mississauga and the GTA to build websites, run ads that actually convert, and show up where your customers are looking.",
+        "Honest advice. Strategic thinking. Hands-on execution. Get experienced marketing support without the cost of building an in-house team.",
       heroPrimaryCta: "Book a Free Call",
       ctaHeading: "Need a Hand With Your Marketing?",
       ctaDescription:

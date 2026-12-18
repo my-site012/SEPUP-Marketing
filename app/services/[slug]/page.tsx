@@ -156,6 +156,17 @@ export default async function ServicePage({ params }: ServicePageProps) {
     notFound();
   }
 
+  const cms = await getCmsData();
+  const matchedStudies = cms.caseStudies.filter((cs) => {
+    const hay = `${cs.services.join(" ")} ${cs.summary}`.toLowerCase();
+    const key = service.shortTitle.toLowerCase().split(" ")[0];
+    return hay.includes(key);
+  });
+  const relatedStudies = (
+    matchedStudies.length ? matchedStudies : cms.caseStudies
+  ).slice(0, 3);
+  const isSocialService = service.slug.includes("social-media");
+
   // Schema.org structured data for this Service & FAQPage
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -526,6 +537,92 @@ export default async function ServicePage({ params }: ServicePageProps) {
                     </ul>
                   </div>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION: CLIENT SOCIAL COLLAGE (for Social Media Management) */}
+        {isSocialService && (
+          <section className="w-full py-16 bg-white border-t border-slate-200/70">
+            <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
+              <div className="max-w-2xl mb-8">
+                <span className="font-label-eyebrow text-label-eyebrow text-[#0d9488] uppercase tracking-widest font-bold">
+                  Real Client Social Feeds
+                </span>
+                <h2 className="font-headline-xl text-2xl sm:text-3xl text-on-surface font-bold tracking-tight mt-1">
+                  Actual Client Grids, Reels &amp; Creatives
+                </h2>
+                <p className="text-sm text-slate-600 mt-1.5">
+                  A look at real Instagram feeds and branded social posts we create and manage for local businesses.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {[
+                  { src: "/case-studies/real-estate-agent/drive/take-on-estate.jpg", label: "Real Estate Instagram Grid" },
+                  { src: "/case-studies/polyclinic-rehab-institute/drive/pri-logo.png", label: "PRI Clinic Before & After" },
+                  { src: "/case-studies/hazel-nails-and-spa/drive/hazel-instagram-posts.jpg", label: "Hazel Nails & Spa Feed" },
+                  { src: "/case-studies/valet-car-wash/drive/vcw-2.jpg", label: "Valet Car Wash Brand Post" },
+                ].map((item) => (
+                  <div key={item.src} className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm">
+                    <div className="relative aspect-[4/3] w-full">
+                      <Image src={item.src} alt={item.label} fill sizes="320px" className="object-cover" />
+                    </div>
+                    <p className="px-4 py-2.5 text-xs font-bold text-slate-700">{item.label}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* SECTION: RELATED CLIENT CASE STUDIES */}
+        <section className="w-full py-16 bg-slate-50 border-t border-slate-200/70">
+          <div className="max-w-[1440px] mx-auto px-margin-mobile lg:px-margin">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <span className="font-label-eyebrow text-label-eyebrow text-[#0d9488] uppercase tracking-widest font-bold">
+                  Client Proof
+                </span>
+                <h2 className="font-headline-xl text-2xl sm:text-3xl text-on-surface font-bold tracking-tight mt-1">
+                  Related Case Studies
+                </h2>
+              </div>
+              <Link
+                href="/case-studies"
+                className="text-xs font-bold text-[#0d9488] hover:underline"
+              >
+                View All Case Studies &rarr;
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {relatedStudies.map((cs) => (
+                <Link
+                  key={cs.slug}
+                  href={`/case-studies/${cs.slug}`}
+                  className="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col justify-between"
+                >
+                  <div className="relative aspect-[16/10] bg-slate-100">
+                    <Image
+                      src={cs.heroImage}
+                      alt={cs.heroImageAlt}
+                      fill
+                      sizes="400px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-5 space-y-2">
+                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0d9488]">
+                      {cs.clientName}
+                    </p>
+                    <h3 className="text-base font-extrabold text-slate-900 group-hover:text-[#0d9488] leading-snug">
+                      {cs.headline}
+                    </h3>
+                    <p className="text-xs font-bold text-slate-500">
+                      {cs.featuredMetric.value} &rarr;
+                    </p>
+                  </div>
+                </Link>
               ))}
             </div>
           </div>

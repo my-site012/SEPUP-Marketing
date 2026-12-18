@@ -17,7 +17,7 @@ export default function ServicesGrid() {
               Practical Services Built Around Your Goals.
             </h2>
             <p className="font-body-lead text-body-lead text-on-surface-variant mt-2">
-              Pick one service you need right now, or combine a few into a plan that fits your stage and budget.
+              We work alongside business owners across Mississauga and the GTA to manage social media, create websites, run ads that convert, and show up where your customers are looking.
             </p>
           </div>
           <div className="flex items-center gap-2 flex-wrap">

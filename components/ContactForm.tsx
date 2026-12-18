@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import {
   SERVICE_CHECKBOX_OPTIONS,
   INDUSTRY_DROPDOWN_OPTIONS,
@@ -17,6 +18,7 @@ export default function ContactForm({
   formTitle = "Request Strategy Evaluation",
   formSubtitle = "Receive a comprehensive organic and technical growth blueprint with zero commitments.",
 }: ContactFormProps) {
+  const router = useRouter();
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -62,6 +64,7 @@ export default function ContactForm({
       url: "",
       message: "",
     });
+    router.push("/thank-you");
   };
 
   return (
