@@ -268,13 +268,6 @@ export default async function ServicePage({ params }: ServicePageProps) {
                 {/* Quick Meta Stats Badges */}
                 <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 mb-8">
                   <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900/85 backdrop-blur-md border border-white/20 text-white font-label-md text-[13px] font-semibold shadow-md">
-                    <span className="text-[#fbbf24] material-symbols-outlined text-[18px] material-symbols-filled">
-                      star
-                    </span>
-                    <span>{service.rating} Client Score</span>
-                  </div>
-
-                  <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900/85 backdrop-blur-md border border-white/20 text-white font-label-md text-[13px] font-semibold shadow-md">
                     <span className="text-[#4ecdc4] material-symbols-outlined text-[18px]">
                       sell
                     </span>
@@ -324,10 +317,10 @@ export default async function ServicePage({ params }: ServicePageProps) {
                 </div>
               </div>
 
-              {/* Right Column: Dedicated Visual Showcase Card (Large High-Res Image) */}
-              <div className="lg:col-span-5 w-full mt-4 lg:mt-0">
+              {/* Right Column: Dedicated Visual Showcase Card (Moves to top on mobile) */}
+              <div className="lg:col-span-5 w-full mb-2 lg:mb-0 order-first lg:order-last">
                 <div className="relative group">
-                  <div className="relative w-full aspect-[16/10] sm:aspect-[4/3] rounded-3xl overflow-hidden border-2 border-white/25 shadow-2xl shadow-rose-950/60 bg-slate-900">
+                  <div className="relative w-full aspect-[16/10] sm:aspect-[4/3] rounded-3xl overflow-hidden border-2 border-white/25 shadow-2xl shadow-slate-950/60 bg-slate-900">
                     <Image
                       src={service.heroImage}
                       alt={service.title}
@@ -344,15 +337,11 @@ export default async function ServicePage({ params }: ServicePageProps) {
                         <span className="w-2.5 h-2.5 rounded-full bg-[#22c55e] animate-pulse" />
                         <span className="font-label-md text-xs font-bold uppercase tracking-wider">{service.shortTitle}</span>
                       </div>
-                      <span className="text-xs font-bold text-[#fbbf24] flex items-center gap-1">
-                        <span className="material-symbols-outlined text-[15px] material-symbols-filled">star</span>
-                        {service.rating}
-                      </span>
                     </div>
                   </div>
 
                   {/* Ambient Glow */}
-                  <div className="absolute -inset-4 bg-gradient-to-r from-[#f87b7b]/30 to-[#4ecdc4]/20 rounded-3xl blur-2xl -z-10 opacity-70 group-hover:opacity-100 transition-opacity" />
+                  <div className="absolute -inset-4 bg-gradient-to-r from-teal-500/25 to-[#4ecdc4]/20 rounded-3xl blur-2xl -z-10 opacity-70 group-hover:opacity-100 transition-opacity" />
                 </div>
               </div>
             </div>

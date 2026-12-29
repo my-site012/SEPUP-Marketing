@@ -27,12 +27,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const AGGREGATE_HIGHLIGHTS = [
-  { value: "8", label: "Client Case Studies" },
-  { value: "1.8M+", label: "Organic Views Driven" },
-  { value: "769K+", label: "Ad Impressions" },
-  { value: "205+", label: "Verified Leads & Conversions" },
-];
 
 export default async function CaseStudiesPage() {
   const cms = await getCmsData();
@@ -65,23 +59,6 @@ export default async function CaseStudiesPage() {
             <p className="font-body-lead text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mt-5 leading-relaxed">
               Explore how Step Up Marketing helps brands build visibility, reach the right audiences, and connect creative work to measurable outcomes.
             </p>
-
-            {/* Aggregate Impact Strip */}
-            <div className="mt-10 max-w-4xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-              {AGGREGATE_HIGHLIGHTS.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm"
-                >
-                  <p className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                    {stat.value}
-                  </p>
-                  <p className="text-[11px] sm:text-xs font-semibold text-slate-400 mt-1">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-            </div>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link

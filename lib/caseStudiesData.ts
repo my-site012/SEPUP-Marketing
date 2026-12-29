@@ -613,8 +613,8 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       "The newly launched Instagram account reached more than 25,000 people within its first 30 days, establishing immediate local visibility and a consistent personal brand foundation.",
     gallery: [
       {
-        src: "/case-studies/real-estate-agent/re-ig-masked.png",
-        alt: "Real Estate Agent Instagram feed and 25,000+ reach metrics (private details masked)",
+        src: "/case-studies/real-estate-agent/drive/take-on-estate.jpg",
+        alt: "Take On Estate Instagram grid and 25,000+ reach launch showcase",
         caption: "First-Month Instagram Launch — 25,000+ people reached in 30 days",
         span: "full",
       },

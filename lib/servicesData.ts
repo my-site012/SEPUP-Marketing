@@ -395,7 +395,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     "startingPrice": "Customized Monthly Packages",
     "timeline": "Monthly Retainer",
     "sla": "Bi-Weekly Calendar Approvals",
-    "heroImage": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1800&q=80",
+    "heroImage": "/case-studies/real-estate-agent/drive/take-on-estate.jpg",
     "icon": "hub",
     "highlights": [
       {

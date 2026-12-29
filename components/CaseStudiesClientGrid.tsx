@@ -72,49 +72,20 @@ export default function CaseStudiesClientGrid({
           href={`/case-studies/${spotlightItem.slug}`}
           className="group grid grid-cols-1 lg:grid-cols-12 rounded-3xl bg-gradient-to-br from-teal-50/80 via-white to-amber-50/60 border border-slate-200 overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300"
         >
-          {/* Left: Company Logo Stage + Supporting Visual Thumbnails */}
-          <div className="lg:col-span-6 p-4 sm:p-5 flex flex-col gap-3 bg-slate-900/5">
-            <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-sm">
+          {/* Left: Single Clean Banner Image */}
+          <div className="lg:col-span-6 p-4 sm:p-5 flex flex-col justify-center bg-slate-900/5">
+            <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-sm">
               <Image
                 src={spotlightItem.heroImage}
                 alt={spotlightItem.heroImageAlt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                className="object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
               />
               <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/90 backdrop-blur-md text-white text-[11px] font-bold uppercase tracking-wider shadow-md">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#4ecdc4] animate-pulse" />
                 Featured Case Study
               </span>
-              {spotlightItem.logo && (
-                <div className="absolute bottom-3.5 left-3.5 px-3.5 py-2 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-md">
-                  <Image
-                    src={spotlightItem.logo}
-                    alt={`${spotlightItem.clientName} logo`}
-                    width={140}
-                    height={48}
-                    className="h-9 sm:h-10 w-auto object-contain"
-                  />
-                </div>
-              )}
-            </div>
-
-            {/* 3 Supporting Thumbnails right on the listing page */}
-            <div className="grid grid-cols-3 gap-2.5">
-              {spotlightItem.gallery.slice(0, 3).map((g, idx) => (
-                <div
-                  key={`${g.src}-${idx}`}
-                  className="relative aspect-[16/10] rounded-xl overflow-hidden bg-white border border-slate-200/80 shadow-xs"
-                >
-                  <Image
-                    src={g.src}
-                    alt={g.alt}
-                    fill
-                    sizes="(max-width: 1024px) 33vw, 16vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-              ))}
             </div>
           </div>
 
@@ -131,17 +102,21 @@ export default function CaseStudiesClientGrid({
                     {spotlightItem.industry}
                   </span>
                 </div>
-                {spotlightItem.logo && (
-                  <div className="px-3 py-1.5 rounded-xl bg-white border border-slate-200/80 shadow-xs">
+                <div className="h-14 min-w-[140px] px-4 rounded-xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-center">
+                  {spotlightItem.logo ? (
                     <Image
                       src={spotlightItem.logo}
                       alt={`${spotlightItem.clientName} logo`}
-                      width={110}
-                      height={36}
-                      className="h-6 w-auto object-contain"
+                      width={160}
+                      height={48}
+                      className="h-10 w-auto max-w-[140px] object-contain"
                     />
-                  </div>
-                )}
+                  ) : (
+                    <span className="text-xs font-extrabold text-slate-800 tracking-tight text-center">
+                      {spotlightItem.clientName}
+                    </span>
+                  )}
+                </div>
               </div>
 
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug group-hover:text-[#0d9488] transition-colors">
@@ -202,92 +177,75 @@ export default function CaseStudiesClientGrid({
       )}
 
       {/* Case Studies Grid with Multi-Image Previews & Problem > Solution > Impact */}
+      {/* All Case Studies Grid (1 Clean Banner Image + 1 Consistent Logo per Card) */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-        {gridItems.map((item) => {
-          const previewThumbs = item.gallery
-            .filter((g) => g.src !== item.heroImage)
-            .slice(0, 2);
+        {gridItems.map((item) => (
+          <Link
+            key={item.slug}
+            href={`/case-studies/${item.slug}`}
+            className="group rounded-3xl bg-white border border-slate-200/90 overflow-hidden shadow-[0_4px_24px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.12)] hover:-translate-y-1 hover:border-teal-300 transition-all duration-300 flex flex-col justify-between"
+          >
+            <div>
+              {/* Single Clean Banner Image */}
+              <div className="p-3 pb-0 bg-gradient-to-br from-slate-50 via-teal-50/30 to-sky-50/30">
+                <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80">
+                  <Image
+                    src={item.heroImage}
+                    alt={item.heroImageAlt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
 
-          return (
-            <Link
-              key={item.slug}
-              href={`/case-studies/${item.slug}`}
-              className="group rounded-3xl bg-white border border-slate-200/90 overflow-hidden shadow-[0_4px_24px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.12)] hover:-translate-y-1 hover:border-teal-300 transition-all duration-300 flex flex-col justify-between"
-            >
-              <div>
-                {/* Creative Photography + Standardized Logo Stage */}
-                <div className="p-3 pb-0 bg-gradient-to-br from-slate-50 via-teal-50/30 to-sky-50/30">
-                  <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80">
-                    <Image
-                      src={item.heroImage}
-                      alt={item.heroImageAlt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/85 backdrop-blur-md text-white text-[11px] font-bold tracking-wider">
+                    {item.number}
+                  </span>
 
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/85 backdrop-blur-md text-white text-[11px] font-bold tracking-wider">
-                      {item.number}
+                  <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/95 text-[11px] font-bold text-slate-900 border border-slate-200/80 shadow-xs">
+                    {item.industry}
+                  </span>
+
+                  <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-white/95 text-[11px] font-semibold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                      {item.location}
                     </span>
-
-                    <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/95 text-[11px] font-bold text-slate-900 border border-slate-200/80 shadow-xs">
-                      {item.industry}
-                    </span>
-
-                    <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-white/95 text-[11px] font-semibold">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                        {item.location}
-                      </span>
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-900/80 text-white text-[10px] font-semibold">
-                        <span className="material-symbols-outlined text-[12px]">
-                          photo_library
-                        </span>
-                        {item.gallery.length}
-                      </span>
-                    </div>
                   </div>
-
-                  {/* Supporting Visual Thumbnails Row */}
-                  {previewThumbs.length > 0 && (
-                    <div className="grid grid-cols-2 gap-2 mt-2">
-                      {previewThumbs.map((thumb, idx) => (
-                        <div
-                          key={`${thumb.src}-${idx}`}
-                          className="relative aspect-[16/9] rounded-xl overflow-hidden bg-slate-100 border border-slate-200/70"
-                        >
-                          <Image
-                            src={thumb.src}
-                            alt={thumb.alt}
-                            fill
-                            sizes="(max-width: 768px) 50vw, 18vw"
-                            className="object-cover group-hover:scale-105 transition-transform duration-500"
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  )}
                 </div>
+              </div>
 
-                {/* Card Body */}
-                <div className="p-6 space-y-3">
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#0d9488]">
-                      {item.clientName}
-                    </p>
-                    {item.logo && (
-                      <div className="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs shrink-0">
-                        <Image
-                          src={item.logo}
-                          alt={`${item.clientName} logo`}
-                          width={120}
-                          height={44}
-                          className="h-8 sm:h-9 w-auto object-contain"
-                        />
+              {/* Card Body with Consistent Logo Box */}
+              <div className="p-6 space-y-3">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#0d9488]">
+                    {item.clientName}
+                  </p>
+                  <div className="h-14 min-w-[128px] px-3 rounded-xl bg-white border border-slate-200/80 shadow-2xs shrink-0 flex items-center justify-center">
+                    {item.logo ? (
+                      <Image
+                        src={item.logo}
+                        alt={`${item.clientName} logo`}
+                        width={140}
+                        height={48}
+                        className="h-10 w-auto max-w-[116px] object-contain"
+                      />
+                    ) : (
+                      <div className="flex items-center gap-2">
+                        <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-50 to-sky-50 border border-teal-200/70 flex items-center justify-center text-xs font-extrabold text-[#0d9488] shrink-0">
+                          {item.clientName
+                            .split(" ")
+                            .slice(0, 2)
+                            .map((w) => w[0])
+                            .join("")}
+                        </span>
+                        <span className="text-[11px] font-extrabold text-slate-800 leading-tight max-w-[80px] line-clamp-2">
+                          {item.clientName}
+                        </span>
                       </div>
                     )}
                   </div>
+                </div>
 
                   <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug group-hover:text-[#0d9488] transition-colors">
                     {item.headline}
@@ -337,8 +295,7 @@ export default function CaseStudiesClientGrid({
                 </div>
               </div>
             </Link>
-          );
-        })}
+        ))}
       </div>
     </div>
   );

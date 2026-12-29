@@ -306,13 +306,13 @@ export default async function CaseStudyDetailPage({
                   <p className="text-base text-slate-600 leading-relaxed mb-5">
                     {cs.problem}
                   </p>
-                  <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80">
+                  <div className="rounded-2xl overflow-hidden bg-slate-50 border border-slate-200/80">
                     <Image
                       src={cs.heroImage}
                       alt={cs.heroImageAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 55vw"
-                      className="object-cover"
+                      width={1200}
+                      height={750}
+                      className="w-full h-auto max-h-[440px] object-contain mx-auto"
                     />
                   </div>
                 </div>

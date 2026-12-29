@@ -57,9 +57,9 @@ export default function PortfolioGrid({ caseStudies }: PortfolioGridProps) {
                       <Image
                         src={item.logo}
                         alt={`${item.clientName} logo`}
-                        width={300}
-                        height={150}
-                        className="max-h-28 w-auto object-contain group-hover:scale-105 transition-transform duration-500 ease-out"
+                        width={280}
+                        height={120}
+                        className="h-24 w-auto max-w-[240px] object-contain group-hover:scale-105 transition-transform duration-500 ease-out"
                       />
                     ) : (
                       <div className="flex flex-col items-center justify-center text-center px-4">
@@ -88,22 +88,9 @@ export default function PortfolioGrid({ caseStudies }: PortfolioGridProps) {
                 </div>
 
                 <div className="p-6 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#0d9488]">
-                      {item.clientName}
-                    </p>
-                    {item.logo && (
-                      <div className="px-2 py-1 rounded-lg bg-slate-50 border border-slate-200/80 shrink-0">
-                        <Image
-                          src={item.logo}
-                          alt={`${item.clientName} logo`}
-                          width={72}
-                          height={24}
-                          className="h-5 w-auto object-contain"
-                        />
-                      </div>
-                    )}
-                  </div>
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#0d9488]">
+                    {item.clientName}
+                  </p>
                   <h3 className="text-lg font-extrabold text-slate-900 leading-snug group-hover:text-[#0d9488] transition-colors">
                     {item.headline}
                   </h3>
