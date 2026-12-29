@@ -38,7 +38,8 @@ export default function ServicesGrid() {
                   src="/case-studies/hazel-nails-and-spa/drive/hazel-instagram-posts.jpg"
                   alt="Social media creative design"
                   fill
-                  sizes="260px"
+                  quality={90}
+                  sizes="(max-width: 640px) 48vw, 260px"
                   className="object-cover"
                 />
               </div>
@@ -47,7 +48,8 @@ export default function ServicesGrid() {
                   src="/case-studies/two-boys-and-a-toolkit/drive/2b1t-pressure-washing.webp"
                   alt="Local service marketing"
                   fill
-                  sizes="260px"
+                  quality={90}
+                  sizes="(max-width: 640px) 48vw, 260px"
                   className="object-cover"
                 />
               </div>
@@ -121,7 +123,8 @@ export default function ServicesGrid() {
                             src={imgSrc}
                             alt={service.title}
                             fill
-                            sizes="200px"
+                            quality={90}
+                            sizes="(max-width: 640px) 100vw, 220px"
                             className="object-cover"
                           />
                         </div>

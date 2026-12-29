@@ -73,7 +73,8 @@ export default function Hero({ settings }: HeroProps) {
                   alt="Valet Car Wash marketing showcase"
                   fill
                   priority
-                  sizes="220px"
+                  quality={90}
+                  sizes="(max-width: 640px) 32vw, 220px"
                   className="object-cover"
                 />
               </div>
@@ -83,7 +84,8 @@ export default function Hero({ settings }: HeroProps) {
                   alt="Two Boys and a Toolkit service showcase"
                   fill
                   priority
-                  sizes="220px"
+                  quality={90}
+                  sizes="(max-width: 640px) 32vw, 220px"
                   className="object-cover"
                 />
               </div>
@@ -93,7 +95,8 @@ export default function Hero({ settings }: HeroProps) {
                   alt="Valet Quick Lube local storefront showcase"
                   fill
                   priority
-                  sizes="220px"
+                  quality={90}
+                  sizes="(max-width: 640px) 32vw, 220px"
                   className="object-cover"
                 />
               </div>

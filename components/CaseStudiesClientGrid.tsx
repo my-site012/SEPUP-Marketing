@@ -77,6 +77,8 @@ export default function CaseStudiesClientGrid({
                 src={spotlightItem.heroImage}
                 alt={spotlightItem.heroImageAlt}
                 fill
+                priority
+                quality={90}
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
               />
@@ -191,6 +193,7 @@ export default function CaseStudiesClientGrid({
                     src={item.heroImage}
                     alt={item.heroImageAlt}
                     fill
+                    quality={90}
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
                   />

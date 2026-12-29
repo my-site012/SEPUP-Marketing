@@ -65,6 +65,8 @@ export default function CaseStudyGallery({
                 alt={item.alt}
                 width={1400}
                 height={900}
+                quality={90}
+                sizes={item.span === "full" ? "(max-width: 768px) 100vw, 1360px" : "(max-width: 768px) 100vw, 660px"}
                 className="w-full h-auto max-h-[600px] object-contain group-hover:scale-[1.015] transition-transform duration-500"
               />
               {/* Hover Zoom Badge */}
