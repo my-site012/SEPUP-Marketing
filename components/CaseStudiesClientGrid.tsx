@@ -45,19 +45,17 @@ export default function CaseStudiesClientGrid({
               key={category}
               type="button"
               onClick={() => setActiveCategory(category)}
-              className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 border ${
-                isActive
-                  ? "bg-slate-900 text-white border-slate-900 shadow-md scale-[1.02]"
-                  : "bg-white text-slate-700 border-slate-200 hover:border-teal-300 hover:bg-teal-50/50"
-              }`}
+              className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 border ${isActive
+                ? "bg-slate-900 text-white border-slate-900 shadow-md scale-[1.02]"
+                : "bg-white text-slate-700 border-slate-200 hover:border-teal-300 hover:bg-teal-50/50"
+                }`}
             >
               <span>{category}</span>
               <span
-                className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
-                  isActive
-                    ? "bg-white/15 text-white"
-                    : "bg-slate-100 text-slate-500"
-                }`}
+                className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${isActive
+                  ? "bg-white/15 text-white"
+                  : "bg-slate-100 text-slate-500"
+                  }`}
               >
                 {count}
               </span>
@@ -102,14 +100,14 @@ export default function CaseStudiesClientGrid({
                     {spotlightItem.industry}
                   </span>
                 </div>
-                <div className="h-14 min-w-[140px] px-4 rounded-xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-center">
+                <div className="h-14 w-36 px-3 rounded-xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-center shrink-0">
                   {spotlightItem.logo ? (
                     <Image
                       src={spotlightItem.logo}
                       alt={`${spotlightItem.clientName} logo`}
                       width={160}
                       height={48}
-                      className="h-10 w-auto max-w-[140px] object-contain"
+                      className="h-10 w-32 object-contain"
                     />
                   ) : (
                     <span className="text-xs font-extrabold text-slate-800 tracking-tight text-center">
@@ -221,14 +219,14 @@ export default function CaseStudiesClientGrid({
                   <p className="text-xs font-extrabold uppercase tracking-wider text-[#0d9488]">
                     {item.clientName}
                   </p>
-                  <div className="h-14 min-w-[128px] px-3 rounded-xl bg-white border border-slate-200/80 shadow-2xs shrink-0 flex items-center justify-center">
+                  <div className="h-14 w-36 px-3 rounded-xl bg-white border border-slate-200/80 shadow-2xs shrink-0 flex items-center justify-center">
                     {item.logo ? (
                       <Image
                         src={item.logo}
                         alt={`${item.clientName} logo`}
                         width={140}
                         height={48}
-                        className="h-10 w-auto max-w-[116px] object-contain"
+                        className="h-10 w-32 object-contain"
                       />
                     ) : (
                       <div className="flex items-center gap-2">
@@ -247,54 +245,54 @@ export default function CaseStudiesClientGrid({
                   </div>
                 </div>
 
-                  <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug group-hover:text-[#0d9488] transition-colors">
-                    {item.headline}
-                  </h2>
+                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug group-hover:text-[#0d9488] transition-colors">
+                  {item.headline}
+                </h2>
 
-                  {/* Problem > Solution > Impact Pills */}
-                  <div className="space-y-1.5 text-xs text-slate-600 pt-1">
-                    <p className="line-clamp-1">
-                      <span className="font-bold text-[#0284c7]">Problem: </span>
-                      {item.problem}
-                    </p>
-                    <p className="line-clamp-1">
-                      <span className="font-bold text-[#0d9488]">Solution: </span>
-                      {item.solution}
-                    </p>
-                    <p className="line-clamp-1">
-                      <span className="font-bold text-slate-900">Impact: </span>
-                      {item.results}
-                    </p>
-                  </div>
+                {/* Problem > Solution > Impact Pills */}
+                <div className="space-y-1.5 text-xs text-slate-600 pt-1">
+                  <p className="line-clamp-1">
+                    <span className="font-bold text-[#0284c7]">Problem: </span>
+                    {item.problem}
+                  </p>
+                  <p className="line-clamp-1">
+                    <span className="font-bold text-[#0d9488]">Solution: </span>
+                    {item.solution}
+                  </p>
+                  <p className="line-clamp-1">
+                    <span className="font-bold text-slate-900">Impact: </span>
+                    {item.results}
+                  </p>
                 </div>
               </div>
+            </div>
 
-              {/* Card Footer */}
-              <div className="px-6 pb-6 pt-2 mt-auto">
-                <div className="p-3.5 rounded-2xl bg-gradient-to-r from-slate-50 via-teal-50/40 to-sky-50/40 border border-slate-200/80 flex items-center justify-between gap-3">
-                  <div>
-                    <p className="text-[10px] text-slate-500 uppercase font-bold tracking-wider">
-                      {item.featuredMetric.label}
-                    </p>
-                    <p
-                      className={`text-sm font-extrabold mt-0.5 ${item.featuredMetric.accentColor}`}
-                    >
-                      {item.featuredMetric.value}
-                    </p>
-                  </div>
+            {/* Card Footer */}
+            <div className="px-6 pb-6 pt-2 mt-auto">
+              <div className="p-3.5 rounded-2xl bg-gradient-to-r from-slate-50 via-teal-50/40 to-sky-50/40 border border-slate-200/80 flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-[10px] text-slate-500 uppercase font-bold tracking-wider">
+                    {item.featuredMetric.label}
+                  </p>
+                  <p
+                    className={`text-sm font-extrabold mt-0.5 ${item.featuredMetric.accentColor}`}
+                  >
+                    {item.featuredMetric.value}
+                  </p>
+                </div>
 
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-900 group-hover:text-[#0d9488] transition-colors shrink-0">
-                    <span>View Case Study</span>
-                    <span
-                      className="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform"
-                      aria-hidden="true"
-                    >
-                      arrow_forward
-                    </span>
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-900 group-hover:text-[#0d9488] transition-colors shrink-0">
+                  <span>View Case Study</span>
+                  <span
+                    className="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform"
+                    aria-hidden="true"
+                  >
+                    arrow_forward
                   </span>
-                </div>
+                </span>
               </div>
-            </Link>
+            </div>
+          </Link>
         ))}
       </div>
     </div>

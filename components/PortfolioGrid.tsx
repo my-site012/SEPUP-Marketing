@@ -57,9 +57,9 @@ export default function PortfolioGrid({ caseStudies }: PortfolioGridProps) {
                       <Image
                         src={item.logo}
                         alt={`${item.clientName} logo`}
-                        width={280}
-                        height={120}
-                        className="h-24 w-auto max-w-[240px] object-contain group-hover:scale-105 transition-transform duration-500 ease-out"
+                        width={240}
+                        height={100}
+                        className="h-20 w-48 object-contain group-hover:scale-105 transition-transform duration-500 ease-out"
                       />
                     ) : (
                       <div className="flex flex-col items-center justify-center text-center px-4">
